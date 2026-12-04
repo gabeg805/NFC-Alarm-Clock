@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">Đã bỏ hẹn giờ</string>
 	<string name="message_alarm_snooze">Báo thức được báo lại</string>
 	<string name="message_statistics_started_on">Thống kê bắt đầu vào</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Yêu cầu</string>
 	<string name="message_optional">Không bắt buộc</string>
 	<string name="message_already_have_permission">Bạn đã có quyền này</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">Căn chỉnh</string>
 	<string name="title_position">Chức vụ</string>
 	<string name="title_only_show_app_alarms">Chỉ hiển thị báo thức ứng dụng</string>
+	<string name="title_show_day">Hiển thị thứ</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home_use">Chạy thao tác Google Home</string>
+	<string name="description_google_home_use">Điều khiển thiết bị trước báo thức.</string>
+	<string name="description_google_home_how_early">Thời gian trước báo thức.</string>
+	<string name="title_google_home_devices">Thiết bị</string>
+	<string name="description_google_home_devices">Nhấn vào thiết bị để chỉnh sửa.</string>
+	<string name="action_google_home_add_device">Thêm thiết bị</string>
+	<string name="action_google_home_change_account">Đổi tài khoản Google</string>
+	<string name="title_google_home_select_device">Chọn thiết bị</string>
+	<string name="title_google_home_power">Nguồn</string>
+	<string name="title_google_home_mode">Chế độ</string>
+	<string name="title_google_home_temperature">Nhiệt độ</string>
+	<string name="title_google_home_fahrenheit">Độ F (°F)</string>
+	<string name="title_google_home_fan">Tốc độ quạt</string>
+	<string name="word_no_change">Không thay đổi</string>
+	<string name="word_on">Bật</string>
+	<string name="word_off">Tắt</string>
+	<string name="word_heat">Sưởi</string>
+	<string name="word_cool">Làm mát</string>
+	<string name="word_auto">Tự động</string>
+	<string name="word_low">Thấp</string>
+	<string name="word_medium">Trung bình</string>
+	<string name="word_high">Cao</string>
+	<string name="message_google_home_link_failed">Không thể liên kết Google Home.</string>
+	<string name="message_google_home_no_devices">Không tìm thấy thiết bị được hỗ trợ.</string>
+	<string name="message_google_home_running">Đang chạy thao tác trước báo thức</string>
+	<string name="message_google_home_failed">Một số thao tác thất bại.</string>
+	<string name="action_google_home_test">Thử</string>
+	<string name="message_google_home_testing">Đang thử…</string>
+	<string name="message_google_home_test_done">Đã thử xong.</string>
+	<string name="message_google_home_test_failed">Thất bại: %1$d / %2$d</string>
+	<string name="message_google_home_fan_summary">Quạt: %1$s</string>
+	<string name="description_google_home_channel">Thao tác chạy trước báo thức.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Chào mừng bạn đến với ứng dụng báo thức có khả năng tùy chỉnh cao nhất mà bạn từng sử dụng!</string>

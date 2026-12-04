@@ -15,7 +15,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:textSize="@dimen/tsz_large"
-		android:textStyle="bold"
+		android:fontFamily="sans-serif-medium"
 		android:text="@string/title_delete_nfc_tag"
 		/>
 

@@ -182,7 +182,7 @@
 			android:maxLines="2"
 			android:textAlignment="center"
 			android:textColor="@color/white"
-			android:textStyle="bold"
+			android:fontFamily="sans-serif-medium"
 			android:text=""
 			/>
 	</LinearLayout>

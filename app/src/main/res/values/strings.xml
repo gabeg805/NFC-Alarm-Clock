@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Snoozed alarm</string>
 	<string name="message_timer_dismiss">Dismissed timer</string>
 	<string name="message_statistics_started_on">Statistics started on</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Required</string>
 	<string name="message_optional">Optional</string>
 	<string name="message_already_have_permission">You already have this permission</string>
@@ -376,6 +376,42 @@
 	<string name="title_alignment">Alignment</string>
 	<string name="title_position">Position</string>
 	<string name="title_only_show_app_alarms">Only show app alarms</string>
+	<string name="title_show_day">Show day</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home" translatable="false">Google Home</string>
+	<string name="title_google_home_use">Run Google Home actions</string>
+	<string name="description_google_home_use">Control devices before the alarm.</string>
+	<string name="description_google_home_how_early">Time before the alarm.</string>
+	<string name="title_google_home_devices">Devices</string>
+	<string name="description_google_home_devices">Tap a device to edit it.</string>
+	<string name="action_google_home_add_device">Add device</string>
+	<string name="action_google_home_change_account">Change Google account</string>
+	<string name="title_google_home_select_device">Select device</string>
+	<string name="title_google_home_power">Power</string>
+	<string name="title_google_home_mode">Mode</string>
+	<string name="title_google_home_temperature">Temperature</string>
+	<string name="title_google_home_fahrenheit">Fahrenheit (°F)</string>
+	<string name="title_google_home_fan">Fan speed</string>
+	<string name="word_no_change">No change</string>
+	<string name="word_on">On</string>
+	<string name="word_off">Off</string>
+	<string name="word_heat">Heat</string>
+	<string name="word_cool">Cool</string>
+	<string name="word_auto">Auto</string>
+	<string name="word_low">Low</string>
+	<string name="word_medium">Medium</string>
+	<string name="word_high">High</string>
+	<string name="message_google_home_link_failed">Unable to link Google Home.</string>
+	<string name="message_google_home_no_devices">No supported devices found.</string>
+	<string name="message_google_home_running">Running actions before the alarm</string>
+	<string name="message_google_home_failed">Some actions failed.</string>
+	<string name="action_google_home_test">Test</string>
+	<string name="message_google_home_testing">Testing…</string>
+	<string name="message_google_home_test_done">Test done.</string>
+	<string name="message_google_home_test_failed">Failed: %1$d of %2$d</string>
+	<string name="message_google_home_fan_summary">Fan: %1$s</string>
+	<string name="description_google_home_channel">Actions that run before an alarm.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Welcome to the most customizable alarm clock app you have ever used</string>

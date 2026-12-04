@@ -524,6 +524,26 @@ open class NacAlarm()
 	var shouldUseTtsForReminder: Boolean = false
 
 	/**
+	 * Whether to run Google Home actions before the alarm or not.
+	 */
+	@ColumnInfo(name = "should_use_google_home", defaultValue = "0")
+	var shouldUseGoogleHome: Boolean = false
+
+	/**
+	 * How long before the alarm to run the Google Home actions. [Units: min]
+	 */
+	@ColumnInfo(name = "time_to_run_google_home", defaultValue = "5")
+	var timeToRunGoogleHome: Int = 5
+
+	/**
+	 * Google Home actions to run, as a JSON array.
+	 *
+	 * See NacGoogleHomeAction.
+	 */
+	@ColumnInfo(name = "google_home_actions", defaultValue = "")
+	var googleHomeActions: String = ""
+
+	/**
 	 * Whether to skip the next alarm or not.
 	 */
 	@ColumnInfo(name = "should_skip_next_alarm", defaultValue = "0")
@@ -701,6 +721,11 @@ open class NacAlarm()
 		timeToShowReminder = input.readInt()
 		reminderFrequency = input.readInt()
 		shouldUseTtsForReminder = input.readInt() != 0
+
+		// Google Home
+		shouldUseGoogleHome = input.readInt() != 0
+		timeToRunGoogleHome = input.readInt()
+		googleHomeActions = input.readString() ?: ""
 
 		// Next alarm
 		shouldSkipNextAlarm = input.readInt() != 0
@@ -1173,6 +1198,11 @@ open class NacAlarm()
 		alarm.reminderFrequency = reminderFrequency
 		alarm.shouldUseTtsForReminder = shouldUseTtsForReminder
 
+		// Google Home
+		alarm.shouldUseGoogleHome = shouldUseGoogleHome
+		alarm.timeToRunGoogleHome = timeToRunGoogleHome
+		alarm.googleHomeActions = googleHomeActions
+
 		// Next alarm
 		alarm.shouldSkipNextAlarm = shouldSkipNextAlarm
 		alarm.nextAlarmTimeMillis = nextAlarmTimeMillis
@@ -1365,6 +1395,9 @@ open class NacAlarm()
 			&& (timeToShowReminder == alarm.timeToShowReminder)
 			&& (reminderFrequency == alarm.reminderFrequency)
 			&& (shouldUseTtsForReminder == alarm.shouldUseTtsForReminder)
+			&& (shouldUseGoogleHome == alarm.shouldUseGoogleHome)
+			&& (timeToRunGoogleHome == alarm.timeToRunGoogleHome)
+			&& (googleHomeActions == alarm.googleHomeActions)
 			&& (shouldSkipNextAlarm == alarm.shouldSkipNextAlarm)
 			&& (nextAlarmTimeMillis == alarm.nextAlarmTimeMillis)
 	}
@@ -1465,6 +1498,9 @@ open class NacAlarm()
 			+ timeToShowReminder
 			+ reminderFrequency
 			+ shouldUseTtsForReminder.hashCode()
+			+ shouldUseGoogleHome.hashCode()
+			+ timeToRunGoogleHome
+			+ googleHomeActions.hashCode()
 			+ shouldSkipNextAlarm.hashCode()
 			+ nextAlarmTimeMillis.hashCode()
 			+ days.hashCode()
@@ -1565,6 +1601,9 @@ open class NacAlarm()
 		println("Time to show remind   : $timeToShowReminder")
 		println("Reminder freq         : $reminderFrequency")
 		println("Use Tts 4 Reminder    : $shouldUseTtsForReminder")
+		println("Use Google Home       : $shouldUseGoogleHome")
+		println("Time to Google Home   : $timeToRunGoogleHome")
+		println("Google Home actions   : $googleHomeActions")
 		println("Should skip next      : $shouldSkipNextAlarm")
 		println("Next alarm time millis: $nextAlarmTimeMillis")
 	}
@@ -1994,6 +2033,11 @@ open class NacAlarm()
 		output.writeInt(reminderFrequency)
 		output.writeInt(if (shouldUseTtsForReminder) 1 else 0)
 
+		// Google Home
+		output.writeInt(if (shouldUseGoogleHome) 1 else 0)
+		output.writeInt(timeToRunGoogleHome)
+		output.writeString(googleHomeActions)
+
 		// Next alarm
 		output.writeInt(if (shouldSkipNextAlarm) 1 else 0)
 		output.writeLong(nextAlarmTimeMillis)
@@ -2128,6 +2172,11 @@ open class NacAlarm()
 			alarm.timeToShowReminder = shared.timeToShowReminder
 			alarm.reminderFrequency = shared.reminderFrequency
 			alarm.shouldUseTtsForReminder = shared.shouldUseTtsForReminder
+
+			// Google Home
+			alarm.shouldUseGoogleHome = shared.shouldUseGoogleHome
+			alarm.timeToRunGoogleHome = shared.timeToRunGoogleHome
+			alarm.googleHomeActions = shared.googleHomeActions
 
 			return alarm
 		}

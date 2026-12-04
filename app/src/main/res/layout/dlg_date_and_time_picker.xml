@@ -4,7 +4,7 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	android:background="@color/gray_dark">
+	android:background="@drawable/dialog_surface">
 
 	<!-- Title -->
 	<TextView
@@ -15,9 +15,9 @@
 		android:paddingBottom="@dimen/zero"
 		android:paddingStart="@dimen/normal"
 		android:paddingEnd="@dimen/normal"
-		android:background="@color/gray_dark2"
+		android:background="@android:color/transparent"
 		android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-		android:textStyle="bold"
+		android:fontFamily="sans-serif-medium"
 		android:visibility="gone"
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
@@ -99,7 +99,7 @@
 		app:layout_constraintTop_toBottomOf="@id/set_date"
 		app:layout_constraintEnd_toEndOf="parent"
 		android:textAlignment="center"
-		android:textAllCaps="true"
+		android:textAllCaps="false"
 		android:textSize="@dimen/tsz_small"
 		android:text="@string/action_ok"
 		/>
@@ -113,7 +113,7 @@
 		app:layout_constraintTop_toTopOf="@id/ok_button"
 		app:layout_constraintEnd_toStartOf="@id/ok_button"
 		android:textAlignment="center"
-		android:textAllCaps="true"
+		android:textAllCaps="false"
 		android:textSize="@dimen/tsz_small"
 		android:text="@string/action_cancel"
 		/>
@@ -127,7 +127,7 @@
 		app:layout_constraintTop_toTopOf="@id/ok_button"
 		app:layout_constraintStart_toStartOf="parent"
 		android:textAlignment="center"
-		android:textAllCaps="true"
+		android:textAllCaps="false"
 		android:textSize="@dimen/tsz_small"
 		android:text="@string/action_clear"
 		android:visibility="gone"

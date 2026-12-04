@@ -37,6 +37,7 @@ import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHome
 import com.nfcalarmclock.BuildConfig
 import com.nfcalarmclock.R
 import com.nfcalarmclock.alarm.NacAlarmViewModel
@@ -569,6 +570,9 @@ class NacMainActivity
 		shutdownBroadcastReceiver = NacShutdownBroadcastReceiver()
 		airplaneModeReceiver = NacAirplaneModeBroadcastReceiver()
 
+		// Register for the Google Home account linking flow. Must be in onCreate()
+		NacGoogleHome.registerActivity(this)
+
 		// Set flag that cards need to be measured
 		sharedPreferences.cardIsMeasured = false
 
@@ -748,7 +752,7 @@ class NacMainActivity
 	private fun setupBottomNavigationView()
 	{
 		// Get color
-		val gray = ContextCompat.getColor(this, R.color.gray_dark2)
+		val gray = ContextCompat.getColor(this, R.color.gray)
 
 		// Colors
 		bottomNavigation.itemActiveIndicatorColor = ColorStateList.valueOf(gray)
@@ -828,12 +832,14 @@ class NacMainActivity
 		val protectionLayout: ProtectionLayout = findViewById(R.id.protection_layout)
 		val constraintLayout: ConstraintLayout = findViewById(R.id.constraint_layout)
 
-		// Set the color of the protection view so that the status and navigation bar appear
-		// black
+		// Set the color of the protection view so that the status and navigation bar
+		// match the app background
+		val background = ContextCompat.getColor(this, R.color.black)
+
 		protectionLayout.setProtections(
 				listOf(
-					ColorProtection(WindowInsetsCompat.Side.TOP, Color.BLACK),
-					ColorProtection(WindowInsetsCompat.Side.BOTTOM, Color.BLACK),
+					ColorProtection(WindowInsetsCompat.Side.TOP, background),
+					ColorProtection(WindowInsetsCompat.Side.BOTTOM, background),
 				)
 			)
 

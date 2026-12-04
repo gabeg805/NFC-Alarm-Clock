@@ -5,11 +5,15 @@
 	android:id="@+id/nac_card"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	app:contentPaddingTop="@dimen/normal"
-	app:contentPaddingBottom="@dimen/normal"
-	app:contentPaddingLeft="@dimen/normal"
-	app:contentPaddingRight="@dimen/normal"
-	app:cardBackgroundColor="?attr/colorCard">
+	android:layout_marginHorizontal="@dimen/card_margin_horizontal"
+	android:layout_marginVertical="@dimen/card_margin_vertical"
+	app:contentPaddingTop="@dimen/card_padding"
+	app:contentPaddingBottom="@dimen/card_padding"
+	app:contentPaddingLeft="@dimen/card_padding"
+	app:contentPaddingRight="@dimen/card_padding"
+	app:cardBackgroundColor="?attr/colorCard"
+	app:cardCornerRadius="@dimen/radius_card"
+	app:cardElevation="@dimen/zero">
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"

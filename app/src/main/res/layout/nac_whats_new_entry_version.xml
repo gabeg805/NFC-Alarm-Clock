@@ -12,7 +12,8 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_marginTop="@dimen/medium"
-		android:layout_marginBottom="@dimen/nudge"
+		android:layout_marginBottom="@dimen/tiny"
+		android:fontFamily="sans-serif-medium"
 		android:text=""
 		/>
 
@@ -21,9 +22,9 @@
 		style="@style/Widget.TextView.Primary"
 		android:layout_width="match_parent"
 		android:layout_height="@dimen/line"
-		android:layout_marginBottom="@dimen/medium"
-		android:background="@color/white"
-		android:alpha="0.2"
+		android:layout_marginBottom="@dimen/small"
+		android:background="@color/gray_light"
+		android:visibility="gone"
 		/>
 
 </LinearLayout>

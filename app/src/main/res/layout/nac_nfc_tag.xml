@@ -21,7 +21,7 @@
 		android:maxLines="1"
 		android:textColor="@color/white"
 		android:textSize="@dimen/tsz_medium"
-		android:textStyle="bold"
+		android:fontFamily="sans-serif-medium"
 		android:text=""
 		/>
 
@@ -36,7 +36,7 @@
 		android:alpha="0.4"
 		android:textColor="@color/white"
 		android:textSize="@dimen/tsz_tiny"
-		android:textStyle="bold"
+		android:fontFamily="sans-serif-medium"
 		android:text="@string/message_show_nfc_tag_id"
 		/>
 
@@ -52,7 +52,7 @@
 		android:alpha="0.4"
 		android:textColor="@color/white"
 		android:textSize="@dimen/tsz_tiny"
-		android:textStyle="bold"
+		android:fontFamily="sans-serif-medium"
 		android:text="@string/colon"
 		/>
 

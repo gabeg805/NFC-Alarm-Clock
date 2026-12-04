@@ -7,15 +7,15 @@
 	<integer name="default_max_snooze_index">11</integer>
 	<integer name="default_snooze_duration_index">4</integer>
 
-	<integer name="default_color">0xffffffff</integer>
+	<integer name="default_color">0xfff4f5f7</integer>
 	<integer name="default_theme_color">0xfffb8c00</integer>
-	<integer name="default_name_color">0xff00c0fb</integer>
+	<integer name="default_name_color">0xffc9ccd3</integer>
 	<integer name="default_days_color">0xfffb8c00</integer>
-	<integer name="default_time_color">0xffffffff</integer>
-	<integer name="default_am_color">0xffffffff</integer>
-	<integer name="default_pm_color">0xffffffff</integer>
-	<integer name="default_delete_alarm_after_dismissed_color">0xffff0000</integer>
-	<integer name="default_skip_next_alarm_color">0xffff0000</integer>
+	<integer name="default_time_color">0xfff4f5f7</integer>
+	<integer name="default_am_color">0xffa9acb4</integer>
+	<integer name="default_pm_color">0xffa9acb4</integer>
+	<integer name="default_delete_alarm_after_dismissed_color">0xffff5247</integer>
+	<integer name="default_skip_next_alarm_color">0xffff5247</integer>
 	<integer name="default_day_button_style">1</integer>
 	<integer name="default_start_week_on_index">0</integer>
 	<integer name="default_next_alarm_format_index">0</integer>

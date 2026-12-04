@@ -795,6 +795,95 @@ class NacSharedPreferences(context: Context)
 		}
 
 	/**
+	 * Whether the day name of the next alarm should be shown or not in the clock widget.
+	 */
+	var shouldClockWidgetShowAlarmDay: Boolean
+		get()
+		{
+			val key = resources.getString(R.string.key_clock_widget_show_alarm_day)
+			val defaultValue = true
+
+			return instance.getBoolean(key, defaultValue)
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_clock_widget_show_alarm_day)
+
+			saveBoolean(key, value)
+		}
+
+	/**
+	 * Whether to run Google Home actions before an alarm.
+	 */
+	var shouldUseGoogleHome: Boolean
+		get()
+		{
+			val key = resources.getString(R.string.key_default_alarm_should_use_google_home)
+			val defaultValue = false
+
+			return instance.getBoolean(key, defaultValue)
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_default_alarm_should_use_google_home)
+
+			saveBoolean(key, value)
+		}
+
+	/**
+	 * How long before an alarm to run the Google Home actions. [Units: min]
+	 */
+	var timeToRunGoogleHome: Int
+		get()
+		{
+			val key = resources.getString(R.string.key_default_alarm_time_to_run_google_home)
+			val defaultValue = 5
+
+			return instance.getInt(key, defaultValue)
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_default_alarm_time_to_run_google_home)
+
+			saveInt(key, value)
+		}
+
+	/**
+	 * Google Home actions of an alarm, as a JSON array.
+	 */
+	var googleHomeActions: String
+		get()
+		{
+			val key = resources.getString(R.string.key_default_alarm_google_home_actions)
+
+			return instance.getString(key, "") ?: ""
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_default_alarm_google_home_actions)
+
+			saveString(key, value)
+		}
+
+	/**
+	 * Whether Google Home temperatures are shown in Fahrenheit, instead of Celsius.
+	 */
+	var shouldGoogleHomeUseFahrenheit: Boolean
+		get()
+		{
+			val key = resources.getString(R.string.key_google_home_use_fahrenheit)
+			val defaultValue = false
+
+			return instance.getBoolean(key, defaultValue)
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_google_home_use_fahrenheit)
+
+			saveBoolean(key, value)
+		}
+
+	/**
 	 * Whether to show app specific alarms in the clock widget.
 	 */
 	var shouldClockWidgetShowAppSpecificAlarms: Boolean

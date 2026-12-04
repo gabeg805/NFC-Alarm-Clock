@@ -12,6 +12,8 @@ import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmBroadcastReceiver
 import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmService
 import com.nfcalarmclock.alarm.db.NacAlarm
 import com.nfcalarmclock.alarm.options.dismissoptions.NacDismissEarlyService
+import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHome
+import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeService
 import com.nfcalarmclock.alarm.options.upcomingreminder.NacUpcomingReminderService
 import com.nfcalarmclock.main.NacMainActivity
 import com.nfcalarmclock.system.NacCalendar
@@ -56,6 +58,12 @@ object NacScheduler
 		if (alarm.canDismissEarly && alarm.shouldShowDismissEarlyNotification && !alarm.shouldSkipNextAlarm)
 		{
 			addDismissEarly(context, alarm)
+		}
+
+		// Check if should run Google Home actions before the alarm
+		if (NacGoogleHome.IS_SUPPORTED && alarm.shouldUseGoogleHome && !alarm.shouldSkipNextAlarm)
+		{
+			addGoogleHome(context, alarm, nextAlarmCal)
 		}
 	}
 
@@ -125,6 +133,38 @@ object NacScheduler
 		// the status bar tile
 		val manager = getAlarmManager(context)
 		manager.setExactAndAllowWhileIdle(AlarmManager.RTC, dismissMillis, pendingIntent)
+	}
+
+	/**
+	 * Add the Google Home actions to the scheduler, so they run a set time before the alarm.
+	 */
+	private fun addGoogleHome(
+		context: Context,
+		alarm: NacAlarm,
+		nextAlarmCal: Calendar)
+	{
+		// Get when the actions should run
+		val runCal = (nextAlarmCal.clone() as Calendar).apply {
+			add(Calendar.MINUTE, -alarm.timeToRunGoogleHome)
+		}
+
+		// Check if that time has already passed
+		if (runCal.before(Calendar.getInstance()))
+		{
+			// Do not schedule the actions
+			return
+		}
+
+		// Create the intent
+		val intent = NacGoogleHomeService.getStartIntent(context, alarm)
+
+		// Build the pending intent
+		val pendingIntent = buildServicePendingIntent(context, alarm, intent, PendingIntent.FLAG_CANCEL_CURRENT)!!
+
+		// Schedule the actions, but not as an alarm so it does not show up in the status
+		// bar tile
+		val manager = getAlarmManager(context)
+		manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, runCal.timeInMillis, pendingIntent)
 	}
 
 	/**
@@ -311,6 +351,28 @@ object NacScheduler
 
 		// Cancel the dismiss early
 		cancelDismissEarly(context, alarm)
+
+		// Cancel the Google Home actions
+		cancelGoogleHome(context, alarm)
+	}
+
+	/**
+	 * Cancel the Google Home actions.
+	 */
+	fun cancelGoogleHome(context: Context, alarm: NacAlarm)
+	{
+		// Create the intent
+		val intent = NacGoogleHomeService.getStartIntent(context, null)
+
+		// Build the pending intent
+		val pendingIntent = buildServicePendingIntent(context, alarm, intent, PendingIntent.FLAG_NO_CREATE)
+
+		// Check if the pending intent for the Google Home actions is not null
+		if (pendingIntent != null)
+		{
+			// Cancel the actions
+			getAlarmManager(context).cancel(pendingIntent)
+		}
 	}
 
 	/**

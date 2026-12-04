@@ -10,7 +10,8 @@
 		android:id="@+id/whats_new_bullet"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginEnd="@dimen/tiny"
+		android:layout_marginEnd="@dimen/small"
+		android:textColor="@color/white_duller"
 		android:text="@string/message_bullet"
 		/>
 
@@ -22,6 +23,8 @@
 		android:layout_height="wrap_content"
 		android:layout_marginBottom="@dimen/small"
 		android:layout_toEndOf="@id/whats_new_bullet"
+		android:lineSpacingMultiplier="1.15"
+		android:textSize="@dimen/tsz_small"
 		android:text=""
 		/>
 

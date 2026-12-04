@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Wyciszony alarm</string>
 	<string name="message_timer_dismiss">Odrzucony timer</string>
 	<string name="message_statistics_started_on">Statystyki rozpoczęły się</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Wymagany</string>
 	<string name="message_optional">Fakultatywny</string>
 	<string name="message_already_have_permission">Masz już to uprawnienie</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">Wyrównanie</string>
 	<string name="title_position">Pozycja</string>
 	<string name="title_only_show_app_alarms">Pokaż tylko alarmy aplikacji</string>
+	<string name="title_show_day">Pokaż dzień</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home_use">Uruchom akcje Google Home</string>
+	<string name="description_google_home_use">Steruj urządzeniami przed alarmem.</string>
+	<string name="description_google_home_how_early">Czas przed alarmem.</string>
+	<string name="title_google_home_devices">Urządzenia</string>
+	<string name="description_google_home_devices">Dotknij urządzenia, aby je edytować.</string>
+	<string name="action_google_home_add_device">Dodaj urządzenie</string>
+	<string name="action_google_home_change_account">Zmień konto Google</string>
+	<string name="title_google_home_select_device">Wybierz urządzenie</string>
+	<string name="title_google_home_power">Zasilanie</string>
+	<string name="title_google_home_mode">Tryb</string>
+	<string name="title_google_home_temperature">Temperatura</string>
+	<string name="title_google_home_fahrenheit">Fahrenheit (°F)</string>
+	<string name="title_google_home_fan">Prędkość wentylatora</string>
+	<string name="word_no_change">Bez zmian</string>
+	<string name="word_on">Włączone</string>
+	<string name="word_off">Wyłączone</string>
+	<string name="word_heat">Grzanie</string>
+	<string name="word_cool">Chłodzenie</string>
+	<string name="word_auto">Auto</string>
+	<string name="word_low">Niska</string>
+	<string name="word_medium">Średnia</string>
+	<string name="word_high">Wysoka</string>
+	<string name="message_google_home_link_failed">Nie udało się połączyć Google Home.</string>
+	<string name="message_google_home_no_devices">Nie znaleziono obsługiwanych urządzeń.</string>
+	<string name="message_google_home_running">Uruchamianie akcji przed alarmem</string>
+	<string name="message_google_home_failed">Niektóre akcje nie powiodły się.</string>
+	<string name="action_google_home_test">Testuj</string>
+	<string name="message_google_home_testing">Testowanie…</string>
+	<string name="message_google_home_test_done">Test zakończony.</string>
+	<string name="message_google_home_test_failed">Nieudane: %1$d z %2$d</string>
+	<string name="message_google_home_fan_summary">Wentylator: %1$s</string>
+	<string name="description_google_home_channel">Akcje uruchamiane przed alarmem.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Witamy w najbardziej konfigurowalnej aplikacji budzika, jakiej kiedykolwiek używałeś</string>

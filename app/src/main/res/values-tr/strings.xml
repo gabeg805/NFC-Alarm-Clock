@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Alarmı erteledim</string>
 	<string name="message_timer_dismiss">Zamanlayıcı kapatıldı</string>
 	<string name="message_statistics_started_on">İstatistikler şu tarihte başladı:</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Gerekli</string>
 	<string name="message_optional">İsteğe bağlı</string>
 	<string name="message_already_have_permission">Bu izne zaten sahipsiniz.</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">Hizalama</string>
 	<string name="title_position">Konum</string>
 	<string name="title_only_show_app_alarms">Yalnızca uygulama alarmlarını göster</string>
+	<string name="title_show_day">Günü göster</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home_use">Google Home işlemlerini çalıştır</string>
+	<string name="description_google_home_use">Alarmdan önce cihazları kontrol et.</string>
+	<string name="description_google_home_how_early">Alarmdan önceki süre.</string>
+	<string name="title_google_home_devices">Cihazlar</string>
+	<string name="description_google_home_devices">Düzenlemek için bir cihaza dokunun.</string>
+	<string name="action_google_home_add_device">Cihaz ekle</string>
+	<string name="action_google_home_change_account">Google hesabını değiştir</string>
+	<string name="title_google_home_select_device">Cihaz seç</string>
+	<string name="title_google_home_power">Güç</string>
+	<string name="title_google_home_mode">Mod</string>
+	<string name="title_google_home_temperature">Sıcaklık</string>
+	<string name="title_google_home_fahrenheit">Fahrenhayt (°F)</string>
+	<string name="title_google_home_fan">Fan hızı</string>
+	<string name="word_no_change">Değişiklik yok</string>
+	<string name="word_on">Açık</string>
+	<string name="word_off">Kapalı</string>
+	<string name="word_heat">Isıtma</string>
+	<string name="word_cool">Soğutma</string>
+	<string name="word_auto">Otomatik</string>
+	<string name="word_low">Düşük</string>
+	<string name="word_medium">Orta</string>
+	<string name="word_high">Yüksek</string>
+	<string name="message_google_home_link_failed">Google Home bağlanamadı.</string>
+	<string name="message_google_home_no_devices">Desteklenen cihaz bulunamadı.</string>
+	<string name="message_google_home_running">Alarmdan önce işlemler çalıştırılıyor</string>
+	<string name="message_google_home_failed">Bazı işlemler başarısız oldu.</string>
+	<string name="action_google_home_test">Test et</string>
+	<string name="message_google_home_testing">Test ediliyor…</string>
+	<string name="message_google_home_test_done">Test tamamlandı.</string>
+	<string name="message_google_home_test_failed">Başarısız: %2$d işlemden %1$d</string>
+	<string name="message_google_home_fan_summary">Fan: %1$s</string>
+	<string name="description_google_home_channel">Alarmdan önce çalışan işlemler.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Şimdiye kadar kullandığınız en özelleştirilebilir alarm saati uygulamasına hoş geldiniz.</string>

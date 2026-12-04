@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">Cronômetro desligado</string>
 	<string name="message_alarm_snooze">Alarme adiado</string>
 	<string name="message_statistics_started_on">As estatísticas começaram em</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Obrigatório</string>
 	<string name="message_optional">Opcional</string>
 	<string name="message_already_have_permission">Você já tem essa permissão</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">Alinhamento</string>
 	<string name="title_position">Posição</string>
 	<string name="title_only_show_app_alarms">Mostrar apenas alarmes de aplicativos</string>
+	<string name="title_show_day">Mostrar dia</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home_use">Executar ações do Google Home</string>
+	<string name="description_google_home_use">Controle dispositivos antes do alarme.</string>
+	<string name="description_google_home_how_early">Tempo antes do alarme.</string>
+	<string name="title_google_home_devices">Dispositivos</string>
+	<string name="description_google_home_devices">Toque em um dispositivo para editá-lo.</string>
+	<string name="action_google_home_add_device">Adicionar dispositivo</string>
+	<string name="action_google_home_change_account">Trocar conta do Google</string>
+	<string name="title_google_home_select_device">Selecionar dispositivo</string>
+	<string name="title_google_home_power">Energia</string>
+	<string name="title_google_home_mode">Modo</string>
+	<string name="title_google_home_temperature">Temperatura</string>
+	<string name="title_google_home_fahrenheit">Fahrenheit (°F)</string>
+	<string name="title_google_home_fan">Velocidade do ventilador</string>
+	<string name="word_no_change">Sem alteração</string>
+	<string name="word_on">Ligado</string>
+	<string name="word_off">Desligado</string>
+	<string name="word_heat">Aquecer</string>
+	<string name="word_cool">Resfriar</string>
+	<string name="word_auto">Automático</string>
+	<string name="word_low">Baixa</string>
+	<string name="word_medium">Média</string>
+	<string name="word_high">Alta</string>
+	<string name="message_google_home_link_failed">Não foi possível vincular o Google Home.</string>
+	<string name="message_google_home_no_devices">Nenhum dispositivo compatível encontrado.</string>
+	<string name="message_google_home_running">Executando ações antes do alarme</string>
+	<string name="message_google_home_failed">Algumas ações falharam.</string>
+	<string name="action_google_home_test">Testar</string>
+	<string name="message_google_home_testing">Testando…</string>
+	<string name="message_google_home_test_done">Teste concluído.</string>
+	<string name="message_google_home_test_failed">Falharam: %1$d de %2$d</string>
+	<string name="message_google_home_fan_summary">Ventilador: %1$s</string>
+	<string name="description_google_home_channel">Ações executadas antes de um alarme.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Bem-vindo ao aplicativo de despertador mais personalizável que você já usou.</string>

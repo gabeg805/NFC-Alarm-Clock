@@ -6,10 +6,13 @@
 	android:id="@+id/nac_card"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	app:contentPaddingLeft="@dimen/normal"
+	android:layout_marginHorizontal="@dimen/card_margin_horizontal"
+	android:layout_marginVertical="@dimen/card_margin_vertical"
+	app:contentPaddingLeft="@dimen/card_padding"
 	app:contentPaddingRight="@dimen/normal"
 	app:cardBackgroundColor="?attr/colorCard"
-	app:cardCornerRadius="@dimen/zero"
+	app:cardCornerRadius="@dimen/radius_card"
+	app:cardElevation="@dimen/zero"
 	tools:ignore="RtlSymmetry">
 
 	<LinearLayout
@@ -22,7 +25,8 @@
 			android:id="@+id/nac_collapsed_alarm"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:paddingTop="@dimen/normal"
+			android:paddingTop="@dimen/small"
+			android:gravity="center_vertical"
 			android:orientation="horizontal">
 
 			<!-- Time -->
@@ -32,14 +36,15 @@
 				android:layout_height="wrap_content"
 				android:paddingStart="@dimen/zero"
 				android:paddingEnd="@dimen/large"
+				android:baselineAligned="true"
 				android:orientation="horizontal">
 
 				<TextView
-					style="@style/Widget.TextView.Primary"
+					style="@style/Widget.TextView.Digits"
 					android:id="@+id/nac_time"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:textSize="@dimen/tsz_attention"
+					android:textSize="@dimen/tsz_time"
 					/>
 
 				<TextView
@@ -47,8 +52,9 @@
 					android:id="@+id/nac_meridian"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/tiny"
-					android:textSize="@dimen/tsz_medium"
+					android:layout_marginStart="@dimen/nudge"
+					android:fontFamily="sans-serif-medium"
+					android:textSize="@dimen/tsz_normal"
 					/>
 			</LinearLayout> <!-- Time -->
 
@@ -65,6 +71,7 @@
 				android:layout_height="wrap_content"
 				android:paddingTop="@dimen/normal"
 				android:paddingBottom="@dimen/normal"
+				android:paddingEnd="@dimen/nudge"
 				app:switchMinWidth="@dimen/isz_attention"
 				/>
 		</LinearLayout> <!-- Collapsed alarm -->
@@ -74,7 +81,7 @@
 			android:id="@+id/nac_summary"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:paddingBottom="@dimen/tiny"
+			android:paddingBottom="@dimen/small"
 			android:orientation="vertical">
 
 			<!-- Day and name -->
@@ -124,7 +131,7 @@
 					android:id="@+id/nac_summary_days"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/nudge"
+					android:layout_marginStart="@dimen/zero"
 					android:layout_marginEnd="@dimen/tiny"
 					android:ellipsize="end"
 					android:focusable="false"
@@ -146,7 +153,7 @@
 					android:focusable="false"
 					android:maxLines="1"
 					android:singleLine="true"
-					android:textColor="@color/sky_blue"
+					android:textColor="@color/white_dull"
 					android:text=""
 					/>
 
@@ -402,6 +409,7 @@
 						android:layout_width="0dp"
 						android:layout_height="@dimen/line"
 						android:layout_weight="1"
+						android:alpha="0.35"
 						android:background="?attr/colorAccent"
 						/>
 
@@ -410,9 +418,9 @@
 						android:layout_width="wrap_content"
 						android:layout_height="wrap_content"
 						android:layout_marginHorizontal="@dimen/tiny"
-						android:alpha="0.6"
-						android:textSize="@dimen/tsz_small"
-						android:textStyle="bold"
+						android:fontFamily="sans-serif-medium"
+						android:textColor="@color/white_dull"
+						android:textSize="@dimen/tsz_caption"
 						android:text="@string/title_options"
 						/>
 
@@ -422,6 +430,7 @@
 						android:layout_width="0dp"
 						android:layout_height="@dimen/line"
 						android:layout_weight="1"
+						android:alpha="0.35"
 						android:background="?attr/colorAccent"
 						/>
 			</LinearLayout>
@@ -470,12 +479,6 @@
 					/>
 			</LinearLayout> <!-- Options -->
 		</LinearLayout> <!-- Expanded alarm -->
-
-		<View
-			android:layout_width="match_parent"
-			android:layout_height="@dimen/line"
-			android:background="@color/gray"
-			/>
 
 	</LinearLayout> <!-- Content -->
 

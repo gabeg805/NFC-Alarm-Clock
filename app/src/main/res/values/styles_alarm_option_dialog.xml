@@ -5,14 +5,16 @@
 
 	<!-- Title -->
 	<style name="Widget.AlarmOptionDialog.Title" parent="">
+		<item name="android:fontFamily">sans-serif-medium</item>
 		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_medium</item>
-		<item name="android:textStyle">bold</item>
+		<item name="android:textSize">@dimen/tsz_normal</item>
 	</style>
 
 	<!-- Description -->
 	<style name="Widget.AlarmOptionDialog.Description" parent="Widget.TextView.Secondary">
+		<item name="android:paddingTop">@dimen/twoline</item>
 		<item name="android:paddingBottom">@dimen/small</item>
+		<item name="android:lineSpacingMultiplier">1.15</item>
 	</style>
 
 	<!-- Description before a checkbox -->
@@ -33,9 +35,13 @@
 
 	<!-- Button -->
 	<style name="Widget.AlarmOptionDialog.Button" parent="">
-		<item name="android:layout_height">@dimen/touch</item>
+		<item name="android:layout_height">@dimen/button_height</item>
 		<item name="android:layout_marginStart">@dimen/large</item>
 		<item name="android:layout_marginEnd">@dimen/large</item>
+		<item name="android:fontFamily">sans-serif-medium</item>
+		<item name="android:insetTop">@dimen/nudge</item>
+		<item name="android:insetBottom">@dimen/nudge</item>
+		<item name="android:letterSpacing">0.01</item>
 		<item name="android:textColor">@color/white</item>
 		<item name="android:textSize">@dimen/tsz_small</item>
 		<item name="backgroundTint">@color/gray_light</item>
@@ -54,21 +60,22 @@
 
 	<!-- EditText -->
 	<style name="Widget.AlarmOptionDialog.EditText" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-		<item name="boxCornerRadiusTopStart">10dp</item>
-		<item name="boxCornerRadiusTopEnd">10dp</item>
-		<item name="boxCornerRadiusBottomStart">10dp</item>
-		<item name="boxCornerRadiusBottomEnd">10dp</item>
-		<item name="boxStrokeWidth">@dimen/line</item>
+		<item name="boxCornerRadiusTopStart">@dimen/radius_input</item>
+		<item name="boxCornerRadiusTopEnd">@dimen/radius_input</item>
+		<item name="boxCornerRadiusBottomStart">@dimen/radius_input</item>
+		<item name="boxCornerRadiusBottomEnd">@dimen/radius_input</item>
+		<item name="boxStrokeWidth">@dimen/zero</item>
 		<item name="boxBackgroundColor">@color/gray_light</item>
 	</style>
 
 	<!-- Dropdown -->
 	<style name="Widget.AlarmOptionDialog.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-		<item name="boxCornerRadiusTopStart">10dp</item>
-		<item name="boxCornerRadiusTopEnd">10dp</item>
-		<item name="boxCornerRadiusBottomStart">10dp</item>
-		<item name="boxCornerRadiusBottomEnd">10dp</item>
-		<item name="boxStrokeWidth">@dimen/twoline</item>
+		<item name="boxCornerRadiusTopStart">@dimen/radius_input</item>
+		<item name="boxCornerRadiusTopEnd">@dimen/radius_input</item>
+		<item name="boxCornerRadiusBottomStart">@dimen/radius_input</item>
+		<item name="boxCornerRadiusBottomEnd">@dimen/radius_input</item>
+		<item name="boxStrokeWidth">@dimen/zero</item>
+		<item name="boxBackgroundColor">@color/gray_light</item>
 	</style>
 
 	<!-- Dropdown row -->

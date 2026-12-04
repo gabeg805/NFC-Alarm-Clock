@@ -143,7 +143,7 @@ fun NacAlarm.updateMediaFromDb(
 /**
  * Store alarms in a Room database.
  */
-@Database(version = 51,
+@Database(version = 52,
 	entities = [
 		NacAlarm::class,
 		NacAlarmCreatedStatistic::class,
@@ -204,6 +204,7 @@ fun NacAlarm.updateMediaFromDb(
 		AutoMigration(from = 48, to = 49),
 		AutoMigration(from = 49, to = 50),
 		AutoMigration(from = 50, to = 51),
+		AutoMigration(from = 51, to = 52),
 	]
 )
 @TypeConverters(NacAlarmTypeConverters::class, NacStatisticTypeConverters::class)

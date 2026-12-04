@@ -195,7 +195,7 @@
 				android:layout_centerHorizontal="true"
 				android:textColor="@color/white"
 				android:textSize="@dimen/tsz_tiny"
-				android:textStyle="bold"
+				android:fontFamily="sans-serif-medium"
 				android:text="@string/action_alarm_snooze"
 				/>
 		</RelativeLayout>
@@ -227,7 +227,7 @@
 				android:layout_centerHorizontal="true"
 				android:textColor="@color/white"
 				android:textSize="@dimen/tsz_tiny"
-				android:textStyle="bold"
+				android:fontFamily="sans-serif-medium"
 				android:text="@string/action_alarm_dismiss"
 				/>
 		</RelativeLayout>

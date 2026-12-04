@@ -176,6 +176,9 @@ class NacDateAndTimePickerDialog
 		// Super
 		super.onViewCreated(view, savedInstanceState)
 
+		// The layout draws its own rounded surface
+		dialog?.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
 		// Get the bundle
 		val alarm = arguments?.getAlarm()!!
 

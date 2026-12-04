@@ -2,22 +2,31 @@
 <resources>
 
 	<!-- Button -->
-	<style name="Widget.AlarmOptionMain.Button" parent="Widget.Material3.Button.OutlinedButton">
-		<item name="android:paddingTop">@dimen/tiny</item>
-		<item name="android:paddingBottom">@dimen/tiny</item>
+	<style name="Widget.AlarmOptionMain.Button" parent="Widget.Material3.Button.UnelevatedButton">
+		<item name="android:minHeight">@dimen/row_height</item>
+		<item name="android:insetTop">@dimen/twoline</item>
+		<item name="android:insetBottom">@dimen/twoline</item>
+		<item name="android:paddingStart">@dimen/medium</item>
+		<item name="android:paddingEnd">@dimen/small</item>
+		<item name="android:fontFamily">sans-serif</item>
+		<item name="android:letterSpacing">0</item>
+		<item name="android:textAlignment">viewStart</item>
 		<item name="android:textColor">@color/white</item>
 		<item name="android:textSize">@dimen/tsz_normal</item>
-		<item name="cornerRadius">@dimen/tiny</item>
+		<item name="backgroundTint">@color/gray_light</item>
+		<item name="cornerRadius">@dimen/radius_input</item>
+		<item name="icon">@drawable/arrow_right</item>
+		<item name="iconGravity">end</item>
+		<item name="iconSize">@dimen/isz_small</item>
+		<item name="iconTint">@color/white_duller</item>
 	</style>
 
 	<!-- Separator -->
 	<style name="Widget.AlarmOptionMain.Separator" parent="">
-		<item name="android:layout_width">@dimen/xxxlarge</item>
-		<item name="android:layout_height">@dimen/twoline</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">@dimen/medium</item>
 		<item name="android:layout_gravity">center_horizontal</item>
-		<item name="android:layout_marginTop">@dimen/small</item>
-		<item name="android:layout_marginBottom">@dimen/small</item>
-		<item name="android:background">@color/orange</item>
+		<item name="android:background">@android:color/transparent</item>
 	</style>
 
 </resources>

@@ -226,6 +226,7 @@ class NacClockWidgetConfigureActivity : AppCompatActivity()
 		binding.timeLayoutBoldMinuteSwitch.setupSwitchColor(sharedPreferences)
 		binding.timeLayoutBoldAmPmSwitch.setupSwitchColor(sharedPreferences)
 		binding.alarmLayoutBoldSwitch.setupSwitchColor(sharedPreferences)
+		binding.alarmLayoutShowDaySwitch.setupSwitchColor(sharedPreferences)
 		binding.alarmLayoutShowAppSpecificSwitch.setupSwitchColor(sharedPreferences)
 
 		// Radio groups
@@ -268,6 +269,7 @@ class NacClockWidgetConfigureActivity : AppCompatActivity()
 		binding.timeLayoutBoldMinuteSwitch.isChecked = sharedPreferences.shouldClockWidgetBoldMinute
 		binding.timeLayoutBoldAmPmSwitch.isChecked = sharedPreferences.shouldClockWidgetBoldAmPm
 		binding.alarmLayoutBoldSwitch.isChecked = sharedPreferences.shouldClockWidgetBoldAlarmTime
+		binding.alarmLayoutShowDaySwitch.isChecked = sharedPreferences.shouldClockWidgetShowAlarmDay
 		binding.alarmLayoutShowAppSpecificSwitch.isChecked = sharedPreferences.shouldClockWidgetShowAppSpecificAlarms
 		binding.alarmLayoutShowAppSpecificDescription.text =
 			if (sharedPreferences.shouldClockWidgetShowAppSpecificAlarms)
@@ -379,6 +381,18 @@ class NacClockWidgetConfigureActivity : AppCompatActivity()
 			binding.previewWidget.widgetAlarmTimeBold.visibility = if (shouldShowAlarmTimeBold) View.VISIBLE else View.GONE
 			binding.previewWidget.widgetAlarmTimeBoldAbove.visibility = if (shouldShowAlarmTimeBold) View.VISIBLE else View.GONE
 			binding.previewWidget.widgetAlarmTimeBoldBelow.visibility = if (shouldShowAlarmTimeBold) View.VISIBLE else View.GONE
+
+		}
+
+		// Show alarm day
+		binding.alarmLayoutShowDayContainer.setOnClickListener {
+
+			// Toggle the state
+			binding.alarmLayoutShowDaySwitch.toggle()
+			sharedPreferences.shouldClockWidgetShowAlarmDay = binding.alarmLayoutShowDaySwitch.isChecked
+
+			// Update the preview
+			updatePreviewAlarmTimeText()
 
 		}
 
@@ -1042,6 +1056,24 @@ class NacClockWidgetConfigureActivity : AppCompatActivity()
 	}
 
 	/**
+	 * Update the example alarm time text in the widget preview.
+	 */
+	private fun updatePreviewAlarmTimeText()
+	{
+		// Get the example alarm time
+		val time = NacCalendar.getFullTime(this, exampleAlarmCalendar,
+			showDay = sharedPreferences.shouldClockWidgetShowAlarmDay)
+
+		// Set the text
+		binding.previewWidget.widgetAlarmTime.text = time
+		binding.previewWidget.widgetAlarmTimeAbove.text = time
+		binding.previewWidget.widgetAlarmTimeBelow.text = time
+		binding.previewWidget.widgetAlarmTimeBold.text = time
+		binding.previewWidget.widgetAlarmTimeBoldAbove.text = time
+		binding.previewWidget.widgetAlarmTimeBoldBelow.text = time
+	}
+
+	/**
 	 * Setup the widget preview.
 	 */
 	private fun setupWidgetPreview()
@@ -1079,13 +1111,7 @@ class NacClockWidgetConfigureActivity : AppCompatActivity()
 		binding.previewWidget.widgetAlarmBelowContainer.gravity = sharedPreferences.clockWidgetGeneralAlignment
 
 		// Example alarm time
-		val time = NacCalendar.getFullTime(this, exampleAlarmCalendar)
-		binding.previewWidget.widgetAlarmTime.text = time
-		binding.previewWidget.widgetAlarmTimeAbove.text = time
-		binding.previewWidget.widgetAlarmTimeBelow.text = time
-		binding.previewWidget.widgetAlarmTimeBold.text = time
-		binding.previewWidget.widgetAlarmTimeBoldAbove.text = time
-		binding.previewWidget.widgetAlarmTimeBoldBelow.text = time
+		updatePreviewAlarmTimeText()
 
 		// Background color and transparency
 		binding.previewParent.setBackgroundColor(helper.bgColor)

@@ -25,7 +25,7 @@
 		android:layout_gravity="center"
 		android:textColor="@color/white"
 		android:textSize="@dimen/tsz_large"
-		android:textStyle="bold"
+		android:fontFamily="sans-serif-medium"
 		/>
 
 	<TextView

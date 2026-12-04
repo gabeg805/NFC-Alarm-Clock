@@ -6,9 +6,43 @@
 		<item name="android:navigationBarColor">@color/black</item>
 
 		<item name="colorAccent">@color/orange</item>
+		<item name="android:colorAccent">@color/orange</item>
 		<item name="colorError">@color/red</item>
-		<item name="colorOnPrimary">@color/white</item>
+
+		<!-- Accent. The theme color the user picks is applied in code -->
+		<item name="colorPrimary">@color/orange</item>
+		<item name="colorOnPrimary">@color/black</item>
+		<item name="colorPrimaryContainer">@color/gray_light</item>
+		<item name="colorOnPrimaryContainer">@color/white</item>
+		<item name="colorSecondary">@color/orange</item>
 		<item name="colorOnSecondary">@color/black</item>
+		<item name="colorSecondaryContainer">@color/gray_light</item>
+		<item name="colorOnSecondaryContainer">@color/white</item>
+		<item name="colorTertiary">@color/orange</item>
+		<item name="colorOnTertiary">@color/black</item>
+
+		<!-- Surfaces: base, card, raised, input -->
+		<item name="android:colorBackground">@color/black</item>
+		<item name="colorSurface">@color/gray_dark</item>
+		<item name="colorSurfaceVariant">@color/gray_light</item>
+		<item name="colorOnSurfaceVariant">@color/white_dull</item>
+		<item name="colorSurfaceContainerLowest">@color/black</item>
+		<item name="colorSurfaceContainerLow">@color/gray_dark</item>
+		<item name="colorSurfaceContainer">@color/gray_dark2</item>
+		<item name="colorSurfaceContainerHigh">@color/gray</item>
+		<item name="colorSurfaceContainerHighest">@color/gray_light</item>
+		<item name="colorOutline">@color/white_duller</item>
+		<item name="colorOutlineVariant">@color/gray_light</item>
+
+		<!-- Shapes: inputs 14dp, cards 20dp, sheets and dialogs 28dp, buttons pill -->
+		<item name="shapeAppearanceCornerExtraSmall">@style/Shape.Input</item>
+		<item name="shapeAppearanceCornerSmall">@style/Shape.Input</item>
+		<item name="shapeAppearanceCornerMedium">@style/Shape.Card</item>
+		<item name="shapeAppearanceCornerLarge">@style/Shape.Card</item>
+		<item name="shapeAppearanceCornerExtraLarge">@style/Shape.Sheet</item>
+
+		<!-- Dialogs -->
+		<item name="android:alertDialogTheme">@style/Widget.AlertDialogTheme</item>
 		<item name="colorOnBackground">@color/white</item>
 		<item name="colorOnSurface">@color/white</item>
 		<item name="colorOnError">@color/white</item>
@@ -31,7 +65,7 @@
 		<item name="colorCardExpanded">@color/gray</item>
 
 		<!-- Activity background -->
-		<item name="android:windowBackground">?attr/colorCard</item>
+		<item name="android:windowBackground">@color/black</item>
 
 		<!-- Bottom sheet dialog -->
 		<item name="bottomSheetDialogTheme">@style/CustomBottomSheetDialogTheme</item>
@@ -72,6 +106,50 @@
 		<item name="textAppearanceLabelSmall">@style/TextAppearance.Material3.LabelSmall</item>
 	</style>
 
+	<!-- Shapes -->
+	<style name="Shape.Input" parent="ShapeAppearance.Material3.Corner.Small">
+		<item name="cornerSize">@dimen/radius_input</item>
+	</style>
+
+	<style name="Shape.Card" parent="ShapeAppearance.Material3.Corner.Medium">
+		<item name="cornerSize">@dimen/radius_card</item>
+	</style>
+
+	<style name="Shape.Sheet" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+		<item name="cornerSize">@dimen/radius_sheet</item>
+	</style>
+
+	<style name="Shape.Circle" parent="">
+		<item name="cornerFamily">rounded</item>
+		<item name="cornerSize">50%</item>
+	</style>
+
+	<!-- Alert dialog -->
+	<style name="Widget.AlertDialogTheme" parent="android:Theme.Material.Dialog.Alert">
+		<item name="android:windowBackground">@drawable/dialog_background</item>
+		<item name="android:colorAccent">@color/orange</item>
+		<item name="android:colorBackground">@color/gray</item>
+		<item name="android:textColorPrimary">@color/white</item>
+		<item name="android:textColorSecondary">@color/white_dull</item>
+		<item name="android:windowTitleStyle">@style/Widget.AlertDialogTitle</item>
+		<item name="android:buttonBarButtonStyle">@style/Widget.AlertDialogButton</item>
+	</style>
+
+	<style name="Widget.AlertDialogTitle" parent="android:TextAppearance.Material.Title">
+		<item name="android:textColor">@color/white</item>
+		<item name="android:textSize">@dimen/tsz_large</item>
+		<item name="android:fontFamily">sans-serif-medium</item>
+	</style>
+
+	<style name="Widget.AlertDialogButton" parent="android:Widget.Material.Button.Borderless.Colored">
+		<item name="android:fontFamily">sans-serif-medium</item>
+		<item name="android:letterSpacing">0.02</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:textSize">@dimen/tsz_small</item>
+		<!-- Needed: the parent only colors via textAppearance, which the button's default colorOnPrimary overrides -->
+		<item name="android:textColor">@color/dialog_button_text</item>
+	</style>
+
 	<!-- Declare the main app theme so that it is inheritable in version specific styles -->
 	<style name="AppTheme" parent="BaseAppTheme" />
 
@@ -82,6 +160,7 @@
 
 	<style name="CustomBottomSheetStyle" parent="Widget.Material3.BottomSheet.Modal">
 		<item name="backgroundTint">?attr/colorCardExpanded</item>
+		<item name="shapeAppearance">@style/Shape.Sheet</item>
 	</style>
 
 	<!-- No action bar (largely for main activity) -->
@@ -176,35 +255,42 @@
 	<style name="Widget.TextView.Summary" parent="Widget.TextView.Secondary">
 		<item name="android:maxLength">@integer/max_entry_length</item>
 		<item name="android:maxLines">1</item>
-		<item name="android:textStyle">bold</item>
+		<item name="android:fontFamily">sans-serif-medium</item>
+	</style>
+
+	<!-- Large digits, such as the time of an alarm -->
+	<style name="Widget.TextView.Digits" parent="Widget.TextView.Primary">
+		<item name="android:fontFamily">sans-serif-light</item>
+		<item name="android:fontFeatureSettings">tnum</item>
+		<item name="android:letterSpacing">-0.02</item>
 	</style>
 
 	<!-- Time picker -->
 	<style name="Widget.TimePickerTheme" parent="BaseAppTheme">
 		<item name="android:textColorPrimary">@color/white</item>
-		<item name="android:textColorSecondary">@color/gray_light</item>
+		<item name="android:textColorSecondary">@color/white_duller</item>
 	</style>
 
 	<style name="Widget.TimePickerStyle" parent="Widget.Material3.MaterialTimePicker">
 		<!-- Unable to change this one programatically, otherwise, could do custom accent color -->
 		<!-- <item name="android:numbersSelectorColor">@color/red</item> -->
-		<item name="android:headerBackground">@color/gray_dark2</item>
-		<item name="android:numbersBackgroundColor">@color/gray_dark2</item>
+		<item name="android:headerBackground">@android:color/transparent</item>
+		<item name="android:numbersBackgroundColor">@color/gray_light</item>
 	</style>
 
 	<!-- Date picker -->
 	<style name="Widget.DatePickerTheme" parent="BaseAppTheme">
 		<item name="android:textColorPrimary">@color/white</item>
-		<item name="android:textColorSecondary">@color/gray_light</item>
+		<item name="android:textColorSecondary">@color/white_duller</item>
 	</style>
 
 	<style name="Widget.DatePickerStyle" parent="Widget.Material3.MaterialCalendar">
-		<item name="android:headerBackground">@color/gray_dark2</item>
+		<item name="android:headerBackground">@android:color/transparent</item>
 	</style>
 
 	<!-- Snackbar -->
 	<style name="Widget.Snackbar" parent="Widget.Material3.Snackbar">
-		<item name="backgroundTint">@color/gray</item>
+		<item name="backgroundTint">@color/gray_light</item>
 		<item name="actionTextColorAlpha">1</item>
 	</style>
 
@@ -218,15 +304,15 @@
 
 	<!-- Tab layout -->
 	<style name="My.TabLayout" parent="Widget.Material3.TabLayout">
-		<item name="android:textAllCaps">true</item>
+		<item name="android:textAllCaps">false</item>
 		<item name="android:textSize">@dimen/tsz_small</item>
-		<item name="android:textStyle">bold</item>
+		<item name="android:fontFamily">sans-serif-medium</item>
 	</style>
 
 	<!-- Tab layout -->
 	<style name="My.MediaPicker.Button" parent="Widget.Material3.Button">
 		<item name="android:background">?android:attr/selectableItemBackground</item>
-		<item name="android:textAllCaps">true</item>
+		<item name="android:textAllCaps">false</item>
 		<item name="android:textSize">@dimen/tsz_small</item>
 	</style>
 
@@ -245,8 +331,8 @@
 	<style name="Widget.General.Separator" parent="">
 		<item name="android:layout_width">match_parent</item>
 		<item name="android:layout_height">@dimen/line</item>
-		<item name="android:alpha">0.3</item>
-		<item name="android:background">@color/white</item>
+		<item name="android:alpha">1</item>
+		<item name="android:background">@color/gray_light</item>
 	</style>
 
 </resources>

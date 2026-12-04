@@ -335,6 +335,14 @@ class NacGeneralSettingFragment
 							sharedPreferences!!.shouldUseTtsForReminder = a.shouldUseTts && a.shouldUseTtsForReminder
 						}
 
+						// Google Home
+						R.id.nacGoogleHomeDialog -> {
+							NacLog.i("Saving default alarm Google Home options")
+							sharedPreferences!!.shouldUseGoogleHome = a.shouldUseGoogleHome
+							sharedPreferences!!.timeToRunGoogleHome = a.timeToRunGoogleHome
+							sharedPreferences!!.googleHomeActions = a.googleHomeActions
+						}
+
 						// Volume
 						R.id.nacVolumeOptionsDialog -> {
 							NacLog.i("Saving default alarm volume options")

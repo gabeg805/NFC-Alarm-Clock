@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">টাইমার বাতিল করা হয়েছে</string>
 	<string name="message_alarm_snooze">স্নুজ করা অ্যালার্ম</string>
 	<string name="message_statistics_started_on">পরিসংখ্যান শুরু হয়েছে</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">প্রয়োজন</string>
 	<string name="message_optional">ঐচ্ছিক</string>
 	<string name="message_already_have_permission">আপনি ইতিমধ্যে এই অনুমতি আছে</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">প্রান্তিককরণ</string>
 	<string name="title_position">অবস্থান</string>
 	<string name="title_only_show_app_alarms">শুধুমাত্র অ্যাপ অ্যালার্ম দেখান</string>
+	<string name="title_show_day">দিন দেখান</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home_use">Google Home অ্যাকশন চালান</string>
+	<string name="description_google_home_use">অ্যালার্মের আগে ডিভাইস নিয়ন্ত্রণ করুন।</string>
+	<string name="description_google_home_how_early">অ্যালার্মের আগের সময়।</string>
+	<string name="title_google_home_devices">ডিভাইস</string>
+	<string name="description_google_home_devices">সম্পাদনা করতে একটি ডিভাইসে ট্যাপ করুন।</string>
+	<string name="action_google_home_add_device">ডিভাইস যোগ করুন</string>
+	<string name="action_google_home_change_account">Google অ্যাকাউন্ট পরিবর্তন করুন</string>
+	<string name="title_google_home_select_device">ডিভাইস নির্বাচন করুন</string>
+	<string name="title_google_home_power">পাওয়ার</string>
+	<string name="title_google_home_mode">মোড</string>
+	<string name="title_google_home_temperature">তাপমাত্রা</string>
+	<string name="title_google_home_fahrenheit">ফারেনহাইট (°F)</string>
+	<string name="title_google_home_fan">ফ্যানের গতি</string>
+	<string name="word_no_change">কোনো পরিবর্তন নেই</string>
+	<string name="word_on">চালু</string>
+	<string name="word_off">বন্ধ</string>
+	<string name="word_heat">গরম</string>
+	<string name="word_cool">ঠান্ডা</string>
+	<string name="word_auto">স্বয়ংক্রিয়</string>
+	<string name="word_low">কম</string>
+	<string name="word_medium">মাঝারি</string>
+	<string name="word_high">বেশি</string>
+	<string name="message_google_home_link_failed">Google Home লিঙ্ক করা যায়নি।</string>
+	<string name="message_google_home_no_devices">কোনো সমর্থিত ডিভাইস পাওয়া যায়নি।</string>
+	<string name="message_google_home_running">অ্যালার্মের আগে অ্যাকশন চলছে</string>
+	<string name="message_google_home_failed">কিছু অ্যাকশন ব্যর্থ হয়েছে।</string>
+	<string name="action_google_home_test">পরীক্ষা</string>
+	<string name="message_google_home_testing">পরীক্ষা চলছে…</string>
+	<string name="message_google_home_test_done">পরীক্ষা সম্পন্ন।</string>
+	<string name="message_google_home_test_failed">ব্যর্থ: %2$d-এর মধ্যে %1$d</string>
+	<string name="message_google_home_fan_summary">ফ্যান: %1$s</string>
+	<string name="description_google_home_channel">অ্যালার্মের আগে চলা অ্যাকশন।</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">আপনার ব্যবহার করা সবচেয়ে কাস্টমাইজযোগ্য অ্যালার্ম ক্লক অ্যাপে আপনাকে স্বাগতম।</string>

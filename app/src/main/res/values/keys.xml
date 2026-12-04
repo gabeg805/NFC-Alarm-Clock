@@ -111,6 +111,9 @@
 	<string name="key_default_alarm_reminder_time_to_show_reminder">pref_time_to_show_reminder</string>
 	<string name="key_default_alarm_reminder_frequency">pref_reminder_frequency</string>
 	<string name="key_default_alarm_reminder_should_use_tts_for_reminder">pref_should_use_tts_for_reminder</string>
+	<string name="key_default_alarm_should_use_google_home">pref_default_alarm_should_use_google_home</string>
+	<string name="key_default_alarm_time_to_run_google_home">pref_default_alarm_time_to_run_google_home</string>
+	<string name="key_default_alarm_google_home_actions">pref_default_alarm_google_home_actions</string>
 
 	<!-- Default timer -->
 	<string name="key_default_timer_repeat_should_repeat">pref_repeat_timer</string>
@@ -239,6 +242,8 @@
 	<!-- Widget alarm -->
 	<string name="key_clock_widget_show_alarm">pref_clock_widget_show_alarm</string>
 	<string name="key_clock_widget_bold_alarm_time">pref_clock_widget_bold_alarm_time</string>
+	<string name="key_clock_widget_show_alarm_day">pref_clock_widget_show_alarm_day</string>
+	<string name="key_google_home_use_fahrenheit">pref_google_home_use_fahrenheit</string>
 	<string name="key_clock_widget_color_alarm_time">pref_clock_widget_color_alarm_time</string>
 	<string name="key_clock_widget_color_alarm_icon">pref_clock_widget_color_alarm_icon</string>
 	<string name="key_clock_widget_position_alarm_time_above_date">pref_clock_widget_position_alarm_time_above_date</string>

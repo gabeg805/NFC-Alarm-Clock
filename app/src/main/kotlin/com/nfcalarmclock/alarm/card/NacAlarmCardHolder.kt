@@ -1193,7 +1193,7 @@ class NacAlarmCardHolder(root: View)
 		val color = MaterialColors.getColor(context, R.attr.colorCard, grayDark)
 
 		// Set the color
-		cardView.setBackgroundColor(color)
+		cardView.setCardBackgroundColor(color)
 	}
 
 	/**
@@ -1247,7 +1247,7 @@ class NacAlarmCardHolder(root: View)
 		val color = MaterialColors.getColor(context, R.attr.colorCardExpanded, gray)
 
 		// Set the color
-		cardView.setBackgroundColor(color)
+		cardView.setCardBackgroundColor(color)
 	}
 
 	/**

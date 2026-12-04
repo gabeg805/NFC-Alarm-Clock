@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Sveglia posticipata</string>
 	<string name="message_timer_dismiss">Timer disattivato</string>
 	<string name="message_statistics_started_on">le statistiche sono iniziate il</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Necessario</string>
 	<string name="message_optional">Opzionale</string>
 	<string name="message_already_have_permission">Hai già questo permesso</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">Allineamento</string>
 	<string name="title_position">Posizione</string>
 	<string name="title_only_show_app_alarms">Mostra solo gli avvisi dell\'app</string>
+	<string name="title_show_day">Mostra giorno</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home_use">Esegui azioni Google Home</string>
+	<string name="description_google_home_use">Controlla i dispositivi prima della sveglia.</string>
+	<string name="description_google_home_how_early">Tempo prima della sveglia.</string>
+	<string name="title_google_home_devices">Dispositivi</string>
+	<string name="description_google_home_devices">Tocca un dispositivo per modificarlo.</string>
+	<string name="action_google_home_add_device">Aggiungi dispositivo</string>
+	<string name="action_google_home_change_account">Cambia account Google</string>
+	<string name="title_google_home_select_device">Seleziona dispositivo</string>
+	<string name="title_google_home_power">Alimentazione</string>
+	<string name="title_google_home_mode">Modalità</string>
+	<string name="title_google_home_temperature">Temperatura</string>
+	<string name="title_google_home_fahrenheit">Fahrenheit (°F)</string>
+	<string name="title_google_home_fan">Velocità ventola</string>
+	<string name="word_no_change">Nessuna modifica</string>
+	<string name="word_on">Acceso</string>
+	<string name="word_off">Spento</string>
+	<string name="word_heat">Caldo</string>
+	<string name="word_cool">Freddo</string>
+	<string name="word_auto">Auto</string>
+	<string name="word_low">Bassa</string>
+	<string name="word_medium">Media</string>
+	<string name="word_high">Alta</string>
+	<string name="message_google_home_link_failed">Impossibile collegare Google Home.</string>
+	<string name="message_google_home_no_devices">Nessun dispositivo supportato trovato.</string>
+	<string name="message_google_home_running">Esecuzione azioni prima della sveglia</string>
+	<string name="message_google_home_failed">Alcune azioni non sono riuscite.</string>
+	<string name="action_google_home_test">Prova</string>
+	<string name="message_google_home_testing">Prova in corso…</string>
+	<string name="message_google_home_test_done">Prova completata.</string>
+	<string name="message_google_home_test_failed">Non riuscite: %1$d su %2$d</string>
+	<string name="message_google_home_fan_summary">Ventola: %1$s</string>
+	<string name="description_google_home_channel">Azioni eseguite prima di una sveglia.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Benvenuti nell\'app sveglia più personalizzabile che abbiate mai usato.</string>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:layout_marginBottom="@dimen/tiny"
+	android:background="@drawable/row_background"
+	android:gravity="center_vertical"
+	android:minHeight="@dimen/row_height"
+	android:orientation="horizontal"
+	android:paddingStart="@dimen/normal"
+	android:paddingEnd="@dimen/nudge"
+	android:paddingTop="@dimen/small"
+	android:paddingBottom="@dimen/small">
+
+	<LinearLayout
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_weight="1"
+		android:orientation="vertical">
+
+		<!-- Device name -->
+		<TextView
+			style="@style/Widget.AlarmOptionDialog.Title"
+			android:id="@+id/google_home_action_name"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			/>
+
+		<!-- Action summary -->
+		<TextView
+			style="@style/Widget.TextView.Secondary"
+			android:id="@+id/google_home_action_summary"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			/>
+	</LinearLayout>
+
+	<!-- Delete -->
+	<ImageButton
+		android:id="@+id/google_home_action_delete"
+		android:layout_width="@dimen/touch"
+		android:layout_height="@dimen/touch"
+		android:background="?attr/selectableItemBackgroundBorderless"
+		android:contentDescription="@string/action_alarm_delete"
+		android:src="@drawable/delete"
+		app:tint="@color/white_dull"
+		/>
+
+</LinearLayout>

@@ -594,7 +594,8 @@ internal class NacClockWidgetDataHelper(
 			}
 
 			// Return the alarm time as a spannable string
-			return NacCalendar.getFullTime(context, nextAlarmCal!!).replace("  ", " ")
+			return NacCalendar.getFullTime(context, nextAlarmCal!!,
+				showDay = sharedPreferences.shouldClockWidgetShowAlarmDay).replace("  ", " ")
 		}
 
 	/**

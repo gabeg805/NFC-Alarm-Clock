@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content">
+
+	<!-- Use Google Home title, description, and switch -->
+	<RelativeLayout
+		android:id="@+id/google_home_use_container"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+		<!-- Title -->
+		<TextView
+			style="@style/Widget.AlarmOptionDialog.Title"
+			android:id="@+id/google_home_use_title"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_toStartOf="@id/google_home_use_switch"
+			android:text="@string/title_google_home_use"
+			/>
+
+		<!-- Description -->
+		<TextView
+			style="@style/Widget.AlarmOptionDialog.Description"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/google_home_use_title"
+			android:layout_toStartOf="@id/google_home_use_switch"
+			android:text="@string/description_google_home_use"
+			/>
+
+		<!-- Switch -->
+		<androidx.appcompat.widget.SwitchCompat
+			android:id="@+id/google_home_use_switch"
+			android:layout_width="@dimen/touch"
+			android:layout_height="@dimen/touch"
+			android:layout_alignParentEnd="true"
+			android:layout_centerVertical="true"
+			android:clickable="false"
+			/>
+	</RelativeLayout>
+
+	<!-- Separator -->
+	<Space style="@style/Widget.AlarmOptionDialog.SeparatorAfterCheckBox" />
+
+	<!-- How early title -->
+	<TextView
+		style="@style/Widget.AlarmOptionDialog.Title"
+		android:id="@+id/google_home_how_early_title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/title_upcoming_reminder_how_early"
+		/>
+
+	<!-- How early description -->
+	<TextView
+		style="@style/Widget.AlarmOptionDialog.Description"
+		android:id="@+id/google_home_how_early_description"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/description_google_home_how_early"
+		/>
+
+	<!-- How early the actions should run -->
+	<com.google.android.material.textfield.TextInputLayout
+		style="@style/Widget.AlarmOptionDialog.DropdownRow"
+		android:id="@+id/google_home_how_early_input_layout"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+		<com.google.android.material.textfield.MaterialAutoCompleteTextView
+			android:id="@+id/google_home_how_early_dropdown_menu"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:inputType="none"
+			/>
+	</com.google.android.material.textfield.TextInputLayout>
+
+	<!-- Separator -->
+	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
+
+	<!-- Devices title -->
+	<TextView
+		style="@style/Widget.AlarmOptionDialog.Title"
+		android:id="@+id/google_home_devices_title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/title_google_home_devices"
+		/>
+
+	<!-- Devices description -->
+	<TextView
+		style="@style/Widget.AlarmOptionDialog.Description"
+		android:id="@+id/google_home_devices_description"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/description_google_home_devices"
+		/>
+
+	<!-- List of device actions -->
+	<LinearLayout
+		android:id="@+id/google_home_device_list"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		/>
+
+	<!-- Device buttons. Wrapped, since NacAlarmOptionLayout moves direct buttons
+		 below OK/Cancel -->
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal">
+
+			<!-- Add device -->
+			<com.google.android.material.button.MaterialButton
+				style="@style/Widget.AlarmOptionDialog.Button"
+				android:id="@+id/google_home_add_device_button"
+				android:layout_width="0dp"
+				android:layout_weight="1"
+				android:layout_marginStart="0dp"
+				android:layout_marginEnd="@dimen/small"
+				android:text="@string/action_google_home_add_device"
+				/>
+
+			<!-- Test all the actions now -->
+			<com.google.android.material.button.MaterialButton
+				style="@style/Widget.AlarmOptionDialog.Button"
+				android:id="@+id/google_home_test_button"
+				android:layout_width="0dp"
+				android:layout_weight="1"
+				android:layout_marginStart="@dimen/small"
+				android:layout_marginEnd="0dp"
+				android:text="@string/action_google_home_test"
+				/>
+
+		</LinearLayout>
+
+		<!-- Change account -->
+		<com.google.android.material.button.MaterialButton
+			style="@style/Widget.Material3.Button.TextButton"
+			android:id="@+id/google_home_change_account_button"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center_horizontal"
+			android:text="@string/action_google_home_change_account"
+			android:textColor="@color/white"
+			/>
+
+	</LinearLayout>
+
+	<!-- Separator -->
+	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
+
+</com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout>

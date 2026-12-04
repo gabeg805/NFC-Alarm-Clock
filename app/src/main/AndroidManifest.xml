@@ -159,6 +159,13 @@
 			android:exported="false"
 			/>
 
+		<!-- Google Home actions before an alarm -->
+		<service
+			android:name=".alarm.options.googlehome.NacGoogleHomeService"
+			android:foregroundServiceType="systemExempted"
+			android:exported="false"
+			/>
+
 		<!-- Dismiss early -->
 		<service
 			android:name=".alarm.options.dismissoptions.NacDismissEarlyService"

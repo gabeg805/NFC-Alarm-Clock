@@ -4,14 +4,13 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:id="@+id/protection_layout"
 	android:layout_width="match_parent"
-	android:layout_height="match_parent"
-	android:background="@color/black">
+	android:layout_height="match_parent">
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:id="@+id/constraint_layout"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
-		android:background="?attr/colorCard">
+		android:background="@color/black">
 
 		<!-- Toolbar -->
 		<com.google.android.material.appbar.AppBarLayout
@@ -60,6 +59,7 @@
 			android:layout_height="@dimen/isz_attention"
 			android:layout_marginBottom="24dp"
 			android:src="@drawable/plus"
+			app:shapeAppearanceOverlay="@style/Shape.Circle"
 			app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintEnd_toEndOf="parent"

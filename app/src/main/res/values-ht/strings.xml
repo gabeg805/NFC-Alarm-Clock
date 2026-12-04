@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">Revèy ki fèmen</string>
 	<string name="message_alarm_snooze">Alam snoozed</string>
 	<string name="message_statistics_started_on">Estatistik te kòmanse sou</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Obligatwa</string>
 	<string name="message_optional">Si ou vle</string>
 	<string name="message_already_have_permission">Ou deja gen pèmisyon sa a</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">Aliyman</string>
 	<string name="title_position">Pozisyon</string>
 	<string name="title_only_show_app_alarms">Montre sèlman alam aplikasyon yo</string>
+	<string name="title_show_day">Montre jou a</string>
+
+	<!-- Google Home -->
+	<string name="title_google_home_use">Kouri aksyon Google Home</string>
+	<string name="description_google_home_use">Kontwole aparèy anvan alam lan.</string>
+	<string name="description_google_home_how_early">Tan anvan alam lan.</string>
+	<string name="title_google_home_devices">Aparèy</string>
+	<string name="description_google_home_devices">Tape sou yon aparèy pou modifye l.</string>
+	<string name="action_google_home_add_device">Ajoute aparèy</string>
+	<string name="action_google_home_change_account">Chanje kont Google</string>
+	<string name="title_google_home_select_device">Chwazi aparèy</string>
+	<string name="title_google_home_power">Kouran</string>
+	<string name="title_google_home_mode">Mòd</string>
+	<string name="title_google_home_temperature">Tanperati</string>
+	<string name="title_google_home_fahrenheit">Farennayt (°F)</string>
+	<string name="title_google_home_fan">Vitès vantilatè</string>
+	<string name="word_no_change">Pa gen chanjman</string>
+	<string name="word_on">Limen</string>
+	<string name="word_off">Etenn</string>
+	<string name="word_heat">Chofe</string>
+	<string name="word_cool">Refwadi</string>
+	<string name="word_auto">Otomatik</string>
+	<string name="word_low">Ba</string>
+	<string name="word_medium">Mwayen</string>
+	<string name="word_high">Wo</string>
+	<string name="message_google_home_link_failed">Pa ka konekte Google Home.</string>
+	<string name="message_google_home_no_devices">Pa jwenn okenn aparèy ki sipòte.</string>
+	<string name="message_google_home_running">Aksyon ap kouri anvan alam lan</string>
+	<string name="message_google_home_failed">Kèk aksyon echwe.</string>
+	<string name="action_google_home_test">Teste</string>
+	<string name="message_google_home_testing">Ap teste…</string>
+	<string name="message_google_home_test_done">Tès la fini.</string>
+	<string name="message_google_home_test_failed">Echwe: %1$d sou %2$d</string>
+	<string name="message_google_home_fan_summary">Vantilatè: %1$s</string>
+	<string name="description_google_home_channel">Aksyon ki kouri anvan yon alam.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Byenveni nan aplikasyon revèy ki pi personnalisable ou te janm itilize a.</string>

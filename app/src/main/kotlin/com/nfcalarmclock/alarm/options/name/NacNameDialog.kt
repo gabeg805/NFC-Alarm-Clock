@@ -82,7 +82,7 @@ class NacNameDialog
 		val editText: TextInputEditText = dialog!!.findViewById(R.id.name_entry)
 
 		// Set the dialog background color
-		dialog!!.window?.setBackgroundDrawableResource(R.color.gray)
+		dialog!!.window?.setBackgroundDrawableResource(R.drawable.dialog_background)
 
 		// Set text to show
 		editText.setText(defaultName)
