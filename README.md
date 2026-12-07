@@ -13,6 +13,7 @@ Customizable and feature-rich alarm clock app that allows you to:
 * Dismiss the alarm early so that you don't have to wait for it to go off
 * Set reminders for an alarm
 * See (simple) statistics on your alarm usage
+* See a log of Google Home runs and tests, with the exact errors
 * See how each permission in the app is used
 * Hide the day of the next alarm in the widget
 * Control Google Home devices before an alarm (Google Play build)
@@ -37,6 +38,15 @@ Or download the latest APK from the [Releases Section](https://github.com/gabeg8
 * Needs Android 10+ and Google Play services 26.43.32+.
 * Adds the `INTERNET` permission to the Google Play build only.
 * Per device: power, mode, temperature (°C/°F), fan speed.
+* Two device lists per alarm: a set time before it, and when it goes off (not after a snooze).
+* One notification per run: a line per device with what was done, or `Failed`. Tap → Logs.
+
+# Logs
+
+* Settings > Help > Logs. Google Home runs only: before/at alarm and **Test**.
+* ✓/✗ per device, steps, exact error. Filter: All / Errors.
+* Always on, last 200 runs (`files/google_home_runs.json`, device-protected storage).
+* Tap to expand, long press to copy. **Share** as text, **Clear** (asks first; deletes for good).
 * **Test** runs the actions now: all devices (Google Home dialog) or one device (device editor).
 * Also in the default alarm (Settings > General). New alarms copy its devices.
 

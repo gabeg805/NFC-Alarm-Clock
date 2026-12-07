@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">เรียกใช้การทำงาน Google Home</string>
-	<string name="description_google_home_use">ควบคุมอุปกรณ์ก่อนนาฬิกาปลุก</string>
+	<string name="description_google_home_use">ควบคุมอุปกรณ์ก่อนและเมื่อนาฬิกาปลุกดัง</string>
 	<string name="description_google_home_how_early">เวลาก่อนนาฬิกาปลุก</string>
-	<string name="title_google_home_devices">อุปกรณ์</string>
+	<string name="title_google_home_before_alarm">ก่อนนาฬิกาปลุก</string>
+	<string name="title_google_home_at_alarm">เมื่อนาฬิกาปลุกดัง</string>
 	<string name="description_google_home_devices">แตะอุปกรณ์เพื่อแก้ไข</string>
 	<string name="action_google_home_add_device">เพิ่มอุปกรณ์</string>
 	<string name="action_google_home_change_account">เปลี่ยนบัญชี Google</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">ไม่เปลี่ยนแปลง</string>
 	<string name="word_on">เปิด</string>
 	<string name="word_off">ปิด</string>
+	<string name="word_failed">ล้มเหลว</string>
 	<string name="word_heat">ทำความร้อน</string>
 	<string name="word_cool">ทำความเย็น</string>
 	<string name="word_auto">อัตโนมัติ</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">ไม่สามารถเชื่อมต่อ Google Home ได้</string>
 	<string name="message_google_home_no_devices">ไม่พบอุปกรณ์ที่รองรับ</string>
 	<string name="message_google_home_running">กำลังเรียกใช้การทำงานก่อนนาฬิกาปลุก</string>
-	<string name="message_google_home_failed">การทำงานบางอย่างล้มเหลว</string>
 	<string name="action_google_home_test">ทดสอบ</string>
 	<string name="message_google_home_testing">กำลังทดสอบ…</string>
 	<string name="message_google_home_test_done">ทดสอบเสร็จแล้ว</string>

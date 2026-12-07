@@ -150,7 +150,15 @@
 	<fragment
 		android:id="@+id/nacHelpSettingFragment"
 		android:name="com.nfcalarmclock.settings.NacHelpSettingFragment"
-		android:label="@string/title_setting_help" />
+		android:label="@string/title_setting_help">
+		<action
+			android:id="@+id/action_nacHelpSettingFragment_to_nacLogsFragment"
+			app:destination="@id/nacLogsFragment" />
+	</fragment>
+	<fragment
+		android:id="@+id/nacLogsFragment"
+		android:name="com.nfcalarmclock.log.NacLogsFragment"
+		android:label="@string/title_logs" />
 	<fragment
 		android:id="@+id/nacOnboardingFragment"
 		android:name="com.nfcalarmclock.onboarding.NacOnboardingFragment"

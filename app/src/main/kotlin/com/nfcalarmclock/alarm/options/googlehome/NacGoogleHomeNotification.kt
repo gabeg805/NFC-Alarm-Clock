@@ -12,24 +12,38 @@ import com.nfcalarmclock.view.notification.NacBaseNotificationBuilder
 import com.nfcalarmclock.view.toSpannedString
 
 /**
- * Notification shown while Google Home actions run before an alarm, or when they failed.
+ * Notification of the Google Home actions of an alarm: shown while they run, or
+ * with their result.
  *
  * @param context Context.
  * @param alarm Alarm.
- * @param failed Whether the actions failed.
+ * @param atAlarm Whether the actions run when the alarm goes off, instead of
+ *   before it.
+ * @param result Lines of the result, e.g. "Heater: On". Null while the actions run.
+ * @param hasFailed Whether an action of the result failed.
  */
 class NacGoogleHomeNotification(
 	context: Context,
 	private val alarm: NacAlarm,
-	private val failed: Boolean = false
+	private val atAlarm: Boolean = false,
+	private val result: List<String>? = null,
+	private val hasFailed: Boolean = false
 ) : NacBaseNotificationBuilder(context, "NacNotiChannelGoogleHome")
 {
 
 	/**
 	 * @see NacBaseNotificationBuilder.id
+	 *
+	 * One ID while running, since the service only has one foreground
+	 * notification. The results of before and at the alarm are kept apart.
 	 */
 	override val id: Int
-		get() = BASE_ID + alarm.id.toInt()
+		get() = when
+		{
+			result == null -> BASE_ID
+			atAlarm -> AT_ALARM_BASE_ID + alarm.id.toInt()
+			else -> BASE_ID + alarm.id.toInt()
+		}
 
 	/**
 	 * @see NacBaseNotificationBuilder.channelName
@@ -65,20 +79,19 @@ class NacGoogleHomeNotification(
 	 * @see NacBaseNotificationBuilder.contentText
 	 */
 	override val contentText: String
-		get() = if (failed)
+		get() = when
 		{
-			context.getString(R.string.message_google_home_failed)
-		}
-		else
-		{
-			context.getString(R.string.message_google_home_running)
+			result != null -> result.joinToString(" · ")
+			atAlarm -> context.getString(R.string.title_google_home_at_alarm)
+			else -> context.getString(R.string.message_google_home_running)
 		}
 
 	/**
 	 * @see NacBaseNotificationBuilder.contentPendingIntent
 	 */
 	override val contentPendingIntent: PendingIntent
-		get() = NacMainActivity.getStartPendingIntent(context)
+		get() = if (result != null) NacMainActivity.getShowLogsPendingIntent(context)
+			else NacMainActivity.getStartPendingIntent(context)
 
 	/**
 	 * Constructor.
@@ -102,8 +115,19 @@ class NacGoogleHomeNotification(
 			.setTicker(channelName)
 			.setColor(ContextCompat.getColor(context, R.color.ic_launcher_background))
 			.setAutoCancel(true)
-			.setOngoing(!failed)
+			.setOngoing(result == null)
 			.setShowWhen(true)
+
+		// Result: say when it ran, and show one device per line when expanded
+		if (result != null)
+		{
+			val whenId = if (atAlarm) R.string.title_google_home_at_alarm else R.string.title_google_home_before_alarm
+
+			val details = if (hasFailed) listOf(context.getString(R.string.message_logs_tap_for_details)) else emptyList()
+
+			this.setSubText(context.getString(whenId))
+				.setStyle(NotificationCompat.BigTextStyle().bigText((result + details).joinToString("\n")))
+		}
 	}
 
 	companion object
@@ -113,6 +137,11 @@ class NacGoogleHomeNotification(
 		 * The base ID value to use for this type of notification.
 		 */
 		const val BASE_ID: Int = 5000
+
+		/**
+		 * The base ID of the result of the actions that run when the alarm goes off.
+		 */
+		const val AT_ALARM_BASE_ID: Int = 105000
 
 	}
 

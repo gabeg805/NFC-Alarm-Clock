@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">Exécuter des actions Google Home</string>
-	<string name="description_google_home_use">Contrôler les appareils avant l\'alarme.</string>
+	<string name="description_google_home_use">Contrôler les appareils avant et à l\'alarme.</string>
 	<string name="description_google_home_how_early">Temps avant l\'alarme.</string>
-	<string name="title_google_home_devices">Appareils</string>
+	<string name="title_google_home_before_alarm">Avant l\'alarme</string>
+	<string name="title_google_home_at_alarm">À l\'alarme</string>
 	<string name="description_google_home_devices">Touchez un appareil pour le modifier.</string>
 	<string name="action_google_home_add_device">Ajouter un appareil</string>
 	<string name="action_google_home_change_account">Changer de compte Google</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">Aucun changement</string>
 	<string name="word_on">Allumé</string>
 	<string name="word_off">Éteint</string>
+	<string name="word_failed">Échec</string>
 	<string name="word_heat">Chauffage</string>
 	<string name="word_cool">Climatisation</string>
 	<string name="word_auto">Auto</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">Impossible d\'associer Google Home.</string>
 	<string name="message_google_home_no_devices">Aucun appareil compatible trouvé.</string>
 	<string name="message_google_home_running">Exécution des actions avant l\'alarme</string>
-	<string name="message_google_home_failed">Certaines actions ont échoué.</string>
 	<string name="action_google_home_test">Tester</string>
 	<string name="message_google_home_testing">Test en cours…</string>
 	<string name="message_google_home_test_done">Test terminé.</string>

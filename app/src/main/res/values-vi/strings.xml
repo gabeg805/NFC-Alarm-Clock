@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">Chạy thao tác Google Home</string>
-	<string name="description_google_home_use">Điều khiển thiết bị trước báo thức.</string>
+	<string name="description_google_home_use">Điều khiển thiết bị trước và khi báo thức kêu.</string>
 	<string name="description_google_home_how_early">Thời gian trước báo thức.</string>
-	<string name="title_google_home_devices">Thiết bị</string>
+	<string name="title_google_home_before_alarm">Trước báo thức</string>
+	<string name="title_google_home_at_alarm">Khi báo thức kêu</string>
 	<string name="description_google_home_devices">Nhấn vào thiết bị để chỉnh sửa.</string>
 	<string name="action_google_home_add_device">Thêm thiết bị</string>
 	<string name="action_google_home_change_account">Đổi tài khoản Google</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">Không thay đổi</string>
 	<string name="word_on">Bật</string>
 	<string name="word_off">Tắt</string>
+	<string name="word_failed">Thất bại</string>
 	<string name="word_heat">Sưởi</string>
 	<string name="word_cool">Làm mát</string>
 	<string name="word_auto">Tự động</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">Không thể liên kết Google Home.</string>
 	<string name="message_google_home_no_devices">Không tìm thấy thiết bị được hỗ trợ.</string>
 	<string name="message_google_home_running">Đang chạy thao tác trước báo thức</string>
-	<string name="message_google_home_failed">Một số thao tác thất bại.</string>
 	<string name="action_google_home_test">Thử</string>
 	<string name="message_google_home_testing">Đang thử…</string>
 	<string name="message_google_home_test_done">Đã thử xong.</string>

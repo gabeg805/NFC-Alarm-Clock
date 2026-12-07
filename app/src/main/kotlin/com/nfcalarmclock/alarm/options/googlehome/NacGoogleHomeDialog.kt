@@ -31,12 +31,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Google Home dialog: run device actions a set time before the alarm.
+ * Google Home dialog: run device actions a set time before the alarm, and when
+ * the alarm goes off.
  */
 class NacGoogleHomeDialog
 	: NacGenericAlarmOptionsDialog()
@@ -58,14 +58,23 @@ class NacGoogleHomeDialog
 	private lateinit var dependentViews: List<View>
 
 	/**
-	 * Container of the action rows.
+	 * Devices of one section: before the alarm, or when the alarm goes off.
+	 *
+	 * @param atAlarm Whether the actions run when the alarm goes off.
+	 * @param list Container of the action rows.
+	 * @param addButton Button that adds a device.
+	 * @param testButton Button that tests the actions of the section now.
 	 */
-	private lateinit var deviceListContainer: LinearLayout
+	private class Section(
+		val atAlarm: Boolean,
+		val list: LinearLayout,
+		val addButton: MaterialButton,
+		val testButton: MaterialButton)
 
 	/**
-	 * Button that tests all the actions now.
+	 * Sections of devices.
 	 */
-	private lateinit var testButton: MaterialButton
+	private lateinit var sections: List<Section>
 
 	/**
 	 * Selected how early time. [Units: min]
@@ -73,7 +82,7 @@ class NacGoogleHomeDialog
 	private var selectedHowEarlyTime: Int = 5
 
 	/**
-	 * Actions being edited.
+	 * Actions being edited, of all sections.
 	 */
 	private val actions: MutableList<NacGoogleHomeAction> = mutableListOf()
 
@@ -189,17 +198,21 @@ class NacGoogleHomeDialog
 			v.isEnabled = state
 		}
 
-		deviceListContainer.alpha = alpha
-		for (i in 0 until deviceListContainer.childCount)
-		{
-			setEnabledRecursive(deviceListContainer.getChildAt(i), state)
+		sections.forEach { section ->
+
+			section.list.alpha = alpha
+			for (i in 0 until section.list.childCount)
+			{
+				setEnabledRecursive(section.list.getChildAt(i), state)
+			}
+
+			// Test needs at least one action
+			val canTest = state && actions.any { it.atAlarm == section.atAlarm }
+
+			section.testButton.alpha = calcAlpha(canTest)
+			section.testButton.isEnabled = canTest
+
 		}
-
-		// Test needs at least one action
-		val canTest = state && actions.isNotEmpty()
-
-		testButton.alpha = calcAlpha(canTest)
-		testButton.isEnabled = canTest
 	}
 
 	/**
@@ -245,7 +258,7 @@ class NacGoogleHomeDialog
 	{
 		// Get the views
 		val autoCompleteTextView: MaterialAutoCompleteTextView = dialog!!.findViewById(R.id.google_home_how_early_dropdown_menu)
-		val title: TextView = dialog!!.findViewById(R.id.google_home_how_early_title)
+		val title: TextView = dialog!!.findViewById(R.id.google_home_before_title)
 		val description: TextView = dialog!!.findViewById(R.id.google_home_how_early_description)
 		val inputLayout: TextInputLayout = dialog!!.findViewById(R.id.google_home_how_early_input_layout)
 
@@ -273,40 +286,61 @@ class NacGoogleHomeDialog
 	}
 
 	/**
-	 * Setup the add device and change account buttons.
+	 * Setup the device sections, and the change account button.
 	 */
 	private fun setupDeviceButtons()
 	{
 		// Get the views
-		val devicesTitle: TextView = dialog!!.findViewById(R.id.google_home_devices_title)
-		val devicesDescription: TextView = dialog!!.findViewById(R.id.google_home_devices_description)
-		val addButton: MaterialButton = dialog!!.findViewById(R.id.google_home_add_device_button)
+		val alarmTitle: TextView = dialog!!.findViewById(R.id.google_home_alarm_title)
+		val alarmDescription: TextView = dialog!!.findViewById(R.id.google_home_alarm_description)
 		val changeAccountButton: MaterialButton = dialog!!.findViewById(R.id.google_home_change_account_button)
-		testButton = dialog!!.findViewById(R.id.google_home_test_button)
 
-		// Setup the colors
-		addButton.setupThemeColor(sharedPreferences)
+		sections = listOf(
+			Section(atAlarm = false,
+				list = dialog!!.findViewById(R.id.google_home_device_list),
+				addButton = dialog!!.findViewById(R.id.google_home_add_device_button),
+				testButton = dialog!!.findViewById(R.id.google_home_test_button)),
+			Section(atAlarm = true,
+				list = dialog!!.findViewById(R.id.google_home_alarm_device_list),
+				addButton = dialog!!.findViewById(R.id.google_home_alarm_add_device_button),
+				testButton = dialog!!.findViewById(R.id.google_home_alarm_test_button)))
 
-		// Test all the actions now, including unsaved changes
-		testButton.setOnClickListener {
-			testActions(actions.toList(), testButton)
-		}
+		sections.forEach { section ->
 
-		// Add a device
-		addButton.setOnClickListener {
-			runLinkTask {
+			// Setup the colors
+			section.addButton.setupThemeColor(sharedPreferences)
 
-				// Link the account first, if needed
-				if (!NacGoogleHome.isLinked(requireContext()) && !NacGoogleHome.link(requireContext()))
-				{
-					showLinkError()
-					return@runLinkTask
-				}
-
-				// Show the devices
-				showDevicePicker()
-
+			// Test the actions of the section now, including unsaved changes
+			section.testButton.setOnClickListener {
+				testActions(actions.filter { it.atAlarm == section.atAlarm }, section.testButton)
 			}
+
+			// Add a device
+			section.addButton.setOnClickListener {
+				runLinkTask {
+
+					// Link the account first, if needed
+					if (!NacGoogleHome.isLinked(requireContext()) && !NacGoogleHome.link(requireContext()))
+					{
+						showLinkError()
+						return@runLinkTask
+					}
+
+					// Show the devices
+					showDevicePicker(section.atAlarm)
+
+				}
+			}
+
+			// Debug report
+			if (BuildConfig.DEBUG)
+			{
+				section.addButton.setOnLongClickListener {
+					viewLifecycleOwner.lifecycleScope.launch { showDebugReport() }
+					true
+				}
+			}
+
 		}
 
 		// Change the linked account
@@ -321,17 +355,8 @@ class NacGoogleHomeDialog
 			}
 		}
 
-		// Debug report
-		if (BuildConfig.DEBUG)
-		{
-			addButton.setOnLongClickListener {
-				viewLifecycleOwner.lifecycleScope.launch { showDebugReport() }
-				true
-			}
-		}
-
 		// Save the dependent views
-		dependentViews = dependentViews + listOf(devicesTitle, devicesDescription, addButton, changeAccountButton)
+		dependentViews = dependentViews + listOf(alarmTitle, alarmDescription, changeAccountButton) + sections.map { it.addButton }
 	}
 
 	/**
@@ -400,13 +425,18 @@ class NacGoogleHomeDialog
 			// Run the actions outside of the dialog, so closing it does not stop
 			// the test. The result is shown either way
 			val context = requireContext().applicationContext
+			val alarm = getFragmentArgument()
 
 			button.isEnabled = false
 			toast(context, R.string.message_google_home_testing)
 
 			val job = testScope.launch {
 
-				val failed = NacGoogleHome.runActions(context, list)
+				val results = NacGoogleHome.runActions(context, list)
+				val failed = results.count { !it.isSuccess }
+
+				// Save the details for the logs screen
+				NacGoogleHomeRunLog.record(context, alarm, NacGoogleHomeTrigger.TEST, results)
 
 				if (failed == 0)
 				{
@@ -506,12 +536,17 @@ class NacGoogleHomeDialog
 
 	/**
 	 * Show the list of devices to pick from.
+	 *
+	 * @param atAlarm Whether the device is for when the alarm goes off.
 	 */
-	private suspend fun showDevicePicker()
+	private suspend fun showDevicePicker(atAlarm: Boolean)
 	{
-		// Get the devices, without the ones that already have an action
+		// Get the devices, without the ones that already have an action in the section
 		val devices = NacGoogleHome.getDevices(requireContext())
-			.filter { d -> (d.canPower || d.canThermostat) && actions.none { it.deviceId == d.id } }
+			.filter { d ->
+				(d.canPower || d.canThermostat)
+					&& actions.none { (it.deviceId == d.id) && (it.atAlarm == atAlarm) }
+			}
 
 		// No devices
 		if (devices.isEmpty())
@@ -536,7 +571,7 @@ class NacGoogleHomeDialog
 		AlertDialog.Builder(requireContext())
 			.setTitle(R.string.title_google_home_select_device)
 			.setItems(names) { _, which ->
-				showActionEditor(NacGoogleHomeAction.fromDevice(devices[which]), index = -1)
+				showActionEditor(NacGoogleHomeAction.fromDevice(devices[which], atAlarm), index = -1)
 			}
 			.setNegativeButton(R.string.action_cancel, null)
 			.show()
@@ -698,41 +733,54 @@ class NacGoogleHomeDialog
 	}
 
 	/**
-	 * Refresh the list of action rows.
+	 * Refresh the action rows of each section.
 	 */
 	private fun refreshDeviceList()
 	{
-		// Get the container
-		deviceListContainer = dialog!!.findViewById(R.id.google_home_device_list)
-		deviceListContainer.removeAllViews()
+		// Views are not setup yet
+		if (!::sections.isInitialized)
+		{
+			return
+		}
 
-		// Add a row for each action
-		actions.forEachIndexed { index, action ->
+		sections.forEach { section ->
 
-			// Inflate the row
-			val row = LayoutInflater.from(requireContext())
-				.inflate(R.layout.nac_google_home_action_row, deviceListContainer, false)
+			section.list.removeAllViews()
 
-			// Set the text
-			row.findViewById<TextView>(R.id.google_home_action_name).text = action.deviceName
-			row.findViewById<TextView>(R.id.google_home_action_summary).text = getSummary(action)
+			// Add a row for each action of the section
+			actions.forEachIndexed { index, action ->
 
-			// Edit
-			row.setOnClickListener {
-				showActionEditor(action, index)
+				if (action.atAlarm != section.atAlarm)
+				{
+					return@forEachIndexed
+				}
+
+				// Inflate the row
+				val row = LayoutInflater.from(requireContext())
+					.inflate(R.layout.nac_google_home_action_row, section.list, false)
+
+				// Set the text
+				row.findViewById<TextView>(R.id.google_home_action_name).text = action.deviceName
+				row.findViewById<TextView>(R.id.google_home_action_summary).text = getSummary(action)
+
+				// Edit
+				row.setOnClickListener {
+					showActionEditor(action, index)
+				}
+
+				// Delete
+				row.findViewById<ImageButton>(R.id.google_home_action_delete).setOnClickListener {
+					actions.removeAt(index)
+					refreshDeviceList()
+				}
+
+				section.list.addView(row)
 			}
 
-			// Delete
-			row.findViewById<ImageButton>(R.id.google_home_action_delete).setOnClickListener {
-				actions.removeAt(index)
-				refreshDeviceList()
-			}
-
-			deviceListContainer.addView(row)
 		}
 
 		// Keep the usability in sync
-		if (::useSwitch.isInitialized && ::dependentViews.isInitialized && ::testButton.isInitialized)
+		if (::useSwitch.isInitialized && ::dependentViews.isInitialized)
 		{
 			setDependentUsability()
 		}
@@ -743,25 +791,7 @@ class NacGoogleHomeDialog
 	 */
 	private fun getSummary(action: NacGoogleHomeAction): String
 	{
-		// Build the parts
-		val parts = buildList {
-			if (action.power != NacGoogleHomePower.UNCHANGED) add(getPowerName(action.power))
-			if (action.mode != NacGoogleHomeMode.UNCHANGED) add(getModeName(action.mode))
-			action.temperatureC?.let { add(formatTemperature(it)) }
-			action.fanSpeed?.let { v ->
-				val speed = action.fanSpeeds?.firstOrNull { it.value == v } ?: NacGoogleHomeFanSpeed(v)
-				add(getString(R.string.message_google_home_fan_summary, getFanSpeedName(speed)))
-			}
-		}
-
-		return if (parts.isEmpty())
-		{
-			getString(R.string.word_no_change)
-		}
-		else
-		{
-			parts.joinToString(" · ")
-		}
+		return NacGoogleHomeText.getSummary(requireContext(), action, sharedPreferences.shouldGoogleHomeUseFahrenheit)
 	}
 
 	/**
@@ -769,12 +799,7 @@ class NacGoogleHomeDialog
 	 */
 	private fun getPowerName(power: NacGoogleHomePower): String
 	{
-		return when (power)
-		{
-			NacGoogleHomePower.UNCHANGED -> getString(R.string.word_no_change)
-			NacGoogleHomePower.ON -> getString(R.string.word_on)
-			NacGoogleHomePower.OFF -> getString(R.string.word_off)
-		}
+		return NacGoogleHomeText.getPowerName(requireContext(), power)
 	}
 
 	/**
@@ -782,34 +807,15 @@ class NacGoogleHomeDialog
 	 */
 	private fun getModeName(mode: NacGoogleHomeMode): String
 	{
-		return when (mode)
-		{
-			NacGoogleHomeMode.UNCHANGED -> getString(R.string.word_no_change)
-			NacGoogleHomeMode.HEAT -> getString(R.string.word_heat)
-			NacGoogleHomeMode.COOL -> getString(R.string.word_cool)
-		}
+		return NacGoogleHomeText.getModeName(requireContext(), mode)
 	}
 
 	/**
-	 * Get the name of a fan speed: the device's own name, or the app's name of a
-	 * standard fan mode.
+	 * Get the name of a fan speed.
 	 */
 	private fun getFanSpeedName(speed: NacGoogleHomeFanSpeed): String
 	{
-		// Device's own name
-		if (speed.label.isNotEmpty())
-		{
-			return speed.label
-		}
-
-		return when (speed.value)
-		{
-			"Auto" -> getString(R.string.word_auto)
-			"Low" -> getString(R.string.word_low)
-			"Medium" -> getString(R.string.word_medium)
-			"High" -> getString(R.string.word_high)
-			else -> speed.value.removePrefix(NacGoogleHomeFanSpeed.CUSTOM_PREFIX)
-		}
+		return NacGoogleHomeText.getFanSpeedName(requireContext(), speed)
 	}
 
 	/**
@@ -840,14 +846,7 @@ class NacGoogleHomeDialog
 	 */
 	private fun formatTemperature(celsius: Float): String
 	{
-		return if (sharedPreferences.shouldGoogleHomeUseFahrenheit)
-		{
-			"${(celsius * 9f / 5f + 32f).roundToInt()}°F"
-		}
-		else
-		{
-			String.format(Locale.getDefault(), "%.1f°C", celsius)
-		}
+		return NacGoogleHomeText.formatTemperature(celsius, sharedPreferences.shouldGoogleHomeUseFahrenheit)
 	}
 
 	/**

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.7.11] : 2026-12-07
+
+- Added: Google Home actions when the alarm goes off (not after a snooze), besides before it.
+- Added: Logs (Settings > Help > Logs): every Google Home run and Test, ✓/✗ per device, steps, exact error. Last 200 runs. Share, Clear.
+- Changed: Google Home result notification: one line per device (what was done, or Failed). Tap → Logs.
+
 ## [v12.7.9] : 2026-12-04
 
 - Added: Google Home actions before an alarm (Google Play build): power, mode, temperature (°C/°F), fan speed, Test.

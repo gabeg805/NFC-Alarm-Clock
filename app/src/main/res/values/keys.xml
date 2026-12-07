@@ -213,6 +213,7 @@
 	<string name="key_settings_help">pref_screen_help</string>
 	<!-- Debug mode is an app level key -->
 	<string name="key_settings_help_email_logs">pref_help_email_logs</string>
+	<string name="key_settings_help_logs">pref_help_logs</string>
 	<string name="key_settings_help_email_suggestion">pref_help_email_suggestion</string>
 
 	<!-- Support -->

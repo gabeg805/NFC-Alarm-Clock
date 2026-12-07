@@ -55,8 +55,10 @@ object NacGoogleHome
 	/**
 	 * Run actions.
 	 *
-	 * @return Number of actions that failed.
+	 * @return The result of each action. All fail, since Google Home is not supported.
 	 */
-	suspend fun runActions(context: Context, actions: List<NacGoogleHomeAction>): Int = actions.size
+	@Suppress("UNUSED_PARAMETER")
+	suspend fun runActions(context: Context, actions: List<NacGoogleHomeAction>): List<NacGoogleHomeResult> =
+		NacGoogleHomeResult.allFailed(actions, "Google Home is not supported in this build")
 
 }

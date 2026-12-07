@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">Esegui azioni Google Home</string>
-	<string name="description_google_home_use">Controlla i dispositivi prima della sveglia.</string>
+	<string name="description_google_home_use">Controlla i dispositivi prima della sveglia e quando suona.</string>
 	<string name="description_google_home_how_early">Tempo prima della sveglia.</string>
-	<string name="title_google_home_devices">Dispositivi</string>
+	<string name="title_google_home_before_alarm">Prima della sveglia</string>
+	<string name="title_google_home_at_alarm">Alla sveglia</string>
 	<string name="description_google_home_devices">Tocca un dispositivo per modificarlo.</string>
 	<string name="action_google_home_add_device">Aggiungi dispositivo</string>
 	<string name="action_google_home_change_account">Cambia account Google</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">Nessuna modifica</string>
 	<string name="word_on">Acceso</string>
 	<string name="word_off">Spento</string>
+	<string name="word_failed">Non riuscito</string>
 	<string name="word_heat">Caldo</string>
 	<string name="word_cool">Freddo</string>
 	<string name="word_auto">Auto</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">Impossibile collegare Google Home.</string>
 	<string name="message_google_home_no_devices">Nessun dispositivo supportato trovato.</string>
 	<string name="message_google_home_running">Esecuzione azioni prima della sveglia</string>
-	<string name="message_google_home_failed">Alcune azioni non sono riuscite.</string>
 	<string name="action_google_home_test">Prova</string>
 	<string name="message_google_home_testing">Prova in corso…</string>
 	<string name="message_google_home_test_done">Prova completata.</string>

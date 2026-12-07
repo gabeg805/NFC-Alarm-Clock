@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">Google Home işlemlerini çalıştır</string>
-	<string name="description_google_home_use">Alarmdan önce cihazları kontrol et.</string>
+	<string name="description_google_home_use">Alarmdan önce ve alarm çaldığında cihazları kontrol et.</string>
 	<string name="description_google_home_how_early">Alarmdan önceki süre.</string>
-	<string name="title_google_home_devices">Cihazlar</string>
+	<string name="title_google_home_before_alarm">Alarmdan önce</string>
+	<string name="title_google_home_at_alarm">Alarm çaldığında</string>
 	<string name="description_google_home_devices">Düzenlemek için bir cihaza dokunun.</string>
 	<string name="action_google_home_add_device">Cihaz ekle</string>
 	<string name="action_google_home_change_account">Google hesabını değiştir</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">Değişiklik yok</string>
 	<string name="word_on">Açık</string>
 	<string name="word_off">Kapalı</string>
+	<string name="word_failed">Başarısız</string>
 	<string name="word_heat">Isıtma</string>
 	<string name="word_cool">Soğutma</string>
 	<string name="word_auto">Otomatik</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">Google Home bağlanamadı.</string>
 	<string name="message_google_home_no_devices">Desteklenen cihaz bulunamadı.</string>
 	<string name="message_google_home_running">Alarmdan önce işlemler çalıştırılıyor</string>
-	<string name="message_google_home_failed">Bazı işlemler başarısız oldu.</string>
 	<string name="action_google_home_test">Test et</string>
 	<string name="message_google_home_testing">Test ediliyor…</string>
 	<string name="message_google_home_test_done">Test tamamlandı.</string>

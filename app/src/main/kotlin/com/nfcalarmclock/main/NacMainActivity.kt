@@ -706,6 +706,18 @@ class NacMainActivity
 				navController.navigate(R.id.action_global_nacShowTimersFragment)
 			}
 
+			// Show logs, e.g. from the Google Home result notification. Only once,
+			// not each time the activity resumes
+			ACTION_SHOW_LOGS ->
+			{
+				intent.action = null
+
+				if (navController.currentDestination?.id != R.id.nacLogsFragment)
+				{
+					navController.navigate(R.id.nacLogsFragment)
+				}
+			}
+
 			// Setup intial dialog to show
 			else ->
 			{
@@ -1012,6 +1024,7 @@ class NacMainActivity
 				|| (destination.id == R.id.nacStatisticsSettingFragment)
 				|| (destination.id == R.id.nacAboutSettingFragment)
 				|| (destination.id == R.id.nacHelpSettingFragment)
+				|| (destination.id == R.id.nacLogsFragment)
 				|| (destination.id == R.id.nacAlarmMainMediaPickerFragment)
 				|| (destination.id == R.id.nacAlarmMainMediaPickerFragment2)
 				|| (destination.id == R.id.nacTimerMainMediaPickerFragment)
@@ -1076,6 +1089,7 @@ class NacMainActivity
 				R.id.nacAboutSettingFragment          -> R.id.bottom_navigation_settings
 				R.id.nacAlarmMainMediaPickerFragment2 -> R.id.bottom_navigation_settings
 				R.id.nacHelpSettingFragment           -> R.id.bottom_navigation_settings
+				R.id.nacLogsFragment                  -> R.id.bottom_navigation_settings
 
 				// Everything else
 				else -> R.id.bottom_navigation_alarm
@@ -1263,6 +1277,22 @@ class NacMainActivity
 
 			// Return the pending intent for the activity
 			return PendingIntent.getActivity(context, 0, intent, flags)
+		}
+
+		/**
+		 * Action to open the logs screen.
+		 */
+		const val ACTION_SHOW_LOGS = "com.nfcalarmclock.ACTION_SHOW_LOGS"
+
+		/**
+		 * Create a pending intent that opens the logs screen.
+		 */
+		fun getShowLogsPendingIntent(context: Context): PendingIntent
+		{
+			val intent = getStartIntent(context)
+				.setAction(ACTION_SHOW_LOGS)
+
+			return PendingIntent.getActivity(context, 1, intent, PendingIntent.FLAG_IMMUTABLE)
 		}
 
 	}

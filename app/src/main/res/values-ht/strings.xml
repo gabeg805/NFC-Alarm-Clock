@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">Kouri aksyon Google Home</string>
-	<string name="description_google_home_use">Kontwole aparèy anvan alam lan.</string>
+	<string name="description_google_home_use">Kontwole aparèy anvan alam lan ak lè li sonnen.</string>
 	<string name="description_google_home_how_early">Tan anvan alam lan.</string>
-	<string name="title_google_home_devices">Aparèy</string>
+	<string name="title_google_home_before_alarm">Anvan alam lan</string>
+	<string name="title_google_home_at_alarm">Lè alam lan sonnen</string>
 	<string name="description_google_home_devices">Tape sou yon aparèy pou modifye l.</string>
 	<string name="action_google_home_add_device">Ajoute aparèy</string>
 	<string name="action_google_home_change_account">Chanje kont Google</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">Pa gen chanjman</string>
 	<string name="word_on">Limen</string>
 	<string name="word_off">Etenn</string>
+	<string name="word_failed">Echwe</string>
 	<string name="word_heat">Chofe</string>
 	<string name="word_cool">Refwadi</string>
 	<string name="word_auto">Otomatik</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">Pa ka konekte Google Home.</string>
 	<string name="message_google_home_no_devices">Pa jwenn okenn aparèy ki sipòte.</string>
 	<string name="message_google_home_running">Aksyon ap kouri anvan alam lan</string>
-	<string name="message_google_home_failed">Kèk aksyon echwe.</string>
 	<string name="action_google_home_test">Teste</string>
 	<string name="message_google_home_testing">Ap teste…</string>
 	<string name="message_google_home_test_done">Tès la fini.</string>

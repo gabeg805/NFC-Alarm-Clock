@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">Google Home の操作を実行</string>
-	<string name="description_google_home_use">アラームの前にデバイスを操作します。</string>
+	<string name="description_google_home_use">アラームの前とアラーム時にデバイスを操作します。</string>
 	<string name="description_google_home_how_early">アラームの前の時間。</string>
-	<string name="title_google_home_devices">デバイス</string>
+	<string name="title_google_home_before_alarm">アラームの前</string>
+	<string name="title_google_home_at_alarm">アラーム時</string>
 	<string name="description_google_home_devices">デバイスをタップして編集します。</string>
 	<string name="action_google_home_add_device">デバイスを追加</string>
 	<string name="action_google_home_change_account">Google アカウントを変更</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">変更なし</string>
 	<string name="word_on">オン</string>
 	<string name="word_off">オフ</string>
+	<string name="word_failed">失敗</string>
 	<string name="word_heat">暖房</string>
 	<string name="word_cool">冷房</string>
 	<string name="word_auto">自動</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">Google Home をリンクできませんでした。</string>
 	<string name="message_google_home_no_devices">対応デバイスが見つかりません。</string>
 	<string name="message_google_home_running">アラーム前の操作を実行中</string>
-	<string name="message_google_home_failed">一部の操作に失敗しました。</string>
 	<string name="action_google_home_test">テスト</string>
 	<string name="message_google_home_testing">テスト中…</string>
 	<string name="message_google_home_test_done">テスト完了。</string>

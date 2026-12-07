@@ -380,9 +380,10 @@
 
 	<!-- Google Home -->
 	<string name="title_google_home_use">Google Home অ্যাকশন চালান</string>
-	<string name="description_google_home_use">অ্যালার্মের আগে ডিভাইস নিয়ন্ত্রণ করুন।</string>
+	<string name="description_google_home_use">অ্যালার্মের আগে ও অ্যালার্মের সময় ডিভাইস নিয়ন্ত্রণ করুন।</string>
 	<string name="description_google_home_how_early">অ্যালার্মের আগের সময়।</string>
-	<string name="title_google_home_devices">ডিভাইস</string>
+	<string name="title_google_home_before_alarm">অ্যালার্মের আগে</string>
+	<string name="title_google_home_at_alarm">অ্যালার্মের সময়</string>
 	<string name="description_google_home_devices">সম্পাদনা করতে একটি ডিভাইসে ট্যাপ করুন।</string>
 	<string name="action_google_home_add_device">ডিভাইস যোগ করুন</string>
 	<string name="action_google_home_change_account">Google অ্যাকাউন্ট পরিবর্তন করুন</string>
@@ -395,6 +396,7 @@
 	<string name="word_no_change">কোনো পরিবর্তন নেই</string>
 	<string name="word_on">চালু</string>
 	<string name="word_off">বন্ধ</string>
+	<string name="word_failed">ব্যর্থ</string>
 	<string name="word_heat">গরম</string>
 	<string name="word_cool">ঠান্ডা</string>
 	<string name="word_auto">স্বয়ংক্রিয়</string>
@@ -404,7 +406,6 @@
 	<string name="message_google_home_link_failed">Google Home লিঙ্ক করা যায়নি।</string>
 	<string name="message_google_home_no_devices">কোনো সমর্থিত ডিভাইস পাওয়া যায়নি।</string>
 	<string name="message_google_home_running">অ্যালার্মের আগে অ্যাকশন চলছে</string>
-	<string name="message_google_home_failed">কিছু অ্যাকশন ব্যর্থ হয়েছে।</string>
 	<string name="action_google_home_test">পরীক্ষা</string>
 	<string name="message_google_home_testing">পরীক্ষা চলছে…</string>
 	<string name="message_google_home_test_done">পরীক্ষা সম্পন্ন।</string>

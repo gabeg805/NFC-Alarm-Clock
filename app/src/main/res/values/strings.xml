@@ -381,9 +381,10 @@
 	<!-- Google Home -->
 	<string name="title_google_home" translatable="false">Google Home</string>
 	<string name="title_google_home_use">Run Google Home actions</string>
-	<string name="description_google_home_use">Control devices before the alarm.</string>
+	<string name="description_google_home_use">Control devices before and at the alarm.</string>
 	<string name="description_google_home_how_early">Time before the alarm.</string>
-	<string name="title_google_home_devices">Devices</string>
+	<string name="title_google_home_before_alarm">Before the alarm</string>
+	<string name="title_google_home_at_alarm">At the alarm</string>
 	<string name="description_google_home_devices">Tap a device to edit it.</string>
 	<string name="action_google_home_add_device">Add device</string>
 	<string name="action_google_home_change_account">Change Google account</string>
@@ -396,6 +397,19 @@
 	<string name="word_no_change">No change</string>
 	<string name="word_on">On</string>
 	<string name="word_off">Off</string>
+	<string name="word_failed">Failed</string>
+
+	<!-- Logs. English only -->
+	<string name="title_logs" tools:ignore="MissingTranslation">Logs</string>
+	<string name="message_logs_summary" tools:ignore="MissingTranslation">Google Home runs and tests: what worked, what failed, and why.</string>
+	<string name="label_logs_all" tools:ignore="MissingTranslation">All</string>
+	<string name="label_logs_errors" tools:ignore="MissingTranslation">Errors</string>
+	<string name="label_logs_test" tools:ignore="MissingTranslation">Test</string>
+	<string name="message_logs_empty" tools:ignore="MissingTranslation">No Google Home runs yet.</string>
+	<string name="action_logs_share" tools:ignore="MissingTranslation">Share</string>
+	<string name="message_logs_clear_google_home" tools:ignore="MissingTranslation">Delete all Google Home runs?</string>
+	<string name="message_logs_copied" tools:ignore="MissingTranslation">Copied.</string>
+	<string name="message_logs_tap_for_details" tools:ignore="MissingTranslation">Tap for details.</string>
 	<string name="word_heat">Heat</string>
 	<string name="word_cool">Cool</string>
 	<string name="word_auto">Auto</string>
@@ -405,7 +419,6 @@
 	<string name="message_google_home_link_failed">Unable to link Google Home.</string>
 	<string name="message_google_home_no_devices">No supported devices found.</string>
 	<string name="message_google_home_running">Running actions before the alarm</string>
-	<string name="message_google_home_failed">Some actions failed.</string>
 	<string name="action_google_home_test">Test</string>
 	<string name="message_google_home_testing">Testing…</string>
 	<string name="message_google_home_test_done">Test done.</string>

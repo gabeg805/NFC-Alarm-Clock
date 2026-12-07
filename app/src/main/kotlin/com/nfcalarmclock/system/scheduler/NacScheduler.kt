@@ -12,7 +12,6 @@ import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmBroadcastReceiver
 import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmService
 import com.nfcalarmclock.alarm.db.NacAlarm
 import com.nfcalarmclock.alarm.options.dismissoptions.NacDismissEarlyService
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHome
 import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeService
 import com.nfcalarmclock.alarm.options.upcomingreminder.NacUpcomingReminderService
 import com.nfcalarmclock.main.NacMainActivity
@@ -61,7 +60,7 @@ object NacScheduler
 		}
 
 		// Check if should run Google Home actions before the alarm
-		if (NacGoogleHome.IS_SUPPORTED && alarm.shouldUseGoogleHome && !alarm.shouldSkipNextAlarm)
+		if (!alarm.shouldSkipNextAlarm && NacGoogleHomeService.hasActions(alarm, atAlarm = false))
 		{
 			addGoogleHome(context, alarm, nextAlarmCal)
 		}

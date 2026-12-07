@@ -47,6 +47,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.Collections
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -146,6 +149,60 @@ object NacGoogleHome
 		{
 			steps.pollFirst()
 		}
+	}
+
+	/**
+	 * Steps and errors of the action that is running, kept for the run log.
+	 */
+	private class Trace
+		: AbstractCoroutineContextElement(Trace)
+	{
+
+		companion object Key : CoroutineContext.Key<Trace>
+
+		/**
+		 * When the action started. [Units: ms]
+		 */
+		private val start = System.currentTimeMillis()
+
+		/**
+		 * What was done, with the time since the start.
+		 */
+		val steps: MutableList<String> = Collections.synchronizedList(mutableListOf())
+
+		/**
+		 * Why changes failed.
+		 */
+		val errors: MutableList<String> = Collections.synchronizedList(mutableListOf())
+
+		/**
+		 * Add a step.
+		 */
+		fun add(message: String)
+		{
+			val sec = (System.currentTimeMillis() - start) / 1000f
+
+			steps.add(String.format(Locale.US, "%.1fs  %s", sec, message.trim()))
+		}
+
+	}
+
+	/**
+	 * Add a step to the debug trace, and to the run log of the action that is running.
+	 */
+	private suspend fun trace(message: String)
+	{
+		step(message)
+		currentCoroutineContext()[Trace]?.add(message)
+	}
+
+	/**
+	 * Add why a change failed to the run log of the action that is running.
+	 */
+	private suspend fun traceError(message: String)
+	{
+		trace(message)
+		currentCoroutineContext()[Trace]?.errors?.add(message)
 	}
 
 	/**
@@ -387,13 +444,13 @@ object NacGoogleHome
 	/**
 	 * Run actions.
 	 *
-	 * @return Number of actions that failed.
+	 * @return The result of each action.
 	 */
-	suspend fun runActions(context: Context, actions: List<NacGoogleHomeAction>): Int
+	suspend fun runActions(context: Context, actions: List<NacGoogleHomeAction>): List<NacGoogleHomeResult>
 	{
 		if (!IS_SUPPORTED)
 		{
-			return actions.size
+			return NacGoogleHomeResult.allFailed(actions, "Google Home needs Android 10 or newer")
 		}
 
 		// Get the devices. Wait until the needed ones load, since a new client
@@ -401,7 +458,8 @@ object NacGoogleHome
 		val ids = actions.map { it.deviceId }.toSet()
 		val devices = try
 		{
-			val homeClient = getClient(context) ?: return actions.size
+			val homeClient = getClient(context)
+				?: return NacGoogleHomeResult.allFailed(actions, "Unable to start Google Home: ${lastError ?: "unknown error"}")
 
 			withTimeoutOrNull(LOAD_TIMEOUT) {
 				homeClient.devices().first { set -> ids.all { id -> set.any { it.id.id == id } } }
@@ -411,13 +469,13 @@ object NacGoogleHome
 		{
 			NacLog.e("Google Home: unable to get devices", e)
 			step("runActions: error ${describe(e)}")
-			return actions.size
+			return NacGoogleHomeResult.allFailed(actions, "Unable to get the devices: ${describe(e)}")
 		}
 
 		step("runActions: ${actions.size} actions, ${devices.count { it.id.id in ids }} devices found")
 
-		// Run each action and count the failures
-		return actions.count { action ->
+		// Run each action. One that fails does not stop the others
+		return actions.map { action ->
 
 			val device = devices.firstOrNull { it.id.id == action.deviceId }
 
@@ -425,11 +483,26 @@ object NacGoogleHome
 			{
 				NacLog.e("Google Home: device not found: ${action.deviceName}")
 				step("runActions: device not found '${action.deviceName}'")
-				true
+
+				val error = if (devices.isEmpty())
+				{
+					"No devices loaded. Check that the Google account is still linked."
+				}
+				else
+				{
+					"Device not found. It may have been removed or renamed in Google Home."
+				}
+
+				NacGoogleHomeResult(action, isSuccess = false, error = error)
 			}
 			else
 			{
-				!runAction(device, action)
+				val trace = Trace()
+				val isSuccess = withContext(trace) { runAction(device, action) }
+
+				NacGoogleHomeResult(action, isSuccess, trace.steps.toList(),
+					trace.errors.joinToString("\n").ifBlank { null }
+						?: if (isSuccess) null else "Failed")
 			}
 
 		}
@@ -539,18 +612,18 @@ object NacGoogleHome
 		catch (e: Exception)
 		{
 			NacLog.e("Google Home: unable to get the device state: ${action.deviceName}", e)
-			step("runAction '${action.deviceName}': error ${describe(e)}")
+			traceError("Unable to get the device state: ${describe(e)}")
 			return false
 		}
 
 		val thermostat = types.firstNotNullOfOrNull { it.trait(Thermostat) }
 
-		step("runAction '${action.deviceName}': power=${action.power} mode=${action.mode} "
+		trace("runAction '${action.deviceName}': power=${action.power} mode=${action.mode} "
 			+ "temp=${action.temperatureC} fan=${action.fanSpeed}")
 
 		if (BuildConfig.DEBUG)
 		{
-			step("  before: ${describeState(types)}")
+			trace("  before: ${describeState(types)}")
 		}
 
 		// Each change on its own, so one that fails does not stop the others
@@ -606,7 +679,7 @@ object NacGoogleHome
 		{
 			runStep(action, "after") {
 				delay(3000)
-				step("  after: ${describeState(device.types().first())}")
+				trace("  after: ${describeState(device.types().first())}")
 				true
 			}
 		}
@@ -623,12 +696,27 @@ object NacGoogleHome
 	{
 		return try
 		{
-			block()
+			block().also { isSuccess ->
+
+				if (!isSuccess)
+				{
+					NacLog.e("Google Home: $name not supported: ${action.deviceName}")
+					traceError("$name: not supported by this device")
+				}
+
+			}
 		}
 		catch (e: Exception)
 		{
+			// Stopped, e.g. the service timed out. Not an error of the device
+			if (!currentCoroutineContext().isActive)
+			{
+				traceError("$name: stopped (timed out)")
+				throw e
+			}
+
 			NacLog.e("Google Home: $name failed: ${action.deviceName}", e)
-			step("runAction '${action.deviceName}': $name error ${describe(e)}")
+			traceError("$name: ${describe(e)}")
 			false
 		}
 	}
@@ -647,16 +735,16 @@ object NacGoogleHome
 		}
 		catch (e: HomeException)
 		{
-			step("  $name rejected: ${describe(e)}")
+			trace("  $name rejected: ${describe(e)}")
 			delay(RETRY_DELAY)
 
 			if (isDone(device.types().first()))
 			{
-				step("  $name already done")
+				trace("  $name already done")
 				return
 			}
 
-			step("  $name retry")
+			trace("  $name retry")
 			command()
 		}
 	}
@@ -674,7 +762,7 @@ object NacGoogleHome
 		// Already in that state
 		if (onOff.onOff == on)
 		{
-			step("  power already ${if (on) "on" else "off"}")
+			trace("  power already ${if (on) "on" else "off"}")
 			return true
 		}
 
@@ -703,7 +791,7 @@ object NacGoogleHome
 				}
 		}
 
-		step("  mode after turning on: ${thermostat?.systemMode ?: "timeout"}")
+		trace("  mode after turning on: ${thermostat?.systemMode ?: "timeout"}")
 
 		return thermostat
 	}
@@ -753,7 +841,7 @@ object NacGoogleHome
 		// setpoint for each mode
 		if (mode != null)
 		{
-			step("  set mode=$mode")
+			trace("  set mode=$mode")
 			send(device, "mode", isDone = { types -> types.thermostat()?.systemMode == mode }) {
 				thermostat.update { setSystemMode(mode) }
 			}
@@ -770,7 +858,7 @@ object NacGoogleHome
 		val high = max?.toInt() ?: Short.MAX_VALUE.toInt()
 		val setpoint = (if (low <= high) value.coerceIn(low, high) else value).toShort()
 
-		step("  set ${if (isCool) "cool" else "heat"}=$setpoint (asked $value, limit $min..$max)")
+		trace("  set ${if (isCool) "cool" else "heat"}=$setpoint (asked $value, limit $min..$max)")
 
 		send(device, "temperature", isDone = { types ->
 			val now = types.thermostat()
@@ -804,7 +892,7 @@ object NacGoogleHome
 	 */
 	private suspend fun setFanSpeed(device: HomeDevice, types: Set<DeviceType>, value: String): Boolean
 	{
-		step("  set fan=$value")
+		trace("  set fan=$value")
 
 		// The device's own speed name
 		if (value.startsWith(NacGoogleHomeFanSpeed.CUSTOM_PREFIX))

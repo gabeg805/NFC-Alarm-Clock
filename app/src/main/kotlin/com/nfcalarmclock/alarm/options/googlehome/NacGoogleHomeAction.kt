@@ -82,6 +82,8 @@ data class NacGoogleHomeDevice(
  * @param fanSpeeds Fan speeds of the device. Null if unknown, since older
  *   versions did not save them.
  * @param fanSpeed Fan speed to set, a value of [fanSpeeds]. Null to leave unchanged.
+ * @param atAlarm Whether the action runs when the alarm goes off, instead of a
+ *   set time before it.
  */
 data class NacGoogleHomeAction(
 	val deviceId: String,
@@ -92,7 +94,8 @@ data class NacGoogleHomeAction(
 	val mode: NacGoogleHomeMode = NacGoogleHomeMode.UNCHANGED,
 	val temperatureC: Float? = null,
 	val fanSpeeds: List<NacGoogleHomeFanSpeed>? = null,
-	val fanSpeed: String? = null
+	val fanSpeed: String? = null,
+	val atAlarm: Boolean = false
 )
 {
 
@@ -134,6 +137,11 @@ data class NacGoogleHomeAction(
 				{
 					put(KEY_FAN_SPEED, fanSpeed)
 				}
+
+				if (atAlarm)
+				{
+					put(KEY_AT_ALARM, true)
+				}
 			}
 	}
 
@@ -151,6 +159,7 @@ data class NacGoogleHomeAction(
 		private const val KEY_FAN_SPEED = "fan_speed"
 		private const val KEY_VALUE = "value"
 		private const val KEY_LABEL = "label"
+		private const val KEY_AT_ALARM = "at_alarm"
 
 		/**
 		 * Lowest temperature that can be selected. [Units: C]
@@ -163,17 +172,26 @@ data class NacGoogleHomeAction(
 		const val MAX_TEMPERATURE_C = 30f
 
 		/**
-		 * Build an action from a device.
+		 * Build an action from a device. Turns the device on before the alarm, and
+		 * off when the alarm goes off.
 		 */
-		fun fromDevice(device: NacGoogleHomeDevice): NacGoogleHomeAction
+		fun fromDevice(device: NacGoogleHomeDevice, atAlarm: Boolean = false): NacGoogleHomeAction
 		{
+			val power = when
+			{
+				!device.canPower -> NacGoogleHomePower.UNCHANGED
+				atAlarm -> NacGoogleHomePower.OFF
+				else -> NacGoogleHomePower.ON
+			}
+
 			return NacGoogleHomeAction(
 				deviceId = device.id,
 				deviceName = device.name,
 				canPower = device.canPower,
 				canThermostat = device.canThermostat,
-				power = if (device.canPower) NacGoogleHomePower.ON else NacGoogleHomePower.UNCHANGED,
-				fanSpeeds = device.fanSpeeds)
+				power = power,
+				fanSpeeds = device.fanSpeeds,
+				atAlarm = atAlarm)
 		}
 
 		/**
@@ -195,7 +213,8 @@ data class NacGoogleHomeAction(
 						NacGoogleHomeFanSpeed(speed.getString(KEY_VALUE), speed.optString(KEY_LABEL))
 					}
 				},
-				fanSpeed = if (json.has(KEY_FAN_SPEED)) json.getString(KEY_FAN_SPEED) else null)
+				fanSpeed = if (json.has(KEY_FAN_SPEED)) json.getString(KEY_FAN_SPEED) else null,
+				atAlarm = json.optBoolean(KEY_AT_ALARM))
 		}
 
 		/**
