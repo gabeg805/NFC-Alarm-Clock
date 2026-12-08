@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">Temporizador desactivado</string>
 	<string name="message_alarm_snooze">Alarma pospuesta</string>
 	<string name="message_statistics_started_on">Las estadísticas empezaron en</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Requerido</string>
 	<string name="message_optional">Opcional</string>
 	<string name="message_already_have_permission">Ya tienes este permiso</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Alineación</string>
 	<string name="title_position">Posición</string>
 	<string name="title_only_show_app_alarms">Mostrar solo alarmas de aplicaciones</string>
+	<string name="title_show_day">Mostrar día</string>
+
+	<string name="word_failed">Falló</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Bienvenido a la aplicación de despertador más personalizable que jamás hayas usado.</string>

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Build
 import android.os.Bundle
+import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
 import com.nfcalarmclock.BuildConfig
@@ -63,6 +64,7 @@ class NacHelpSettingFragment
 
 		// Setup the preferences
 		setupDebugMode()
+		setupLogs()
 		setupShareLogs()
 		setupSendEmail()
 	}
@@ -130,6 +132,20 @@ class NacHelpSettingFragment
 					}
 			}
 
+		}
+	}
+
+	/**
+	 * Setup the logs screen.
+	 */
+	private fun setupLogs()
+	{
+		val key = getString(R.string.key_settings_help_logs)
+		val pref = findPreference<Preference>(key)
+
+		pref!!.onPreferenceClickListener = Preference.OnPreferenceClickListener { _ ->
+			findNavController().navigate(R.id.action_nacHelpSettingFragment_to_nacLogsFragment)
+			true
 		}
 	}
 

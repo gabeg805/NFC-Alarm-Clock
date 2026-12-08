@@ -33,6 +33,9 @@
 		<action
 			android:id="@+id/action_nacAlarmOptionsDialog_to_nacRepeatOptionsDialog"
 			app:destination="@id/nacRepeatOptionsDialog" />
+		<action
+			android:id="@+id/action_nacAlarmOptionsDialog_to_nacSinricDialog"
+			app:destination="@id/nacSinricDialog" />
 	</dialog>
 	<dialog
 		android:id="@+id/nacAudioSourceDialog"
@@ -74,4 +77,8 @@
 		android:id="@+id/nacRepeatOptionsDialog"
 		android:name="com.nfcalarmclock.alarm.options.repeat.NacRepeatOptionsDialog"
 		android:label="NacRepeatOptionsDialog" />
+	<dialog
+		android:id="@+id/nacSinricDialog"
+		android:name="com.nfcalarmclock.alarm.options.sinric.NacSinricDialog"
+		android:label="NacSinricDialog" />
 </navigation>

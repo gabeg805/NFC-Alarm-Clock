@@ -524,6 +524,18 @@ open class NacAlarm()
 	var shouldUseTtsForReminder: Boolean = false
 
 	/**
+	 * Whether to trigger the Sinric Pro switch before the alarm or not.
+	 */
+	@ColumnInfo(name = "should_use_sinric", defaultValue = "0")
+	var shouldUseSinric: Boolean = false
+
+	/**
+	 * How long before the alarm to trigger the Sinric Pro switch. [Units: min]
+	 */
+	@ColumnInfo(name = "time_to_run_sinric", defaultValue = "5")
+	var timeToRunSinric: Int = 5
+
+	/**
 	 * Whether to skip the next alarm or not.
 	 */
 	@ColumnInfo(name = "should_skip_next_alarm", defaultValue = "0")
@@ -701,6 +713,10 @@ open class NacAlarm()
 		timeToShowReminder = input.readInt()
 		reminderFrequency = input.readInt()
 		shouldUseTtsForReminder = input.readInt() != 0
+
+		// Sinric Pro
+		shouldUseSinric = input.readInt() != 0
+		timeToRunSinric = input.readInt()
 
 		// Next alarm
 		shouldSkipNextAlarm = input.readInt() != 0
@@ -1173,6 +1189,10 @@ open class NacAlarm()
 		alarm.reminderFrequency = reminderFrequency
 		alarm.shouldUseTtsForReminder = shouldUseTtsForReminder
 
+		// Sinric Pro
+		alarm.shouldUseSinric = shouldUseSinric
+		alarm.timeToRunSinric = timeToRunSinric
+
 		// Next alarm
 		alarm.shouldSkipNextAlarm = shouldSkipNextAlarm
 		alarm.nextAlarmTimeMillis = nextAlarmTimeMillis
@@ -1365,6 +1385,8 @@ open class NacAlarm()
 			&& (timeToShowReminder == alarm.timeToShowReminder)
 			&& (reminderFrequency == alarm.reminderFrequency)
 			&& (shouldUseTtsForReminder == alarm.shouldUseTtsForReminder)
+			&& (shouldUseSinric == alarm.shouldUseSinric)
+			&& (timeToRunSinric == alarm.timeToRunSinric)
 			&& (shouldSkipNextAlarm == alarm.shouldSkipNextAlarm)
 			&& (nextAlarmTimeMillis == alarm.nextAlarmTimeMillis)
 	}
@@ -1465,6 +1487,8 @@ open class NacAlarm()
 			+ timeToShowReminder
 			+ reminderFrequency
 			+ shouldUseTtsForReminder.hashCode()
+			+ shouldUseSinric.hashCode()
+			+ timeToRunSinric
 			+ shouldSkipNextAlarm.hashCode()
 			+ nextAlarmTimeMillis.hashCode()
 			+ days.hashCode()
@@ -1565,6 +1589,8 @@ open class NacAlarm()
 		println("Time to show remind   : $timeToShowReminder")
 		println("Reminder freq         : $reminderFrequency")
 		println("Use Tts 4 Reminder    : $shouldUseTtsForReminder")
+		println("Use Sinric Pro        : $shouldUseSinric")
+		println("Time to Sinric Pro    : $timeToRunSinric")
 		println("Should skip next      : $shouldSkipNextAlarm")
 		println("Next alarm time millis: $nextAlarmTimeMillis")
 	}
@@ -1994,6 +2020,10 @@ open class NacAlarm()
 		output.writeInt(reminderFrequency)
 		output.writeInt(if (shouldUseTtsForReminder) 1 else 0)
 
+		// Sinric Pro
+		output.writeInt(if (shouldUseSinric) 1 else 0)
+		output.writeInt(timeToRunSinric)
+
 		// Next alarm
 		output.writeInt(if (shouldSkipNextAlarm) 1 else 0)
 		output.writeLong(nextAlarmTimeMillis)
@@ -2128,6 +2158,10 @@ open class NacAlarm()
 			alarm.timeToShowReminder = shared.timeToShowReminder
 			alarm.reminderFrequency = shared.reminderFrequency
 			alarm.shouldUseTtsForReminder = shared.shouldUseTtsForReminder
+
+			// Sinric Pro
+			alarm.shouldUseSinric = shared.shouldUseSinric
+			alarm.timeToRunSinric = shared.timeToRunSinric
 
 			return alarm
 		}

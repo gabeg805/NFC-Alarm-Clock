@@ -39,6 +39,7 @@ open class NacAlarmOptionsDialog
 			R.id.option_audio_source -> R.id.nacAudioSourceDialog
 			R.id.option_text_to_speech -> R.id.nacTextToSpeechDialog
 			R.id.option_upcoming_reminder -> R.id.nacUpcomingReminderDialog
+			R.id.option_sinric -> R.id.nacSinricDialog
 			R.id.option_volume -> R.id.nacVolumeOptionsDialog
 			else -> -1
 		}

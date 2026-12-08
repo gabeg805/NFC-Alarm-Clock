@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">เลื่อนปลุก</string>
 	<string name="message_timer_dismiss">ตัวจับเวลาถูกยกเลิก</string>
 	<string name="message_statistics_started_on">สถิติเริ่มต้นเมื่อ</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">ที่จำเป็น</string>
 	<string name="message_optional">ไม่จำเป็น</string>
 	<string name="message_already_have_permission">คุณได้รับอนุญาตแล้ว</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">การจัดแนว</string>
 	<string name="title_position">ตำแหน่ง</string>
 	<string name="title_only_show_app_alarms">แสดงเฉพาะการแจ้งเตือนของแอปเท่านั้น</string>
+	<string name="title_show_day">แสดงวัน</string>
+
+	<string name="word_failed">ล้มเหลว</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">ยินดีต้อนรับสู่แอปนาฬิกาปลุกที่ปรับแต่งได้มากที่สุดเท่าที่คุณเคยใช้มา</string>

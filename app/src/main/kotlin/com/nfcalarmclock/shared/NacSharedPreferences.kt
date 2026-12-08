@@ -795,6 +795,78 @@ class NacSharedPreferences(context: Context)
 		}
 
 	/**
+	 * Whether the day name of the next alarm should be shown or not in the clock widget.
+	 */
+	var shouldClockWidgetShowAlarmDay: Boolean
+		get()
+		{
+			val key = resources.getString(R.string.key_clock_widget_show_alarm_day)
+			val defaultValue = true
+
+			return instance.getBoolean(key, defaultValue)
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_clock_widget_show_alarm_day)
+
+			saveBoolean(key, value)
+		}
+
+	/**
+	 * Whether to trigger the Sinric Pro switch before an alarm.
+	 */
+	var shouldUseSinric: Boolean
+		get()
+		{
+			val key = resources.getString(R.string.key_default_alarm_should_use_sinric)
+			val defaultValue = false
+
+			return instance.getBoolean(key, defaultValue)
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_default_alarm_should_use_sinric)
+
+			saveBoolean(key, value)
+		}
+
+	/**
+	 * How long before an alarm to trigger the Sinric Pro switch. [Units: min]
+	 */
+	var timeToRunSinric: Int
+		get()
+		{
+			val key = resources.getString(R.string.key_default_alarm_time_to_run_sinric)
+			val defaultValue = 5
+
+			return instance.getInt(key, defaultValue)
+		}
+		set(value)
+		{
+			val key = resources.getString(R.string.key_default_alarm_time_to_run_sinric)
+
+			saveInt(key, value)
+		}
+
+	/**
+	 * Sinric Pro App Key.
+	 */
+	val sinricAppKey: String
+		get() = (instance.getString(resources.getString(R.string.key_sinric_app_key), "") ?: "").trim()
+
+	/**
+	 * Sinric Pro App Secret. Never exported, logged or shown.
+	 */
+	val sinricAppSecret: String
+		get() = (instance.getString(resources.getString(R.string.key_sinric_app_secret), "") ?: "").trim()
+
+	/**
+	 * Sinric Pro Device ID of the switch.
+	 */
+	val sinricDeviceId: String
+		get() = (instance.getString(resources.getString(R.string.key_sinric_device_id), "") ?: "").trim()
+
+	/**
 	 * Whether to show app specific alarms in the clock widget.
 	 */
 	var shouldClockWidgetShowAppSpecificAlarms: Boolean
@@ -3203,6 +3275,7 @@ class NacSharedPreferences(context: Context)
 			resources.getString(R.string.key_permission_post_notifications_requested),
 			resources.getString(R.string.key_permission_schedule_exact_alarm_requested),
 			resources.getString(R.string.key_app_previous_version),
+			resources.getString(R.string.key_sinric_app_secret),
 			resources.getString(R.string.sys_previous_volume),
 			resources.getString(R.string.old_auto_dismiss_key),
 			resources.getString(R.string.old_max_snooze_key),

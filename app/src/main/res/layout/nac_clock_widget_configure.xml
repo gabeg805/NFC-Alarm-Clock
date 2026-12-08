@@ -709,6 +709,37 @@
 					/>
 			</LinearLayout>
 
+			<!-- Show alarm day -->
+			<LinearLayout
+				style="@style/Widget.ClockWidget.Row"
+				android:id="@+id/alarm_layout_show_day_container"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content">
+
+				<ImageView
+					style="@style/Widget.ClockWidget.Icon"
+					android:layout_width="@dimen/isz_medium"
+					android:layout_height="@dimen/isz_medium"
+					android:contentDescription="@string/cd_color_example"
+					android:src="@drawable/calendar_clock_32"
+					/>
+
+				<TextView
+					style="@style/Widget.ClockWidget.Subsection"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_weight="1"
+					android:text="@string/title_show_day"
+					/>
+
+				<androidx.appcompat.widget.SwitchCompat
+					android:id="@+id/alarm_layout_show_day_switch"
+					android:layout_width="@dimen/touch"
+					android:layout_height="@dimen/xlarge"
+					android:clickable="false"
+					/>
+			</LinearLayout>
+
 			<!-- Color subsection -->
 			<LinearLayout
 				style="@style/Widget.ClockWidget.SliderRow"

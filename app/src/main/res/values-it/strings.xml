@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Sveglia posticipata</string>
 	<string name="message_timer_dismiss">Timer disattivato</string>
 	<string name="message_statistics_started_on">le statistiche sono iniziate il</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Necessario</string>
 	<string name="message_optional">Opzionale</string>
 	<string name="message_already_have_permission">Hai già questo permesso</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Allineamento</string>
 	<string name="title_position">Posizione</string>
 	<string name="title_only_show_app_alarms">Mostra solo gli avvisi dell\'app</string>
+	<string name="title_show_day">Mostra giorno</string>
+
+	<string name="word_failed">Non riuscito</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Benvenuti nell\'app sveglia più personalizzabile che abbiate mai usato.</string>

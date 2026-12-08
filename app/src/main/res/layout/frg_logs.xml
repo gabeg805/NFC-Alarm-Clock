@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical">
+
+	<!-- Filter: all, errors -->
+	<com.google.android.material.chip.ChipGroup
+		android:id="@+id/logs_filter_group"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingHorizontal="@dimen/medium"
+		android:paddingTop="@dimen/tiny"
+		app:singleLine="true"
+		app:singleSelection="true"
+		app:selectionRequired="true"
+		/>
+
+	<FrameLayout
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1">
+
+		<!-- Entries -->
+		<androidx.recyclerview.widget.RecyclerView
+			android:id="@+id/logs_list"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:paddingHorizontal="@dimen/medium"
+			android:paddingBottom="@dimen/tiny"
+			android:clipToPadding="false"
+			android:scrollbars="vertical"
+			/>
+
+		<!-- Empty -->
+		<TextView
+			android:id="@+id/logs_empty_text"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:gravity="center"
+			android:padding="@dimen/large"
+			android:text="@string/message_logs_empty"
+			android:textColor="@color/white_dull"
+			android:textSize="@dimen/tsz_normal"
+			android:visibility="gone"
+			/>
+
+	</FrameLayout>
+
+	<!-- Share and clear -->
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginHorizontal="@dimen/medium"
+		android:layout_marginTop="@dimen/tiny"
+		android:layout_marginBottom="@dimen/medium"
+		android:orientation="horizontal">
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/logs_share_button"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:layout_marginEnd="@dimen/tiny"
+			android:minHeight="@dimen/button_height"
+			android:text="@string/action_logs_share"
+			app:icon="@drawable/share_32"
+			app:iconSize="20dp"
+			app:iconGravity="textStart"
+			/>
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/logs_clear_button"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:layout_marginStart="@dimen/tiny"
+			android:backgroundTint="@color/gray_light"
+			android:minHeight="@dimen/button_height"
+			android:textColor="@color/white"
+			android:text="@string/action_clear"
+			app:iconTint="@color/white"
+			app:iconGravity="textStart"
+			app:icon="@drawable/delete"
+			app:iconSize="20dp"
+			/>
+
+	</LinearLayout>
+
+</LinearLayout>

@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">Cronômetro desligado</string>
 	<string name="message_alarm_snooze">Alarme adiado</string>
 	<string name="message_statistics_started_on">As estatísticas começaram em</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Obrigatório</string>
 	<string name="message_optional">Opcional</string>
 	<string name="message_already_have_permission">Você já tem essa permissão</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Alinhamento</string>
 	<string name="title_position">Posição</string>
 	<string name="title_only_show_app_alarms">Mostrar apenas alarmes de aplicativos</string>
+	<string name="title_show_day">Mostrar dia</string>
+
+	<string name="word_failed">Falhou</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Bem-vindo ao aplicativo de despertador mais personalizável que você já usou.</string>

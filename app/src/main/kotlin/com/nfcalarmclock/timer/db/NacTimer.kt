@@ -29,6 +29,7 @@ import dagger.hilt.components.SingletonComponent
 		"should_auto_snooze", "auto_snooze_time", "max_snooze", "snooze_duration",
 		"should_easy_snooze", "should_volume_snooze", "should_show_reminder",
 		"time_to_show_reminder", "reminder_frequency", "should_use_tts_for_reminder",
+		"should_use_sinric", "time_to_run_sinric",
 		"should_skip_next_alarm"
 	])
 class NacTimer()

@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">Đã bỏ hẹn giờ</string>
 	<string name="message_alarm_snooze">Báo thức được báo lại</string>
 	<string name="message_statistics_started_on">Thống kê bắt đầu vào</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Yêu cầu</string>
 	<string name="message_optional">Không bắt buộc</string>
 	<string name="message_already_have_permission">Bạn đã có quyền này</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Căn chỉnh</string>
 	<string name="title_position">Chức vụ</string>
 	<string name="title_only_show_app_alarms">Chỉ hiển thị báo thức ứng dụng</string>
+	<string name="title_show_day">Hiển thị thứ</string>
+
+	<string name="word_failed">Thất bại</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Chào mừng bạn đến với ứng dụng báo thức có khả năng tùy chỉnh cao nhất mà bạn từng sử dụng!</string>

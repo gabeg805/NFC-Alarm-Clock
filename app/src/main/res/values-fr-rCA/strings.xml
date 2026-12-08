@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Réveil retardé</string>
 	<string name="message_timer_dismiss">Minuteur désactivé</string>
 	<string name="message_statistics_started_on">Les statistiques ont commencé le</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Requis</string>
 	<string name="message_optional">Facultatif</string>
 	<string name="message_already_have_permission">Vous avez déjà cette autorisation.</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Alignement</string>
 	<string name="title_position">Poste</string>
 	<string name="title_only_show_app_alarms">Afficher uniquement les alarmes de l\'application</string>
+	<string name="title_show_day">Afficher le jour</string>
+
+	<string name="word_failed">Échec</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Bienvenue dans l\'application de réveil la plus personnalisable que vous ayez jamais utilisée.</string>

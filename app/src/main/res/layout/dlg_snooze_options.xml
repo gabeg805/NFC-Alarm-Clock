@@ -56,6 +56,7 @@
 		<com.google.android.material.textfield.TextInputLayout
 			style="@style/Widget.AlarmOptionDialog.Dropdown"
 			android:id="@+id/auto_snooze_minutes_input_layout"
+			android:layout_marginEnd="@dimen/tiny"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:layout_weight="1">
@@ -152,6 +153,7 @@
 		<com.google.android.material.textfield.TextInputLayout
 			style="@style/Widget.AlarmOptionDialog.Dropdown"
 			android:id="@+id/snooze_duration_minutes_input_layout"
+			android:layout_marginEnd="@dimen/tiny"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:layout_weight="1">

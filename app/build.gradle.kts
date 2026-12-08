@@ -1,5 +1,6 @@
 // Imports need to come first. Android Studio was showing syntax errors when
 // this was after plugins
+import com.android.build.api.variant.impl.VariantOutputImpl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 import java.io.FileInputStream
@@ -31,8 +32,8 @@ android {
 		applicationId = "com.nfcalarmclock"
 		minSdk = 24
 		targetSdk = 36
-		versionCode = 656
-		versionName = "12.7.5"
+		versionCode = 665
+		versionName = "12.7.14"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist
@@ -120,8 +121,21 @@ android {
 }
 
 // Set output filename
+val outputName = "NFC-Alarm-Clock-${android.defaultConfig.versionName}-phone"
+
 base {
-	archivesName = "nfc_alarm_clock_v${android.defaultConfig.versionName}"
+	archivesName = outputName
+}
+
+// APK filename without the flavor: <name>-<buildType>.apk. Uses an AGP internal
+// API, which may change in a later AGP version. The bundle keeps the flavor,
+// since AGP's own tasks need its file name
+androidComponents {
+	onVariants { variant ->
+		variant.outputs.forEach {
+			(it as? VariantOutputImpl)?.outputFileName?.set("$outputName-${variant.buildType}.apk")
+		}
+	}
 }
 
 // Set the same JVM version as the compile options

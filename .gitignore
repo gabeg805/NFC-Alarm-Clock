@@ -18,3 +18,7 @@ local.properties
 *.log
 .DS_Store
 .externalNativeBuild
+
+# Google Home APIs SDK (proprietary, local only)
+_home_sdk/
+app/libs/google-home/

@@ -24,10 +24,11 @@
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 	<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
+	<!-- Internet: only used by the Sinric Pro trigger, when the user sets it up -->
+	<uses-permission android:name="android.permission.INTERNET" />
+
 	<!-- Remove permissions that were appearing in the merged manifest for some reason -->
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"
-		tools:node="remove" />
-	<uses-permission android:name="android.permission.INTERNET"
 		tools:node="remove" />
 
 	<!-- NFC is optional -->
@@ -155,6 +156,14 @@
 		<!-- Upcoming reminder -->
 		<service
 			android:name=".alarm.options.upcomingreminder.NacUpcomingReminderService"
+			android:foregroundServiceType="systemExempted"
+			android:exported="false"
+			/>
+
+		<!-- Sinric Pro trigger before an alarm -->
+		<service
+			android:name=".alarm.options.sinric.NacSinricService"
+			android:directBootAware="true"
 			android:foregroundServiceType="systemExempted"
 			android:exported="false"
 			/>

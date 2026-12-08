@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">টাইমার বাতিল করা হয়েছে</string>
 	<string name="message_alarm_snooze">স্নুজ করা অ্যালার্ম</string>
 	<string name="message_statistics_started_on">পরিসংখ্যান শুরু হয়েছে</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">প্রয়োজন</string>
 	<string name="message_optional">ঐচ্ছিক</string>
 	<string name="message_already_have_permission">আপনি ইতিমধ্যে এই অনুমতি আছে</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">প্রান্তিককরণ</string>
 	<string name="title_position">অবস্থান</string>
 	<string name="title_only_show_app_alarms">শুধুমাত্র অ্যাপ অ্যালার্ম দেখান</string>
+	<string name="title_show_day">দিন দেখান</string>
+
+	<string name="word_failed">ব্যর্থ</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">আপনার ব্যবহার করা সবচেয়ে কাস্টমাইজযোগ্য অ্যালার্ম ক্লক অ্যাপে আপনাকে স্বাগতম।</string>

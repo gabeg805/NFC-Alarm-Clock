@@ -8,23 +8,22 @@
 	<color name="colorAccent">#666666</color>
 	-->
 
-	<!-- Standard colors -->
+	<!-- Standard colors. One neutral ladder (base, card, raised, input) and one accent -->
 	<color name="black">#000000</color>
-	<color name="gray_dark">#101010</color>
-	<color name="gray_dark2">#1a1a1a</color>
-	<color name="gray">#262626</color>
-	<color name="gray_light">#3c3c3c</color>
+	<color name="gray_dark">#0d0d0f</color>
+	<color name="gray_dark2">#101013</color>
+	<color name="gray">#131316</color>
+	<color name="gray_light">#1c1c20</color>
 	<color name="orange">#fb8c00</color>
-	<color name="red">#ff0000</color>
-	<color name="red_dull">#c00000</color>
-	<color name="red_light">#ff2020</color>
+	<color name="red">#ff5247</color>
+	<color name="red_dull">#b93a31</color>
+	<color name="red_light">#ff6b61</color>
 	<color name="yellow">#ffe766</color>
-	<color name="green">#00d000</color>
-	<color name="green_dull">#008000</color>
-	<color name="sky_blue">#00c0fb</color>
-	<color name="white">#ffffff</color>
-	<color name="white_dull">#b2b2b2</color>
-	<color name="white_duller">#7c7c7c</color>
+	<color name="green">#3ccf78</color>
+	<color name="green_dull">#23804c</color>
+	<color name="white">#f4f5f7</color>
+	<color name="white_dull">#a9acb4</color>
+	<color name="white_duller">#757880</color>
 	<color name="ic_launcher_background">#FF5F2D</color>
 
 	<!--

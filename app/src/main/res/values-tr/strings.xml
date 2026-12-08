@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Alarmı erteledim</string>
 	<string name="message_timer_dismiss">Zamanlayıcı kapatıldı</string>
 	<string name="message_statistics_started_on">İstatistikler şu tarihte başladı:</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Gerekli</string>
 	<string name="message_optional">İsteğe bağlı</string>
 	<string name="message_already_have_permission">Bu izne zaten sahipsiniz.</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Hizalama</string>
 	<string name="title_position">Konum</string>
 	<string name="title_only_show_app_alarms">Yalnızca uygulama alarmlarını göster</string>
+	<string name="title_show_day">Günü göster</string>
+
+	<string name="word_failed">Başarısız</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Şimdiye kadar kullandığınız en özelleştirilebilir alarm saati uygulamasına hoş geldiniz.</string>

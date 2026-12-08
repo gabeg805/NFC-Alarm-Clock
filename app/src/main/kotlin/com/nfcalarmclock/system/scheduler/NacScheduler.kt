@@ -12,6 +12,7 @@ import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmBroadcastReceiver
 import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmService
 import com.nfcalarmclock.alarm.db.NacAlarm
 import com.nfcalarmclock.alarm.options.dismissoptions.NacDismissEarlyService
+import com.nfcalarmclock.alarm.options.sinric.NacSinricService
 import com.nfcalarmclock.alarm.options.upcomingreminder.NacUpcomingReminderService
 import com.nfcalarmclock.main.NacMainActivity
 import com.nfcalarmclock.system.NacCalendar
@@ -56,6 +57,12 @@ object NacScheduler
 		if (alarm.canDismissEarly && alarm.shouldShowDismissEarlyNotification && !alarm.shouldSkipNextAlarm)
 		{
 			addDismissEarly(context, alarm)
+		}
+
+		// Check if should trigger the Sinric Pro switch before the alarm
+		if (!alarm.shouldSkipNextAlarm && alarm.shouldUseSinric)
+		{
+			addSinric(context, alarm, nextAlarmCal)
 		}
 	}
 
@@ -125,6 +132,38 @@ object NacScheduler
 		// the status bar tile
 		val manager = getAlarmManager(context)
 		manager.setExactAndAllowWhileIdle(AlarmManager.RTC, dismissMillis, pendingIntent)
+	}
+
+	/**
+	 * Add the Sinric Pro trigger to the scheduler, so it runs a set time before the alarm.
+	 */
+	private fun addSinric(
+		context: Context,
+		alarm: NacAlarm,
+		nextAlarmCal: Calendar)
+	{
+		// Get when the trigger should run
+		val runCal = (nextAlarmCal.clone() as Calendar).apply {
+			add(Calendar.MINUTE, -alarm.timeToRunSinric)
+		}
+
+		// Check if that time has already passed
+		if (runCal.before(Calendar.getInstance()))
+		{
+			// Do not schedule the trigger
+			return
+		}
+
+		// Create the intent
+		val intent = NacSinricService.getStartIntent(context, alarm)
+
+		// Build the pending intent
+		val pendingIntent = buildServicePendingIntent(context, alarm, intent, PendingIntent.FLAG_CANCEL_CURRENT)!!
+
+		// Schedule the trigger, but not as an alarm so it does not show up in the status
+		// bar tile
+		val manager = getAlarmManager(context)
+		manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, runCal.timeInMillis, pendingIntent)
 	}
 
 	/**
@@ -311,6 +350,28 @@ object NacScheduler
 
 		// Cancel the dismiss early
 		cancelDismissEarly(context, alarm)
+
+		// Cancel the Sinric Pro trigger
+		cancelSinric(context, alarm)
+	}
+
+	/**
+	 * Cancel the Sinric Pro trigger.
+	 */
+	fun cancelSinric(context: Context, alarm: NacAlarm)
+	{
+		// Create the intent
+		val intent = NacSinricService.getStartIntent(context, null)
+
+		// Build the pending intent
+		val pendingIntent = buildServicePendingIntent(context, alarm, intent, PendingIntent.FLAG_NO_CREATE)
+
+		// Check if the pending intent for the Sinric Pro trigger is not null
+		if (pendingIntent != null)
+		{
+			// Cancel the trigger
+			getAlarmManager(context).cancel(pendingIntent)
+		}
 	}
 
 	/**

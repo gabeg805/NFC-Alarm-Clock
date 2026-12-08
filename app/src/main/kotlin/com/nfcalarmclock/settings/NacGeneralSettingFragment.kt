@@ -1,6 +1,7 @@
 package com.nfcalarmclock.settings
 
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import androidx.annotation.OptIn
 import androidx.fragment.app.viewModels
@@ -8,11 +9,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
+import androidx.preference.EditTextPreference
+import androidx.preference.Preference
 import androidx.preference.PreferenceManager
 import com.nfcalarmclock.R
 import com.nfcalarmclock.alarm.options.NacAlarmOptionsDialog
 import com.nfcalarmclock.alarm.options.dismissoptions.NacDismissOptionsDialog
 import com.nfcalarmclock.alarm.options.name.NacNameDialog
+import com.nfcalarmclock.alarm.options.sinric.NacSinricService
 import com.nfcalarmclock.alarm.options.snoozeoptions.NacSnoozeOptionsDialog
 import com.nfcalarmclock.card.NacCardPreference
 import com.nfcalarmclock.log.NacLog
@@ -27,6 +31,7 @@ import com.nfcalarmclock.system.getMediaType
 import com.nfcalarmclock.system.getRecursivelyPlayMedia
 import com.nfcalarmclock.system.getShuffleMedia
 import com.nfcalarmclock.system.media.buildLocalMediaPath
+import com.nfcalarmclock.view.toast
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -72,6 +77,7 @@ class NacGeneralSettingFragment
 
 		// Setup the preferences
 		setupDefaultAlarmCard()
+		setupSinric()
 	}
 
 	/**
@@ -132,6 +138,48 @@ class NacGeneralSettingFragment
 				}
 
 			}
+	}
+
+	/**
+	 * Setup the Sinric Pro keys and the test.
+	 */
+	private fun setupSinric()
+	{
+		val notSet = getString(R.string.label_sinric_not_set)
+
+		// App Key and Device ID: show the value
+		listOf(R.string.key_sinric_app_key, R.string.key_sinric_device_id).forEach { keyId ->
+
+			findPreference<EditTextPreference>(getString(keyId))?.apply {
+				summaryProvider = Preference.SummaryProvider<EditTextPreference> { p ->
+					p.text?.trim()?.ifEmpty { null } ?: notSet
+				}
+				setOnBindEditTextListener { it.isSingleLine = true }
+			}
+
+		}
+
+		// App Secret: never show it, only whether it is set
+		findPreference<EditTextPreference>(getString(R.string.key_sinric_app_secret))?.apply {
+			summaryProvider = Preference.SummaryProvider<EditTextPreference> { p ->
+				if (p.text.isNullOrBlank()) notSet else getString(R.string.label_sinric_set)
+			}
+			setOnBindEditTextListener {
+				it.isSingleLine = true
+				it.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+			}
+		}
+
+		// Test: on, then off, now. Runs in the service, so leaving the screen or
+		// locking the phone does not stop it
+		findPreference<Preference>(getString(R.string.key_sinric_test))?.setOnPreferenceClickListener {
+
+			val context = requireContext().applicationContext
+
+			NacSinricService.startTest(context)
+			toast(context, R.string.message_sinric_testing)
+			true
+		}
 	}
 
 	/**
@@ -333,6 +381,13 @@ class NacGeneralSettingFragment
 							sharedPreferences!!.timeToShowReminder = a.timeToShowReminder
 							sharedPreferences!!.reminderFrequency = a.reminderFrequency
 							sharedPreferences!!.shouldUseTtsForReminder = a.shouldUseTts && a.shouldUseTtsForReminder
+						}
+
+						// Sinric Pro
+						R.id.nacSinricDialog -> {
+							NacLog.i("Saving default alarm Sinric Pro options")
+							sharedPreferences!!.shouldUseSinric = a.shouldUseSinric
+							sharedPreferences!!.timeToRunSinric = a.timeToRunSinric
 						}
 
 						// Volume

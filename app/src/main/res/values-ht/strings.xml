@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">Revèy ki fèmen</string>
 	<string name="message_alarm_snooze">Alam snoozed</string>
 	<string name="message_statistics_started_on">Estatistik te kòmanse sou</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Obligatwa</string>
 	<string name="message_optional">Si ou vle</string>
 	<string name="message_already_have_permission">Ou deja gen pèmisyon sa a</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Aliyman</string>
 	<string name="title_position">Pozisyon</string>
 	<string name="title_only_show_app_alarms">Montre sèlman alam aplikasyon yo</string>
+	<string name="title_show_day">Montre jou a</string>
+
+	<string name="word_failed">Echwe</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Byenveni nan aplikasyon revèy ki pi personnalisable ou te janm itilize a.</string>

@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Wyciszony alarm</string>
 	<string name="message_timer_dismiss">Odrzucony timer</string>
 	<string name="message_statistics_started_on">Statystyki rozpoczęły się</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Wymagany</string>
 	<string name="message_optional">Fakultatywny</string>
 	<string name="message_already_have_permission">Masz już to uprawnienie</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">Wyrównanie</string>
 	<string name="title_position">Pozycja</string>
 	<string name="title_only_show_app_alarms">Pokaż tylko alarmy aplikacji</string>
+	<string name="title_show_day">Pokaż dzień</string>
+
+	<string name="word_failed">Niepowodzenie</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Witamy w najbardziej konfigurowalnej aplikacji budzika, jakiej kiedykolwiek używałeś</string>

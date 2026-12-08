@@ -5,7 +5,9 @@
 	android:id="@+id/nac_swipe_copy"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	android:background="@color/green_dull"
+	android:layout_marginHorizontal="@dimen/card_margin_horizontal"
+	android:layout_marginVertical="@dimen/card_margin_vertical"
+	android:background="@drawable/card_swipe_copy"
 	tools:ignore="Overdraw">
 
 	<ImageView
@@ -25,10 +27,9 @@
 		android:layout_toEndOf="@id/copy_icon"
 		android:layout_marginStart="@dimen/normal"
 		android:layout_centerVertical="true"
-		android:textAllCaps="true"
+		android:fontFamily="sans-serif-medium"
 		android:textColor="@color/white"
 		android:textSize="@dimen/tsz_medium"
-		android:textStyle="bold"
 		android:text="@string/action_alarm_copy"
 		/>
 

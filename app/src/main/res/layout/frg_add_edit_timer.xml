@@ -249,7 +249,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="@dimen/line"
 			android:layout_marginTop="@dimen/medium"
-			android:alpha="0.75"
+			android:alpha="0.35"
 			android:background="?attr/colorAccent"
 			android:visibility="invisible"
 			app:layout_constraintTop_toBottomOf="@id/timer_numberpad_container"
@@ -386,6 +386,7 @@
 					android:layout_width="0dp"
 					android:layout_height="@dimen/line"
 					android:layout_weight="1"
+					android:alpha="0.35"
 					android:background="?attr/colorAccent"
 					/>
 
@@ -394,9 +395,9 @@
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
 					android:layout_marginHorizontal="@dimen/tiny"
-					android:alpha="0.6"
-					android:textSize="@dimen/tsz_small"
-					android:textStyle="bold"
+					android:textColor="@color/white_dull"
+					android:textSize="@dimen/tsz_caption"
+					android:fontFamily="sans-serif-medium"
 					android:text="@string/title_options"
 					/>
 
@@ -406,6 +407,7 @@
 					android:layout_width="0dp"
 					android:layout_height="@dimen/line"
 					android:layout_weight="1"
+					android:alpha="0.35"
 					android:background="?attr/colorAccent"
 					/>
 			</LinearLayout>

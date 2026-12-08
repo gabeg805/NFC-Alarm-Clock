@@ -210,7 +210,7 @@ class NacColorPickerDialog
 		inputLayout = dialog!!.findViewById(R.id.color_input_layout)
 
 		// Set the dialog background color
-		dialog!!.window?.setBackgroundDrawableResource(R.color.gray)
+		dialog!!.window?.setBackgroundDrawableResource(R.drawable.dialog_background)
 
 		// Set the initial color
 		color = initialColor

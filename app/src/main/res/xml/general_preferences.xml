@@ -14,6 +14,52 @@
 			/>
 	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
 
+	<!-- Sinric Pro -->
+	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+		android:key="@string/key_sinric_category"
+		android:title="@string/title_sinric">
+
+		<!-- App Key -->
+		<EditTextPreference
+			android:key="@string/key_sinric_app_key"
+			android:title="@string/title_sinric_app_key"
+			android:icon="@drawable/key_32"
+			android:dialogTitle="@string/title_sinric_app_key"
+			app:allowDividerAbove="false"
+			app:allowDividerBelow="false"
+			/>
+
+		<!-- App Secret -->
+		<EditTextPreference
+			android:key="@string/key_sinric_app_secret"
+			android:title="@string/title_sinric_app_secret"
+			android:icon="@drawable/lock_32"
+			android:dialogTitle="@string/title_sinric_app_secret"
+			app:allowDividerAbove="false"
+			app:allowDividerBelow="false"
+			/>
+
+		<!-- Device ID -->
+		<EditTextPreference
+			android:key="@string/key_sinric_device_id"
+			android:title="@string/title_sinric_device_id"
+			android:icon="@drawable/toggle_on_32"
+			android:dialogTitle="@string/title_sinric_device_id"
+			app:allowDividerAbove="false"
+			app:allowDividerBelow="false"
+			/>
+
+		<!-- Test -->
+		<Preference
+			android:key="@string/key_sinric_test"
+			android:title="@string/action_sinric_test"
+			android:icon="@drawable/play_32"
+			android:summary="@string/message_sinric_summary"
+			app:allowDividerAbove="false"
+			app:allowDividerBelow="true"
+			/>
+	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+
 	<!-- Miscellaneous -->
 	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
 		android:title="@string/title_misc">

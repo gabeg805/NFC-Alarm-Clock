@@ -1016,9 +1016,11 @@ object NacCalendar
 	 *
 	 * TODO: Should I use best format pattern here?
 	 *
+	 * @param showDay Whether to include the day name (EEE) or not.
+	 *
 	 * @return The full time string, EEE, HH:MM AM/PM.
 	 */
-	fun getFullTime(calendar: Calendar, is24HourFormat: Boolean): String
+	fun getFullTime(calendar: Calendar, is24HourFormat: Boolean, showDay: Boolean = true): String
 	{
 		val hour = calendar[Calendar.HOUR_OF_DAY]
 		val convertedHour = to12HourFormat(hour)
@@ -1026,11 +1028,11 @@ object NacCalendar
 		// Get the time format
 		var format = if (is24HourFormat)
 		{
-			"EEE HH:mm"
+			"HH:mm"
 		}
 		else
 		{
-			"EEE hh:mm a"
+			"hh:mm a"
 		}
 
 		// Add some formatting thing for the hours that are less than 10
@@ -1039,22 +1041,30 @@ object NacCalendar
 			format = format.replaceFirst("h".toRegex(), " ")
 		}
 
-		// Convert to a string
-		return calendar.toFormatString(format)
+		// Add the day name
+		if (showDay)
+		{
+			format = "EEE $format"
+		}
+
+		// Convert to a string. Trim in case the day is not shown and the hour was padded
+		return calendar.toFormatString(format).trim()
 	}
 
 	/**
 	 * The full time string, EEE, HH:MM AM/PM.
 	 *
+	 * @param showDay Whether to include the day name (EEE) or not.
+	 *
 	 * @return The full time string, EEE, HH:MM AM/PM.
 	 */
-	fun getFullTime(context: Context, calendar: Calendar): String
+	fun getFullTime(context: Context, calendar: Calendar, showDay: Boolean = true): String
 	{
 		// Get if 24 hour format is used or not
 		val is24HourFormat = DateFormat.is24HourFormat(context)
 
 		// Get the full time
-		return getFullTime(calendar, is24HourFormat)
+		return getFullTime(calendar, is24HourFormat, showDay)
 	}
 
 	/**

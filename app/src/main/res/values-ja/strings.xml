@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">アラームをスヌーズしました</string>
 	<string name="message_timer_dismiss">タイマーを解除しました</string>
 	<string name="message_statistics_started_on">統計は</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">必須</string>
 	<string name="message_optional">オプション</string>
 	<string name="message_already_have_permission">この権限は既に付与されています</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">アライメント</string>
 	<string name="title_position">位置</string>
 	<string name="title_only_show_app_alarms">アプリのアラームのみを表示する</string>
+	<string name="title_show_day">曜日を表示</string>
+
+	<string name="word_failed">失敗</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">これまでで最もカスタマイズ可能な目覚まし時計アプリへようこそ</string>

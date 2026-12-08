@@ -174,7 +174,7 @@
 	<string name="message_timer_dismiss">खारिज किया गया टाइमर</string>
 	<string name="message_alarm_snooze">स्नूज़ किया गया अलार्म</string>
 	<string name="message_statistics_started_on">सांख्यिकी प्रारंभ हुई</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">आवश्यक</string>
 	<string name="message_optional">वैकल्पिक</string>
 	<string name="message_already_have_permission">आपके पास पहले से ही यह अनुमति है</string>
@@ -376,6 +376,9 @@
 	<string name="title_alignment">संरेखण</string>
 	<string name="title_position">पद</string>
 	<string name="title_only_show_app_alarms">केवल ऐप अलार्म दिखाएं</string>
+	<string name="title_show_day">दिन दिखाएं</string>
+
+	<string name="word_failed">विफल</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">अब तक इस्तेमाल किए गए सबसे अनुकूलन योग्य अलार्म घड़ी ऐप में आपका स्वागत है।</string>

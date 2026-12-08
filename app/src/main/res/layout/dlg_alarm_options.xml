@@ -73,6 +73,15 @@
 		android:text="@string/action_alarm_option_upcoming_reminder"
 		/>
 
+	<!-- Sinric Pro -->
+	<Button
+		style="@style/Widget.AlarmOptionMain.Button"
+		android:id="@+id/option_sinric"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/title_sinric"
+		/>
+
 	<!-- Volume -->
 	<Button
 		style="@style/Widget.AlarmOptionMain.Button"

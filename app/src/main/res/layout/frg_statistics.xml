@@ -111,6 +111,7 @@
 				android:layout_below="@id/missed_alarms_title"
 				android:layout_marginTop="@dimen/small"
 				android:layout_marginBottom="@dimen/small"
+				android:alpha="0.35"
 				android:background="?attr/colorAccent"
 				/>
 
@@ -180,6 +181,7 @@
 				android:layout_below="@id/deleted_alarms_title"
 				android:layout_marginTop="@dimen/small"
 				android:layout_marginBottom="@dimen/small"
+				android:alpha="0.35"
 				android:background="?attr/colorAccent"
 				/>
 
@@ -223,7 +225,7 @@
 				android:gravity="center_horizontal|bottom"
 				android:layout_centerHorizontal="true"
 				android:textSize="@dimen/tsz_small"
-				android:textStyle="italic"
+				android:textColor="@color/white_dull"
 				android:text=""
 				/>
 		</RelativeLayout>
@@ -238,8 +240,8 @@
 		android:layout_marginBottom="@dimen/tiny"
 		android:layout_marginHorizontal="@dimen/medium"
 		android:backgroundTint="?attr/colorAccent"
+		android:minHeight="@dimen/button_height"
 		android:text="@string/action_email"
-		app:cornerRadius="@dimen/tiny"
 		app:icon="@drawable/send"
 		app:iconGravity="textStart"
 		/>
@@ -251,9 +253,11 @@
 		android:layout_height="wrap_content"
 		android:layout_marginBottom="@dimen/medium"
 		android:layout_marginHorizontal="@dimen/medium"
-		android:backgroundTint="@color/gray"
+		android:backgroundTint="@color/gray_light"
+		android:minHeight="@dimen/button_height"
+		android:textColor="@color/white"
 		android:text="@string/action_reset"
-		app:cornerRadius="@dimen/tiny"
+		app:iconTint="@color/white"
 		app:iconGravity="textStart"
 		app:icon="@drawable/reset"
 		/>

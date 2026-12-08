@@ -174,7 +174,7 @@
 	<string name="message_alarm_snooze">Snoozed alarm</string>
 	<string name="message_timer_dismiss">Dismissed timer</string>
 	<string name="message_statistics_started_on">Statistics started on</string>
-	<string name="message_bullet">\u25BA</string>
+	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Required</string>
 	<string name="message_optional">Optional</string>
 	<string name="message_already_have_permission">You already have this permission</string>
@@ -376,6 +376,41 @@
 	<string name="title_alignment">Alignment</string>
 	<string name="title_position">Position</string>
 	<string name="title_only_show_app_alarms">Only show app alarms</string>
+	<string name="title_show_day">Show day</string>
+
+	<string name="word_failed">Failed</string>
+
+	<!-- Logs. English only -->
+	<string name="title_logs" tools:ignore="MissingTranslation">Logs</string>
+	<string name="message_logs_summary" tools:ignore="MissingTranslation">Sinric Pro triggers and tests: what worked, what failed, and why.</string>
+	<string name="label_logs_all" tools:ignore="MissingTranslation">All</string>
+	<string name="label_logs_errors" tools:ignore="MissingTranslation">Errors</string>
+	<string name="label_logs_test" tools:ignore="MissingTranslation">Test</string>
+	<string name="message_logs_empty" tools:ignore="MissingTranslation">No Sinric Pro triggers yet.</string>
+	<string name="action_logs_share" tools:ignore="MissingTranslation">Share</string>
+	<string name="message_logs_clear" tools:ignore="MissingTranslation">Delete all Sinric Pro logs?</string>
+	<string name="message_logs_copied" tools:ignore="MissingTranslation">Copied.</string>
+	<string name="message_logs_tap_for_details" tools:ignore="MissingTranslation">Tap for details.</string>
+
+	<!-- Sinric Pro. English only -->
+	<string name="title_sinric" translatable="false">Sinric Pro</string>
+	<string name="message_sinric_summary" tools:ignore="MissingTranslation">Turns your Sinric Pro switch on for 10 seconds, then off. Build the actions in Google Home.</string>
+	<string name="title_sinric_trigger" tools:ignore="MissingTranslation">Trigger Sinric Pro</string>
+	<string name="title_sinric_how_early" tools:ignore="MissingTranslation">Minutes before the alarm</string>
+	<string name="title_sinric_app_key" tools:ignore="MissingTranslation">App Key</string>
+	<string name="title_sinric_app_secret" tools:ignore="MissingTranslation">App Secret</string>
+	<string name="title_sinric_device_id" tools:ignore="MissingTranslation">Device ID</string>
+	<string name="action_sinric_test" tools:ignore="MissingTranslation">Test</string>
+	<string name="message_sinric_testing" tools:ignore="MissingTranslation">Testing… (about 30 s)</string>
+	<string name="message_sinric_test_done" tools:ignore="MissingTranslation">Sinric Pro: switch on for 10 seconds, then off.</string>
+	<string name="message_sinric_keys_missing" tools:ignore="MissingTranslation">Set the keys in Settings › General › Sinric Pro.</string>
+	<string name="message_sinric_failed" tools:ignore="MissingTranslation">Sinric Pro failed</string>
+	<string name="message_sinric_running" tools:ignore="MissingTranslation">Switch on for 10 seconds, then off</string>
+	<string name="message_sinric_log_done" tools:ignore="MissingTranslation">Switch on for 10 seconds, then off.</string>
+	<string name="label_sinric_before_alarm" tools:ignore="MissingTranslation">Before the alarm</string>
+	<string name="label_sinric_set" tools:ignore="MissingTranslation">Set</string>
+	<string name="label_sinric_not_set" tools:ignore="MissingTranslation">Not set</string>
+	<string name="description_sinric_channel" tools:ignore="MissingTranslation">Shows when the Sinric Pro switch is triggered.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Welcome to the most customizable alarm clock app you have ever used</string>

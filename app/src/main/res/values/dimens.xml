@@ -35,6 +35,7 @@
 
 	<!-- Text -->
 	<dimen name="tsz_tiny">10sp</dimen>
+	<dimen name="tsz_label">11sp</dimen>
 	<dimen name="tsz_caption">12sp</dimen>
 	<dimen name="tsz_small">14sp</dimen>
 	<dimen name="tsz_normal">16sp</dimen>
@@ -46,12 +47,21 @@
 	<dimen name="tsz_xhuge">32sp</dimen>
 	<dimen name="tsz_xxhuge">36sp</dimen>
 	<dimen name="tsz_attention">40sp</dimen>
+	<dimen name="tsz_time">46sp</dimen>
 	<dimen name="tsz_dummy">52sp</dimen>
 	<dimen name="tsz_widget">78sp</dimen>
 
 	<!-- Sizing -->
 	<dimen name="touch">48dp</dimen>
-	<dimen name="radius">6dp</dimen>
+	<dimen name="button_height">56dp</dimen>
+	<dimen name="row_height">56dp</dimen>
+	<dimen name="radius">14dp</dimen>
+	<dimen name="radius_input">14dp</dimen>
+	<dimen name="radius_card">20dp</dimen>
+	<dimen name="radius_sheet">28dp</dimen>
+	<dimen name="card_margin_horizontal">12dp</dimen>
+	<dimen name="card_margin_vertical">5dp</dimen>
+	<dimen name="card_padding">20dp</dimen>
 	<dimen name="radius_day_filled">16dp</dimen>
 	<dimen name="radius_day_outlined">16dp</dimen>
 	<dimen name="fab_margin">88dp</dimen>
