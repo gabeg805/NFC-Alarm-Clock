@@ -378,40 +378,7 @@
 	<string name="title_only_show_app_alarms">Nur App-Alarme anzeigen</string>
 	<string name="title_show_day">Tag anzeigen</string>
 
-	<!-- Google Home -->
-	<string name="title_google_home_use">Google Home-Aktionen ausführen</string>
-	<string name="description_google_home_use">Geräte vor und beim Alarm steuern.</string>
-	<string name="description_google_home_how_early">Zeit vor dem Alarm.</string>
-	<string name="title_google_home_before_alarm">Vor dem Alarm</string>
-	<string name="title_google_home_at_alarm">Beim Alarm</string>
-	<string name="description_google_home_devices">Tippe auf ein Gerät, um es zu bearbeiten.</string>
-	<string name="action_google_home_add_device">Gerät hinzufügen</string>
-	<string name="action_google_home_change_account">Google-Konto wechseln</string>
-	<string name="title_google_home_select_device">Gerät auswählen</string>
-	<string name="title_google_home_power">Ein/Aus</string>
-	<string name="title_google_home_mode">Modus</string>
-	<string name="title_google_home_temperature">Temperatur</string>
-	<string name="title_google_home_fahrenheit">Fahrenheit (°F)</string>
-	<string name="title_google_home_fan">Lüfterstufe</string>
-	<string name="word_no_change">Keine Änderung</string>
-	<string name="word_on">Ein</string>
-	<string name="word_off">Aus</string>
 	<string name="word_failed">Fehlgeschlagen</string>
-	<string name="word_heat">Heizen</string>
-	<string name="word_cool">Kühlen</string>
-	<string name="word_auto">Auto</string>
-	<string name="word_low">Niedrig</string>
-	<string name="word_medium">Mittel</string>
-	<string name="word_high">Hoch</string>
-	<string name="message_google_home_link_failed">Google Home konnte nicht verknüpft werden.</string>
-	<string name="message_google_home_no_devices">Keine unterstützten Geräte gefunden.</string>
-	<string name="message_google_home_running">Aktionen vor dem Alarm werden ausgeführt</string>
-	<string name="action_google_home_test">Testen</string>
-	<string name="message_google_home_testing">Wird getestet…</string>
-	<string name="message_google_home_test_done">Test abgeschlossen.</string>
-	<string name="message_google_home_test_failed">Fehlgeschlagen: %1$d von %2$d</string>
-	<string name="message_google_home_fan_summary">Lüfter: %1$s</string>
-	<string name="description_google_home_channel">Aktionen, die vor einem Alarm ausgeführt werden.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Willkommen bei der individuellsten Wecker-App, die Sie je benutzt haben.</string>

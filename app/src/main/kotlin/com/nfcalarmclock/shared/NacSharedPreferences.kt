@@ -813,75 +813,58 @@ class NacSharedPreferences(context: Context)
 		}
 
 	/**
-	 * Whether to run Google Home actions before an alarm.
+	 * Whether to trigger the Sinric Pro switch before an alarm.
 	 */
-	var shouldUseGoogleHome: Boolean
+	var shouldUseSinric: Boolean
 		get()
 		{
-			val key = resources.getString(R.string.key_default_alarm_should_use_google_home)
+			val key = resources.getString(R.string.key_default_alarm_should_use_sinric)
 			val defaultValue = false
 
 			return instance.getBoolean(key, defaultValue)
 		}
 		set(value)
 		{
-			val key = resources.getString(R.string.key_default_alarm_should_use_google_home)
+			val key = resources.getString(R.string.key_default_alarm_should_use_sinric)
 
 			saveBoolean(key, value)
 		}
 
 	/**
-	 * How long before an alarm to run the Google Home actions. [Units: min]
+	 * How long before an alarm to trigger the Sinric Pro switch. [Units: min]
 	 */
-	var timeToRunGoogleHome: Int
+	var timeToRunSinric: Int
 		get()
 		{
-			val key = resources.getString(R.string.key_default_alarm_time_to_run_google_home)
+			val key = resources.getString(R.string.key_default_alarm_time_to_run_sinric)
 			val defaultValue = 5
 
 			return instance.getInt(key, defaultValue)
 		}
 		set(value)
 		{
-			val key = resources.getString(R.string.key_default_alarm_time_to_run_google_home)
+			val key = resources.getString(R.string.key_default_alarm_time_to_run_sinric)
 
 			saveInt(key, value)
 		}
 
 	/**
-	 * Google Home actions of an alarm, as a JSON array.
+	 * Sinric Pro App Key.
 	 */
-	var googleHomeActions: String
-		get()
-		{
-			val key = resources.getString(R.string.key_default_alarm_google_home_actions)
-
-			return instance.getString(key, "") ?: ""
-		}
-		set(value)
-		{
-			val key = resources.getString(R.string.key_default_alarm_google_home_actions)
-
-			saveString(key, value)
-		}
+	val sinricAppKey: String
+		get() = (instance.getString(resources.getString(R.string.key_sinric_app_key), "") ?: "").trim()
 
 	/**
-	 * Whether Google Home temperatures are shown in Fahrenheit, instead of Celsius.
+	 * Sinric Pro App Secret. Never exported, logged or shown.
 	 */
-	var shouldGoogleHomeUseFahrenheit: Boolean
-		get()
-		{
-			val key = resources.getString(R.string.key_google_home_use_fahrenheit)
-			val defaultValue = false
+	val sinricAppSecret: String
+		get() = (instance.getString(resources.getString(R.string.key_sinric_app_secret), "") ?: "").trim()
 
-			return instance.getBoolean(key, defaultValue)
-		}
-		set(value)
-		{
-			val key = resources.getString(R.string.key_google_home_use_fahrenheit)
-
-			saveBoolean(key, value)
-		}
+	/**
+	 * Sinric Pro Device ID of the switch.
+	 */
+	val sinricDeviceId: String
+		get() = (instance.getString(resources.getString(R.string.key_sinric_device_id), "") ?: "").trim()
 
 	/**
 	 * Whether to show app specific alarms in the clock widget.
@@ -3292,6 +3275,7 @@ class NacSharedPreferences(context: Context)
 			resources.getString(R.string.key_permission_post_notifications_requested),
 			resources.getString(R.string.key_permission_schedule_exact_alarm_requested),
 			resources.getString(R.string.key_app_previous_version),
+			resources.getString(R.string.key_sinric_app_secret),
 			resources.getString(R.string.sys_previous_volume),
 			resources.getString(R.string.old_auto_dismiss_key),
 			resources.getString(R.string.old_max_snooze_key),

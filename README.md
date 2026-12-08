@@ -13,10 +13,10 @@ Customizable and feature-rich alarm clock app that allows you to:
 * Dismiss the alarm early so that you don't have to wait for it to go off
 * Set reminders for an alarm
 * See (simple) statistics on your alarm usage
-* See a log of Google Home runs and tests, with the exact errors
+* See a log of Sinric Pro triggers and tests, with the exact errors
 * See how each permission in the app is used
 * Hide the day of the next alarm in the widget
-* Control Google Home devices before an alarm (Google Play build)
+* Trigger a Sinric Pro switch before an alarm, to run a Google Home automation
 
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
     alt="Get it on F-Droid"
@@ -30,25 +30,29 @@ Customizable and feature-rich alarm clock app that allows you to:
 
 Or download the latest APK from the [Releases Section](https://github.com/gabeg805/NFC-Alarm-Clock/releases/latest).
 
-# Google Home (Google Play build)
+# Sinric Pro trigger
 
-* Needs the [Google Home APIs SDK](https://developers.home.google.com/apis/android/sdk) (not in Git).
-* Unzip its Maven repo into `app/libs/google-home/`. Without it, Google Home is hidden.
-* Needs a Google Cloud OAuth client for `com.nfcalarmclock` + your signing SHA-1.
-* Needs Android 10+ and Google Play services 26.43.32+.
-* Adds the `INTERNET` permission to the Google Play build only.
-* Per device: power, mode, temperature (°C/°F), fan speed.
-* Two device lists per alarm: a set time before it, and when it goes off (not after a snooze).
-* One notification per run: a line per device with what was done, or `Failed`. Tap → Logs.
+A set time before an alarm, the app turns your Sinric Pro switch on, then off (10 s). Google Home sees it and runs your automation. Works with the phone locked.
+
+1. [Sinric Pro](https://sinric.pro) (free: 3 devices): add a device, type **Switch**.
+2. Google Home app: **+ › Works with Google Home › Sinric Pro**, sign in.
+3. Google Home › **Automations**: starter "*switch* turns on" → your actions.
+4. App: **Settings › General › Sinric Pro**: App Key, App Secret, Device ID (portal › Credentials / Devices). **Test**.
+5. Alarm › **Sinric Pro**: on + minutes before.
+
+* The app acts as the switch (signed WebSocket event). It checks the keys on each run: wrong App Key, Device ID or App Secret → clear error.
+* Already on → turned off first, so Google sees it turn on.
+* Fails → notification. Tap → Logs. Works → silent.
+* App Secret: never shown, logged or exported. Backup is off.
+* Needs the `INTERNET` permission (both builds). Only used for this.
+* After updating: every alarm starts with Sinric Pro **off**; the minutes are kept.
 
 # Logs
 
-* Settings > Help > Logs. Google Home runs only: before/at alarm and **Test**.
-* ✓/✗ per device, steps, exact error. Filter: All / Errors.
-* Always on, last 200 runs (`files/google_home_runs.json`, device-protected storage).
+* Settings > Help > Logs. Sinric Pro triggers: before the alarm and **Test**.
+* ✓/✗, steps, exact error. Filter: All / Errors.
+* Always on, last 200 runs (`files/sinric_runs.json`, device-protected storage).
 * Tap to expand, long press to copy. **Share** as text, **Clear** (asks first; deletes for good).
-* **Test** runs the actions now: all devices (Google Home dialog) or one device (device editor).
-* Also in the default alarm (Settings > General). New alarms copy its devices.
 
 # Design
 

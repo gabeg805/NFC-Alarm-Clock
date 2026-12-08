@@ -39,19 +39,6 @@ dependencyResolutionManagement {
 	repositories {
 		google()
 		mavenCentral()
-
-		// Google Home APIs SDK. Local only, not in Git (see README)
-		val googleHomeSdk = file("app/libs/google-home")
-
-		if (googleHomeSdk.exists()) {
-			maven {
-				url = googleHomeSdk.toURI()
-				content {
-					includeModule("com.google.android.gms", "play-services-home")
-					includeModule("com.google.android.gms", "play-services-home-types")
-				}
-			}
-		}
 	}
 }
 

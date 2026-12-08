@@ -20,7 +20,6 @@ import com.nfcalarmclock.R
 import com.nfcalarmclock.alarm.NacAlarmRepository
 import com.nfcalarmclock.alarm.db.NacAlarm
 import com.nfcalarmclock.alarm.options.dismissoptions.NacDismissEarlyService
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeService
 import com.nfcalarmclock.alarm.options.missedalarm.NacMissedAlarmNotification
 import com.nfcalarmclock.alarm.options.upcomingreminder.NacUpcomingReminderService
 import com.nfcalarmclock.alarm.options.volume.NacVolumeManager
@@ -658,13 +657,6 @@ class NacActiveAlarmService
 
 		// Start the wakeup process
 		startWakeupProcess()
-
-		// Run the Google Home actions of when the alarm goes off. Not when it goes
-		// off again after a snooze
-		if (alarm!!.snoozeCount == 0)
-		{
-			NacGoogleHomeService.startAtAlarm(this, alarm!!)
-		}
 
 		// Set the active flag and reset the skip flag, then update the alarm
 		lifecycleScope.launch {

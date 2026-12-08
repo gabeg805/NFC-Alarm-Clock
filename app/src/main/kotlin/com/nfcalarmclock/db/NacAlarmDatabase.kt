@@ -25,6 +25,7 @@ import com.nfcalarmclock.db.NacAlarmDatabase.ConvertDismissAndSnoozeOptionsFromM
 import com.nfcalarmclock.db.NacAlarmDatabase.DropNfcTagTableMigration
 import com.nfcalarmclock.db.NacAlarmDatabase.FixDismissAndSnoozeOptionsConvertedFromMinutesToSecondsMigration
 import com.nfcalarmclock.db.NacAlarmDatabase.FixFlashlightBlinkEmptyStringDurationMigration
+import com.nfcalarmclock.db.NacAlarmDatabase.RemoveGoogleHomeAddSinricMigration
 import com.nfcalarmclock.db.NacAlarmDatabase.RemoveSnoozeHourMinuteColumnsAndRenameShouldEasySnoozeColumnMigration
 import com.nfcalarmclock.db.NacAlarmDatabase.RemoveUseTtsColumnMigration
 import com.nfcalarmclock.db.NacAlarmDatabase.RenameShouldDeleteAlarmAfterDismissedColumnMigration
@@ -143,7 +144,7 @@ fun NacAlarm.updateMediaFromDb(
 /**
  * Store alarms in a Room database.
  */
-@Database(version = 52,
+@Database(version = 53,
 	entities = [
 		NacAlarm::class,
 		NacAlarmCreatedStatistic::class,
@@ -205,6 +206,7 @@ fun NacAlarm.updateMediaFromDb(
 		AutoMigration(from = 49, to = 50),
 		AutoMigration(from = 50, to = 51),
 		AutoMigration(from = 51, to = 52),
+		AutoMigration(from = 52, to = 53, spec = RemoveGoogleHomeAddSinricMigration::class),
 	]
 )
 @TypeConverters(NacAlarmTypeConverters::class, NacStatisticTypeConverters::class)
@@ -450,6 +452,15 @@ abstract class NacAlarmDatabase
 	@RenameColumn(tableName =  "alarm", fromColumnName = "should_dismiss_early", toColumnName = "can_dismiss_early")
 	@RenameColumn(tableName =  "alarm", fromColumnName = "should_say_alarm_name", toColumnName = "should_say_name")
 	internal class RenameShouldDeleteAlarmAfterDismissedColumnMigration : AutoMigrationSpec
+
+	/**
+	 * Replace Google Home with Sinric Pro. Sinric Pro starts off for every alarm, and
+	 * the minutes before the alarm are kept.
+	 */
+	@DeleteColumn(tableName = "alarm", columnName = "should_use_google_home")
+	@DeleteColumn(tableName = "alarm", columnName = "google_home_actions")
+	@RenameColumn(tableName = "alarm", fromColumnName = "time_to_run_google_home", toColumnName = "time_to_run_sinric")
+	internal class RemoveGoogleHomeAddSinricMigration : AutoMigrationSpec
 
 	/**
 	 * Remove the "Use TTS" column when auto-migrating.

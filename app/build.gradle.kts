@@ -23,9 +23,6 @@ if (keystorePropertiesFile.exists()) {
 	keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-// Google Home APIs SDK (local only, see README). Without it, Google Home is disabled
-val hasGoogleHomeSdk = file("libs/google-home").exists()
-
 android {
 
 	// Version to compile the SDK
@@ -35,8 +32,8 @@ android {
 		applicationId = "com.nfcalarmclock"
 		minSdk = 24
 		targetSdk = 36
-		versionCode = 662
-		versionName = "12.7.11"
+		versionCode = 663
+		versionName = "12.7.12"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist
@@ -98,18 +95,6 @@ android {
 		}
 	}
 
-	// Google Play: Google Home code and manifest, only when the SDK is present
-	sourceSets {
-		getByName("googleplay") {
-			if (hasGoogleHomeSdk) {
-				kotlin.directories.add("src/googleplayHome/kotlin")
-				manifest.srcFile("src/googleplayHome/AndroidManifest.xml")
-			} else {
-				kotlin.directories.add("src/googleplayNoHome/kotlin")
-			}
-		}
-	}
-
 	// Enable automatic per-app language support
 	androidResources {
 		generateLocaleConfig = true
@@ -157,11 +142,6 @@ androidComponents {
 kotlin {
 	compilerOptions {
 		jvmTarget = JvmTarget.JVM_17
-
-		// Google Home APIs SDK is built with a newer Kotlin version
-		if (hasGoogleHomeSdk) {
-			freeCompilerArgs.add("-Xskip-metadata-version-check")
-		}
 	}
 }
 
@@ -220,11 +200,5 @@ dependencies {
 	googleplayImplementation("com.android.billingclient:billing:9.1.0")
 	googleplayImplementation("com.google.android.play:review:2.0.2")
 	googleplayImplementation("com.google.android.play:review-ktx:2.0.2")
-
-	// Google Home APIs (local SDK, see README)
-	if (hasGoogleHomeSdk) {
-		googleplayImplementation("com.google.android.gms:play-services-home:17.12.0")
-		googleplayImplementation("com.google.android.gms:play-services-home-types:17.12.0")
-	}
 
 }

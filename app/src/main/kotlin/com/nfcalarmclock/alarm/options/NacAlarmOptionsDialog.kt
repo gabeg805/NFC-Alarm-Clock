@@ -12,7 +12,6 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.nfcalarmclock.R
 import com.nfcalarmclock.alarm.db.NacAlarm
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHome
 import com.nfcalarmclock.system.navigate
 import com.nfcalarmclock.system.toBundle
 import com.nfcalarmclock.view.dialog.NacBottomSheetDialogFragment
@@ -40,7 +39,7 @@ open class NacAlarmOptionsDialog
 			R.id.option_audio_source -> R.id.nacAudioSourceDialog
 			R.id.option_text_to_speech -> R.id.nacTextToSpeechDialog
 			R.id.option_upcoming_reminder -> R.id.nacUpcomingReminderDialog
-			R.id.option_google_home -> R.id.nacGoogleHomeDialog
+			R.id.option_sinric -> R.id.nacSinricDialog
 			R.id.option_volume -> R.id.nacVolumeOptionsDialog
 			else -> -1
 		}
@@ -104,15 +103,6 @@ open class NacAlarmOptionsDialog
 			{
 				// Hide the button
 				if (!sharedPreferences.shouldShowVibrateButton)
-				{
-					v.visibility = View.GONE
-				}
-			}
-			// Google Home
-			else if (v.id == R.id.option_google_home)
-			{
-				// Hide the button if not supported in this build
-				if (!NacGoogleHome.IS_SUPPORTED)
 				{
 					v.visibility = View.GONE
 				}

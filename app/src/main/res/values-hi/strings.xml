@@ -378,40 +378,7 @@
 	<string name="title_only_show_app_alarms">केवल ऐप अलार्म दिखाएं</string>
 	<string name="title_show_day">दिन दिखाएं</string>
 
-	<!-- Google Home -->
-	<string name="title_google_home_use">Google Home क्रियाएं चलाएं</string>
-	<string name="description_google_home_use">अलार्म से पहले और अलार्म के समय डिवाइस नियंत्रित करें।</string>
-	<string name="description_google_home_how_early">अलार्म से पहले का समय।</string>
-	<string name="title_google_home_before_alarm">अलार्म से पहले</string>
-	<string name="title_google_home_at_alarm">अलार्म के समय</string>
-	<string name="description_google_home_devices">संपादित करने के लिए डिवाइस पर टैप करें।</string>
-	<string name="action_google_home_add_device">डिवाइस जोड़ें</string>
-	<string name="action_google_home_change_account">Google खाता बदलें</string>
-	<string name="title_google_home_select_device">डिवाइस चुनें</string>
-	<string name="title_google_home_power">पावर</string>
-	<string name="title_google_home_mode">मोड</string>
-	<string name="title_google_home_temperature">तापमान</string>
-	<string name="title_google_home_fahrenheit">फ़ारेनहाइट (°F)</string>
-	<string name="title_google_home_fan">पंखे की गति</string>
-	<string name="word_no_change">कोई बदलाव नहीं</string>
-	<string name="word_on">चालू</string>
-	<string name="word_off">बंद</string>
 	<string name="word_failed">विफल</string>
-	<string name="word_heat">गर्म</string>
-	<string name="word_cool">ठंडा</string>
-	<string name="word_auto">स्वचालित</string>
-	<string name="word_low">धीमी</string>
-	<string name="word_medium">मध्यम</string>
-	<string name="word_high">तेज़</string>
-	<string name="message_google_home_link_failed">Google Home लिंक नहीं हो सका।</string>
-	<string name="message_google_home_no_devices">कोई समर्थित डिवाइस नहीं मिला।</string>
-	<string name="message_google_home_running">अलार्म से पहले क्रियाएं चल रही हैं</string>
-	<string name="action_google_home_test">परीक्षण</string>
-	<string name="message_google_home_testing">परीक्षण हो रहा है…</string>
-	<string name="message_google_home_test_done">परीक्षण पूरा हुआ।</string>
-	<string name="message_google_home_test_failed">विफल: %2$d में से %1$d</string>
-	<string name="message_google_home_fan_summary">पंखा: %1$s</string>
-	<string name="description_google_home_channel">अलार्म से पहले चलने वाली क्रियाएं।</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">अब तक इस्तेमाल किए गए सबसे अनुकूलन योग्य अलार्म घड़ी ऐप में आपका स्वागत है।</string>

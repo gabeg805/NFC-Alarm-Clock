@@ -4,13 +4,11 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.format.DateUtils
 import android.text.style.ForegroundColorSpan
-import android.text.style.StyleSpan
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -27,9 +25,9 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.nfcalarmclock.BuildConfig
 import com.nfcalarmclock.R
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeRun
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeRunLog
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeTrigger
+import com.nfcalarmclock.alarm.options.sinric.NacSinricRun
+import com.nfcalarmclock.alarm.options.sinric.NacSinricRunLog
+import com.nfcalarmclock.alarm.options.sinric.NacSinricTrigger
 import com.nfcalarmclock.shared.NacSharedPreferences
 import com.nfcalarmclock.view.calcContrastColor
 import com.nfcalarmclock.view.quickToast
@@ -40,7 +38,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Logs: the Google Home runs, including tests.
+ * Logs: the Sinric Pro triggers, including tests.
  */
 class NacLogsFragment
 	: Fragment(R.layout.frg_logs)
@@ -70,9 +68,9 @@ class NacLogsFragment
 	private var isErrorsOnly = false
 
 	/**
-	 * Google Home runs, newest first.
+	 * Sinric Pro triggers, newest first.
 	 */
-	private var runs: List<NacGoogleHomeRun> = emptyList()
+	private var runs: List<NacSinricRun> = emptyList()
 
 	/**
 	 * Entries shown.
@@ -117,7 +115,7 @@ class NacLogsFragment
 		// Load, and reload when a run is saved
 		viewLifecycleOwner.lifecycleScope.launch {
 			viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-				NacGoogleHomeRunLog.version.collect { load() }
+				NacSinricRunLog.version.collect { load() }
 			}
 		}
 	}
@@ -176,7 +174,7 @@ class NacLogsFragment
 
 		loadJob?.cancel()
 		loadJob = viewLifecycleOwner.lifecycleScope.launch {
-			runs = withContext(Dispatchers.IO) { NacGoogleHomeRunLog.getAll(context) }
+			runs = withContext(Dispatchers.IO) { NacSinricRunLog.getAll(context) }
 			showItems()
 		}
 	}
@@ -197,9 +195,9 @@ class NacLogsFragment
 	}
 
 	/**
-	 * Entry of a Google Home run.
+	 * Entry of a Sinric Pro trigger.
 	 */
-	private fun toItem(run: NacGoogleHomeRun): NacLogsItem
+	private fun toItem(run: NacSinricRun): NacLogsItem
 	{
 		val context = requireContext()
 		val green = ContextCompat.getColor(context, R.color.green)
@@ -208,64 +206,48 @@ class NacLogsFragment
 			DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)
 		val trigger = getString(when (run.trigger)
 		{
-			NacGoogleHomeTrigger.BEFORE_ALARM -> R.string.title_google_home_before_alarm
-			NacGoogleHomeTrigger.AT_ALARM -> R.string.title_google_home_at_alarm
-			NacGoogleHomeTrigger.TEST -> R.string.label_logs_test
+			NacSinricTrigger.BEFORE_ALARM -> R.string.label_sinric_before_alarm
+			NacSinricTrigger.TEST -> R.string.label_logs_test
 		})
 		val what = listOf(time, trigger, run.alarm).filter { it.isNotBlank() }.joinToString(" · ")
 
-		// Title: status, time, what ran, and how many devices worked
+		// Title: status, time, and what ran
 		val title = SpannableStringBuilder()
 			.inSpans(ForegroundColorSpan(if (run.isSuccess) green else red)) { append(if (run.isSuccess) "✓" else "✗") }
 			.append("  ").append(what)
-			.append("  ").append("${run.numSuccess}/${run.devices.size}")
 
-		// Body: each device, and why it failed. Expanded: the steps too
+		// Body: the result, or why it failed. Expanded: the steps too
 		val body = SpannableStringBuilder()
-		val expandedBody = SpannableStringBuilder()
 
-		run.devices.forEachIndexed { i, d ->
+		if (run.isSuccess)
+		{
+			body.append(getString(R.string.message_sinric_log_done))
+		}
+		else
+		{
+			body.inSpans(ForegroundColorSpan(red)) { append(run.error ?: getString(R.string.word_failed)) }
+		}
 
-			val line = SpannableStringBuilder()
-				.inSpans(ForegroundColorSpan(if (d.isSuccess) green else red)) { append(if (d.isSuccess) "✓ " else "✗ ") }
-				.inSpans(StyleSpan(Typeface.BOLD)) { append(d.name) }
-				.append(if (d.summary.isNotBlank()) " — ${d.summary}" else "")
-
-			d.error?.let { error ->
-				line.append("\n")
-					.inSpans(ForegroundColorSpan(red)) { append(error.prependIndent("   ")) }
-			}
-
-			if (i > 0)
-			{
-				body.append("\n")
-				expandedBody.append("\n\n")
-			}
-
-			body.append(line)
-			expandedBody.append(line)
-
-			if (d.steps.isNotEmpty())
-			{
-				expandedBody.append("\n").append(d.steps.joinToString("\n") { "   $it" })
-			}
-
+		val expandedBody = if (run.steps.isNotEmpty())
+		{
+			SpannableStringBuilder(body).append("\n\n").append(run.steps.joinToString("\n"))
+		}
+		else
+		{
+			null
 		}
 
 		val copyText = buildString {
-			append("${if (run.isSuccess) "OK" else "FAILED"}  $what  ${run.numSuccess}/${run.devices.size}")
-			run.devices.forEach { d ->
-				append("\n${if (d.isSuccess) "OK" else "FAILED"}  ${d.name} — ${d.summary}")
-				d.error?.let { append("\n   error: ").append(it) }
-				d.steps.forEach { append("\n   ").append(it) }
-			}
+			append("${if (run.isSuccess) "OK" else "FAILED"}  $what")
+			run.error?.let { append("\n   error: ").append(it) }
+			run.steps.forEach { append("\n   ").append(it) }
 		}
 
 		return NacLogsItem(
 			key = "run:${run.time}",
 			title = title,
 			body = body,
-			expandedBody = if (run.devices.any { it.steps.isNotEmpty() }) expandedBody else null,
+			expandedBody = expandedBody,
 			copyText = copyText)
 	}
 
@@ -291,7 +273,7 @@ class NacLogsFragment
 	 */
 	private fun share()
 	{
-		val header = "NFC Alarm Clock ${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.SDK_INT}) — ${getString(R.string.title_google_home)}"
+		val header = "NFC Alarm Clock ${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.SDK_INT}) — ${getString(R.string.title_sinric)}"
 		var text = items.joinToString("\n\n", prefix = "$header\n\n") { it.copyText }
 
 		// Too much text cannot be sent to another app
@@ -321,7 +303,7 @@ class NacLogsFragment
 	private fun confirmClear()
 	{
 		AlertDialog.Builder(requireContext())
-			.setMessage(R.string.message_logs_clear_google_home)
+			.setMessage(R.string.message_logs_clear)
 			.setPositiveButton(R.string.action_clear) { _, _ -> clear() }
 			.setNegativeButton(R.string.action_cancel, null)
 			.show()
@@ -335,7 +317,7 @@ class NacLogsFragment
 		val context = requireContext().applicationContext
 
 		viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
-			NacGoogleHomeRunLog.clear(context)
+			NacSinricRunLog.clear(context)
 		}
 	}
 

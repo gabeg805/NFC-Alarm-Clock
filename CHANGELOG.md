@@ -1,5 +1,15 @@
 # Changelog
 
+## [v12.7.12] : 2026-12-08
+
+- Added: Sinric Pro trigger: pulses one Sinric Pro switch (On → 10 s → Off) X minutes before an alarm. Use it to start a Google Home automation.
+- Added: Settings > Sinric Pro: App Key, App Secret, Device ID, Test.
+- Changed: Logs show Sinric Pro runs and Tests.
+- Changed: settings export leaves out the App Secret; re-enter it after an import.
+- Changed: alarm database schema 53 (migrates on first start; Sinric off, minutes kept).
+- Changed: the app now uses the Internet permission (needed for Sinric Pro).
+- Removed: Google Home actions (Google's Home APIs fail while the phone is locked).
+
 ## [v12.7.11] : 2026-12-07
 
 - Added: Google Home actions when the alarm goes off (not after a snooze), besides before it.

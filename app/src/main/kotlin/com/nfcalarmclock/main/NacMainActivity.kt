@@ -37,7 +37,6 @@ import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHome
 import com.nfcalarmclock.BuildConfig
 import com.nfcalarmclock.R
 import com.nfcalarmclock.alarm.NacAlarmViewModel
@@ -570,9 +569,6 @@ class NacMainActivity
 		shutdownBroadcastReceiver = NacShutdownBroadcastReceiver()
 		airplaneModeReceiver = NacAirplaneModeBroadcastReceiver()
 
-		// Register for the Google Home account linking flow. Must be in onCreate()
-		NacGoogleHome.registerActivity(this)
-
 		// Set flag that cards need to be measured
 		sharedPreferences.cardIsMeasured = false
 
@@ -706,7 +702,7 @@ class NacMainActivity
 				navController.navigate(R.id.action_global_nacShowTimersFragment)
 			}
 
-			// Show logs, e.g. from the Google Home result notification. Only once,
+			// Show logs, e.g. from the Sinric Pro failure notification. Only once,
 			// not each time the activity resumes
 			ACTION_SHOW_LOGS ->
 			{

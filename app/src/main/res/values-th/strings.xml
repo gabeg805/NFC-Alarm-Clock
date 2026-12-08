@@ -378,40 +378,7 @@
 	<string name="title_only_show_app_alarms">แสดงเฉพาะการแจ้งเตือนของแอปเท่านั้น</string>
 	<string name="title_show_day">แสดงวัน</string>
 
-	<!-- Google Home -->
-	<string name="title_google_home_use">เรียกใช้การทำงาน Google Home</string>
-	<string name="description_google_home_use">ควบคุมอุปกรณ์ก่อนและเมื่อนาฬิกาปลุกดัง</string>
-	<string name="description_google_home_how_early">เวลาก่อนนาฬิกาปลุก</string>
-	<string name="title_google_home_before_alarm">ก่อนนาฬิกาปลุก</string>
-	<string name="title_google_home_at_alarm">เมื่อนาฬิกาปลุกดัง</string>
-	<string name="description_google_home_devices">แตะอุปกรณ์เพื่อแก้ไข</string>
-	<string name="action_google_home_add_device">เพิ่มอุปกรณ์</string>
-	<string name="action_google_home_change_account">เปลี่ยนบัญชี Google</string>
-	<string name="title_google_home_select_device">เลือกอุปกรณ์</string>
-	<string name="title_google_home_power">เปิด/ปิด</string>
-	<string name="title_google_home_mode">โหมด</string>
-	<string name="title_google_home_temperature">อุณหภูมิ</string>
-	<string name="title_google_home_fahrenheit">ฟาเรนไฮต์ (°F)</string>
-	<string name="title_google_home_fan">ความเร็วพัดลม</string>
-	<string name="word_no_change">ไม่เปลี่ยนแปลง</string>
-	<string name="word_on">เปิด</string>
-	<string name="word_off">ปิด</string>
 	<string name="word_failed">ล้มเหลว</string>
-	<string name="word_heat">ทำความร้อน</string>
-	<string name="word_cool">ทำความเย็น</string>
-	<string name="word_auto">อัตโนมัติ</string>
-	<string name="word_low">ต่ำ</string>
-	<string name="word_medium">กลาง</string>
-	<string name="word_high">สูง</string>
-	<string name="message_google_home_link_failed">ไม่สามารถเชื่อมต่อ Google Home ได้</string>
-	<string name="message_google_home_no_devices">ไม่พบอุปกรณ์ที่รองรับ</string>
-	<string name="message_google_home_running">กำลังเรียกใช้การทำงานก่อนนาฬิกาปลุก</string>
-	<string name="action_google_home_test">ทดสอบ</string>
-	<string name="message_google_home_testing">กำลังทดสอบ…</string>
-	<string name="message_google_home_test_done">ทดสอบเสร็จแล้ว</string>
-	<string name="message_google_home_test_failed">ล้มเหลว: %1$d จาก %2$d</string>
-	<string name="message_google_home_fan_summary">พัดลม: %1$s</string>
-	<string name="description_google_home_channel">การทำงานที่เรียกใช้ก่อนนาฬิกาปลุก</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">ยินดีต้อนรับสู่แอปนาฬิกาปลุกที่ปรับแต่งได้มากที่สุดเท่าที่คุณเคยใช้มา</string>

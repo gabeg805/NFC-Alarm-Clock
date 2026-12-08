@@ -378,53 +378,39 @@
 	<string name="title_only_show_app_alarms">Only show app alarms</string>
 	<string name="title_show_day">Show day</string>
 
-	<!-- Google Home -->
-	<string name="title_google_home" translatable="false">Google Home</string>
-	<string name="title_google_home_use">Run Google Home actions</string>
-	<string name="description_google_home_use">Control devices before and at the alarm.</string>
-	<string name="description_google_home_how_early">Time before the alarm.</string>
-	<string name="title_google_home_before_alarm">Before the alarm</string>
-	<string name="title_google_home_at_alarm">At the alarm</string>
-	<string name="description_google_home_devices">Tap a device to edit it.</string>
-	<string name="action_google_home_add_device">Add device</string>
-	<string name="action_google_home_change_account">Change Google account</string>
-	<string name="title_google_home_select_device">Select device</string>
-	<string name="title_google_home_power">Power</string>
-	<string name="title_google_home_mode">Mode</string>
-	<string name="title_google_home_temperature">Temperature</string>
-	<string name="title_google_home_fahrenheit">Fahrenheit (°F)</string>
-	<string name="title_google_home_fan">Fan speed</string>
-	<string name="word_no_change">No change</string>
-	<string name="word_on">On</string>
-	<string name="word_off">Off</string>
 	<string name="word_failed">Failed</string>
 
 	<!-- Logs. English only -->
 	<string name="title_logs" tools:ignore="MissingTranslation">Logs</string>
-	<string name="message_logs_summary" tools:ignore="MissingTranslation">Google Home runs and tests: what worked, what failed, and why.</string>
+	<string name="message_logs_summary" tools:ignore="MissingTranslation">Sinric Pro triggers and tests: what worked, what failed, and why.</string>
 	<string name="label_logs_all" tools:ignore="MissingTranslation">All</string>
 	<string name="label_logs_errors" tools:ignore="MissingTranslation">Errors</string>
 	<string name="label_logs_test" tools:ignore="MissingTranslation">Test</string>
-	<string name="message_logs_empty" tools:ignore="MissingTranslation">No Google Home runs yet.</string>
+	<string name="message_logs_empty" tools:ignore="MissingTranslation">No Sinric Pro triggers yet.</string>
 	<string name="action_logs_share" tools:ignore="MissingTranslation">Share</string>
-	<string name="message_logs_clear_google_home" tools:ignore="MissingTranslation">Delete all Google Home runs?</string>
+	<string name="message_logs_clear" tools:ignore="MissingTranslation">Delete all Sinric Pro logs?</string>
 	<string name="message_logs_copied" tools:ignore="MissingTranslation">Copied.</string>
 	<string name="message_logs_tap_for_details" tools:ignore="MissingTranslation">Tap for details.</string>
-	<string name="word_heat">Heat</string>
-	<string name="word_cool">Cool</string>
-	<string name="word_auto">Auto</string>
-	<string name="word_low">Low</string>
-	<string name="word_medium">Medium</string>
-	<string name="word_high">High</string>
-	<string name="message_google_home_link_failed">Unable to link Google Home.</string>
-	<string name="message_google_home_no_devices">No supported devices found.</string>
-	<string name="message_google_home_running">Running actions before the alarm</string>
-	<string name="action_google_home_test">Test</string>
-	<string name="message_google_home_testing">Testing…</string>
-	<string name="message_google_home_test_done">Test done.</string>
-	<string name="message_google_home_test_failed">Failed: %1$d of %2$d</string>
-	<string name="message_google_home_fan_summary">Fan: %1$s</string>
-	<string name="description_google_home_channel">Actions that run before an alarm.</string>
+
+	<!-- Sinric Pro. English only -->
+	<string name="title_sinric" translatable="false">Sinric Pro</string>
+	<string name="message_sinric_summary" tools:ignore="MissingTranslation">Turns your Sinric Pro switch on, then off. Build the actions in Google Home.</string>
+	<string name="title_sinric_trigger" tools:ignore="MissingTranslation">Trigger Sinric Pro</string>
+	<string name="title_sinric_how_early" tools:ignore="MissingTranslation">Minutes before the alarm</string>
+	<string name="title_sinric_app_key" tools:ignore="MissingTranslation">App Key</string>
+	<string name="title_sinric_app_secret" tools:ignore="MissingTranslation">App Secret</string>
+	<string name="title_sinric_device_id" tools:ignore="MissingTranslation">Device ID</string>
+	<string name="action_sinric_test" tools:ignore="MissingTranslation">Test</string>
+	<string name="message_sinric_testing" tools:ignore="MissingTranslation">Testing… (about 30 s)</string>
+	<string name="message_sinric_test_done" tools:ignore="MissingTranslation">Sinric Pro: switch turned on, then off.</string>
+	<string name="message_sinric_keys_missing" tools:ignore="MissingTranslation">Set the keys in Settings › General › Sinric Pro.</string>
+	<string name="message_sinric_failed" tools:ignore="MissingTranslation">Sinric Pro failed</string>
+	<string name="message_sinric_running" tools:ignore="MissingTranslation">Turning the switch on, then off</string>
+	<string name="message_sinric_log_done" tools:ignore="MissingTranslation">Switch turned on, then off.</string>
+	<string name="label_sinric_before_alarm" tools:ignore="MissingTranslation">Before the alarm</string>
+	<string name="label_sinric_set" tools:ignore="MissingTranslation">Set</string>
+	<string name="label_sinric_not_set" tools:ignore="MissingTranslation">Not set</string>
+	<string name="description_sinric_channel" tools:ignore="MissingTranslation">Shows when the Sinric Pro switch is triggered.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Welcome to the most customizable alarm clock app you have ever used</string>

@@ -33,7 +33,6 @@ import com.nfcalarmclock.R
 import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmService.Companion.dismissAlarmService
 import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmService.Companion.startAlarmService
 import com.nfcalarmclock.alarm.card.NacAlarmCardAdapter
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeDialog
 import com.nfcalarmclock.alarm.card.NacAlarmCardAdapterLiveData
 import com.nfcalarmclock.alarm.card.NacAlarmCardHolder
 import com.nfcalarmclock.alarm.card.NacAlarmCardHolder.OnCardAlarmOptionsClickedListener
@@ -457,15 +456,11 @@ class NacShowAlarmsFragment
 		alarmViewModel.recyclerViewState = recyclerView.layoutManager?.onSaveInstanceState()
 		alarmViewModel.sortOrderedAlarmIds = alarmCardAdapter.currentList.map { it.id }
 
-		// Clear the alarm options dialogs. Keep them while the Google account flow
-		// is open on top, or its result would be lost
-		if (!NacGoogleHomeDialog.isLinking)
+		// Clear the alarm options dialogs
+		var i = 0
+		while (navController.popBackStack() && i < 3)
 		{
-			var i = 0
-			while (navController.popBackStack() && i < 3)
-			{
-				i++
-			}
+			i++
 		}
 
 		// Dismiss the snackbar

@@ -12,7 +12,7 @@ import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmBroadcastReceiver
 import com.nfcalarmclock.alarm.activealarm.NacActiveAlarmService
 import com.nfcalarmclock.alarm.db.NacAlarm
 import com.nfcalarmclock.alarm.options.dismissoptions.NacDismissEarlyService
-import com.nfcalarmclock.alarm.options.googlehome.NacGoogleHomeService
+import com.nfcalarmclock.alarm.options.sinric.NacSinricService
 import com.nfcalarmclock.alarm.options.upcomingreminder.NacUpcomingReminderService
 import com.nfcalarmclock.main.NacMainActivity
 import com.nfcalarmclock.system.NacCalendar
@@ -59,10 +59,10 @@ object NacScheduler
 			addDismissEarly(context, alarm)
 		}
 
-		// Check if should run Google Home actions before the alarm
-		if (!alarm.shouldSkipNextAlarm && NacGoogleHomeService.hasActions(alarm, atAlarm = false))
+		// Check if should trigger the Sinric Pro switch before the alarm
+		if (!alarm.shouldSkipNextAlarm && alarm.shouldUseSinric)
 		{
-			addGoogleHome(context, alarm, nextAlarmCal)
+			addSinric(context, alarm, nextAlarmCal)
 		}
 	}
 
@@ -135,32 +135,32 @@ object NacScheduler
 	}
 
 	/**
-	 * Add the Google Home actions to the scheduler, so they run a set time before the alarm.
+	 * Add the Sinric Pro trigger to the scheduler, so it runs a set time before the alarm.
 	 */
-	private fun addGoogleHome(
+	private fun addSinric(
 		context: Context,
 		alarm: NacAlarm,
 		nextAlarmCal: Calendar)
 	{
-		// Get when the actions should run
+		// Get when the trigger should run
 		val runCal = (nextAlarmCal.clone() as Calendar).apply {
-			add(Calendar.MINUTE, -alarm.timeToRunGoogleHome)
+			add(Calendar.MINUTE, -alarm.timeToRunSinric)
 		}
 
 		// Check if that time has already passed
 		if (runCal.before(Calendar.getInstance()))
 		{
-			// Do not schedule the actions
+			// Do not schedule the trigger
 			return
 		}
 
 		// Create the intent
-		val intent = NacGoogleHomeService.getStartIntent(context, alarm)
+		val intent = NacSinricService.getStartIntent(context, alarm)
 
 		// Build the pending intent
 		val pendingIntent = buildServicePendingIntent(context, alarm, intent, PendingIntent.FLAG_CANCEL_CURRENT)!!
 
-		// Schedule the actions, but not as an alarm so it does not show up in the status
+		// Schedule the trigger, but not as an alarm so it does not show up in the status
 		// bar tile
 		val manager = getAlarmManager(context)
 		manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, runCal.timeInMillis, pendingIntent)
@@ -351,25 +351,25 @@ object NacScheduler
 		// Cancel the dismiss early
 		cancelDismissEarly(context, alarm)
 
-		// Cancel the Google Home actions
-		cancelGoogleHome(context, alarm)
+		// Cancel the Sinric Pro trigger
+		cancelSinric(context, alarm)
 	}
 
 	/**
-	 * Cancel the Google Home actions.
+	 * Cancel the Sinric Pro trigger.
 	 */
-	fun cancelGoogleHome(context: Context, alarm: NacAlarm)
+	fun cancelSinric(context: Context, alarm: NacAlarm)
 	{
 		// Create the intent
-		val intent = NacGoogleHomeService.getStartIntent(context, null)
+		val intent = NacSinricService.getStartIntent(context, null)
 
 		// Build the pending intent
 		val pendingIntent = buildServicePendingIntent(context, alarm, intent, PendingIntent.FLAG_NO_CREATE)
 
-		// Check if the pending intent for the Google Home actions is not null
+		// Check if the pending intent for the Sinric Pro trigger is not null
 		if (pendingIntent != null)
 		{
-			// Cancel the actions
+			// Cancel the trigger
 			getAlarmManager(context).cancel(pendingIntent)
 		}
 	}

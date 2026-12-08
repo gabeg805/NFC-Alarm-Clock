@@ -73,13 +73,13 @@
 		android:text="@string/action_alarm_option_upcoming_reminder"
 		/>
 
-	<!-- Google Home -->
+	<!-- Sinric Pro -->
 	<Button
 		style="@style/Widget.AlarmOptionMain.Button"
-		android:id="@+id/option_google_home"
+		android:id="@+id/option_sinric"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="@string/title_google_home"
+		android:text="@string/title_sinric"
 		/>
 
 	<!-- Volume -->

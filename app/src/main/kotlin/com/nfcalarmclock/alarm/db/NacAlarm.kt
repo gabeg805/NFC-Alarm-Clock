@@ -524,24 +524,16 @@ open class NacAlarm()
 	var shouldUseTtsForReminder: Boolean = false
 
 	/**
-	 * Whether to run Google Home actions before the alarm or not.
+	 * Whether to trigger the Sinric Pro switch before the alarm or not.
 	 */
-	@ColumnInfo(name = "should_use_google_home", defaultValue = "0")
-	var shouldUseGoogleHome: Boolean = false
+	@ColumnInfo(name = "should_use_sinric", defaultValue = "0")
+	var shouldUseSinric: Boolean = false
 
 	/**
-	 * How long before the alarm to run the Google Home actions. [Units: min]
+	 * How long before the alarm to trigger the Sinric Pro switch. [Units: min]
 	 */
-	@ColumnInfo(name = "time_to_run_google_home", defaultValue = "5")
-	var timeToRunGoogleHome: Int = 5
-
-	/**
-	 * Google Home actions to run, as a JSON array.
-	 *
-	 * See NacGoogleHomeAction.
-	 */
-	@ColumnInfo(name = "google_home_actions", defaultValue = "")
-	var googleHomeActions: String = ""
+	@ColumnInfo(name = "time_to_run_sinric", defaultValue = "5")
+	var timeToRunSinric: Int = 5
 
 	/**
 	 * Whether to skip the next alarm or not.
@@ -722,10 +714,9 @@ open class NacAlarm()
 		reminderFrequency = input.readInt()
 		shouldUseTtsForReminder = input.readInt() != 0
 
-		// Google Home
-		shouldUseGoogleHome = input.readInt() != 0
-		timeToRunGoogleHome = input.readInt()
-		googleHomeActions = input.readString() ?: ""
+		// Sinric Pro
+		shouldUseSinric = input.readInt() != 0
+		timeToRunSinric = input.readInt()
 
 		// Next alarm
 		shouldSkipNextAlarm = input.readInt() != 0
@@ -1198,10 +1189,9 @@ open class NacAlarm()
 		alarm.reminderFrequency = reminderFrequency
 		alarm.shouldUseTtsForReminder = shouldUseTtsForReminder
 
-		// Google Home
-		alarm.shouldUseGoogleHome = shouldUseGoogleHome
-		alarm.timeToRunGoogleHome = timeToRunGoogleHome
-		alarm.googleHomeActions = googleHomeActions
+		// Sinric Pro
+		alarm.shouldUseSinric = shouldUseSinric
+		alarm.timeToRunSinric = timeToRunSinric
 
 		// Next alarm
 		alarm.shouldSkipNextAlarm = shouldSkipNextAlarm
@@ -1395,9 +1385,8 @@ open class NacAlarm()
 			&& (timeToShowReminder == alarm.timeToShowReminder)
 			&& (reminderFrequency == alarm.reminderFrequency)
 			&& (shouldUseTtsForReminder == alarm.shouldUseTtsForReminder)
-			&& (shouldUseGoogleHome == alarm.shouldUseGoogleHome)
-			&& (timeToRunGoogleHome == alarm.timeToRunGoogleHome)
-			&& (googleHomeActions == alarm.googleHomeActions)
+			&& (shouldUseSinric == alarm.shouldUseSinric)
+			&& (timeToRunSinric == alarm.timeToRunSinric)
 			&& (shouldSkipNextAlarm == alarm.shouldSkipNextAlarm)
 			&& (nextAlarmTimeMillis == alarm.nextAlarmTimeMillis)
 	}
@@ -1498,9 +1487,8 @@ open class NacAlarm()
 			+ timeToShowReminder
 			+ reminderFrequency
 			+ shouldUseTtsForReminder.hashCode()
-			+ shouldUseGoogleHome.hashCode()
-			+ timeToRunGoogleHome
-			+ googleHomeActions.hashCode()
+			+ shouldUseSinric.hashCode()
+			+ timeToRunSinric
 			+ shouldSkipNextAlarm.hashCode()
 			+ nextAlarmTimeMillis.hashCode()
 			+ days.hashCode()
@@ -1601,9 +1589,8 @@ open class NacAlarm()
 		println("Time to show remind   : $timeToShowReminder")
 		println("Reminder freq         : $reminderFrequency")
 		println("Use Tts 4 Reminder    : $shouldUseTtsForReminder")
-		println("Use Google Home       : $shouldUseGoogleHome")
-		println("Time to Google Home   : $timeToRunGoogleHome")
-		println("Google Home actions   : $googleHomeActions")
+		println("Use Sinric Pro        : $shouldUseSinric")
+		println("Time to Sinric Pro    : $timeToRunSinric")
 		println("Should skip next      : $shouldSkipNextAlarm")
 		println("Next alarm time millis: $nextAlarmTimeMillis")
 	}
@@ -2033,10 +2020,9 @@ open class NacAlarm()
 		output.writeInt(reminderFrequency)
 		output.writeInt(if (shouldUseTtsForReminder) 1 else 0)
 
-		// Google Home
-		output.writeInt(if (shouldUseGoogleHome) 1 else 0)
-		output.writeInt(timeToRunGoogleHome)
-		output.writeString(googleHomeActions)
+		// Sinric Pro
+		output.writeInt(if (shouldUseSinric) 1 else 0)
+		output.writeInt(timeToRunSinric)
 
 		// Next alarm
 		output.writeInt(if (shouldSkipNextAlarm) 1 else 0)
@@ -2173,10 +2159,9 @@ open class NacAlarm()
 			alarm.reminderFrequency = shared.reminderFrequency
 			alarm.shouldUseTtsForReminder = shared.shouldUseTtsForReminder
 
-			// Google Home
-			alarm.shouldUseGoogleHome = shared.shouldUseGoogleHome
-			alarm.timeToRunGoogleHome = shared.timeToRunGoogleHome
-			alarm.googleHomeActions = shared.googleHomeActions
+			// Sinric Pro
+			alarm.shouldUseSinric = shared.shouldUseSinric
+			alarm.timeToRunSinric = shared.timeToRunSinric
 
 			return alarm
 		}
