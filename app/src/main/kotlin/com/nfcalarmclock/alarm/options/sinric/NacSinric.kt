@@ -21,7 +21,7 @@ object NacSinric
 {
 
 	/**
-	 * How long the switch stays on. [Units: sec]
+	 * How long the switch stays on. [Units: sec] The Sinric strings say "10 seconds" too.
 	 */
 	private const val ON_SECONDS = 10
 

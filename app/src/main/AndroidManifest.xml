@@ -163,6 +163,7 @@
 		<!-- Sinric Pro trigger before an alarm -->
 		<service
 			android:name=".alarm.options.sinric.NacSinricService"
+			android:directBootAware="true"
 			android:foregroundServiceType="systemExempted"
 			android:exported="false"
 			/>

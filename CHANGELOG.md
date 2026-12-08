@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.7.13] : 2026-12-08
+
+- Fixed: Sinric Pro trigger now runs after a reboot, before the first unlock.
+- Changed: Sinric Pro texts say the switch is on for 10 seconds, then off.
+
 ## [v12.7.12] : 2026-12-08
 
 - Added: Sinric Pro trigger: pulses one Sinric Pro switch (On → 10 s → Off) X minutes before an alarm. Use it to start a Google Home automation.

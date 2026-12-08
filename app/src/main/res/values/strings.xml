@@ -394,7 +394,7 @@
 
 	<!-- Sinric Pro. English only -->
 	<string name="title_sinric" translatable="false">Sinric Pro</string>
-	<string name="message_sinric_summary" tools:ignore="MissingTranslation">Turns your Sinric Pro switch on, then off. Build the actions in Google Home.</string>
+	<string name="message_sinric_summary" tools:ignore="MissingTranslation">Turns your Sinric Pro switch on for 10 seconds, then off. Build the actions in Google Home.</string>
 	<string name="title_sinric_trigger" tools:ignore="MissingTranslation">Trigger Sinric Pro</string>
 	<string name="title_sinric_how_early" tools:ignore="MissingTranslation">Minutes before the alarm</string>
 	<string name="title_sinric_app_key" tools:ignore="MissingTranslation">App Key</string>
@@ -402,11 +402,11 @@
 	<string name="title_sinric_device_id" tools:ignore="MissingTranslation">Device ID</string>
 	<string name="action_sinric_test" tools:ignore="MissingTranslation">Test</string>
 	<string name="message_sinric_testing" tools:ignore="MissingTranslation">Testing… (about 30 s)</string>
-	<string name="message_sinric_test_done" tools:ignore="MissingTranslation">Sinric Pro: switch turned on, then off.</string>
+	<string name="message_sinric_test_done" tools:ignore="MissingTranslation">Sinric Pro: switch on for 10 seconds, then off.</string>
 	<string name="message_sinric_keys_missing" tools:ignore="MissingTranslation">Set the keys in Settings › General › Sinric Pro.</string>
 	<string name="message_sinric_failed" tools:ignore="MissingTranslation">Sinric Pro failed</string>
-	<string name="message_sinric_running" tools:ignore="MissingTranslation">Turning the switch on, then off</string>
-	<string name="message_sinric_log_done" tools:ignore="MissingTranslation">Switch turned on, then off.</string>
+	<string name="message_sinric_running" tools:ignore="MissingTranslation">Switch on for 10 seconds, then off</string>
+	<string name="message_sinric_log_done" tools:ignore="MissingTranslation">Switch on for 10 seconds, then off.</string>
 	<string name="label_sinric_before_alarm" tools:ignore="MissingTranslation">Before the alarm</string>
 	<string name="label_sinric_set" tools:ignore="MissingTranslation">Set</string>
 	<string name="label_sinric_not_set" tools:ignore="MissingTranslation">Not set</string>

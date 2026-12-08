@@ -32,8 +32,8 @@ android {
 		applicationId = "com.nfcalarmclock"
 		minSdk = 24
 		targetSdk = 36
-		versionCode = 663
-		versionName = "12.7.12"
+		versionCode = 664
+		versionName = "12.7.13"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist

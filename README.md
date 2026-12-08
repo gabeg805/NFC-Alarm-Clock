@@ -32,7 +32,7 @@ Or download the latest APK from the [Releases Section](https://github.com/gabeg8
 
 # Sinric Pro trigger
 
-A set time before an alarm, the app turns your Sinric Pro switch on, then off (10 s). Google Home sees it and runs your automation. Works with the phone locked.
+A set time before an alarm, the app turns your Sinric Pro switch on for 10 seconds, then off. Google Home sees it and runs your automation. Works with the phone locked, also after a reboot before the first unlock.
 
 1. [Sinric Pro](https://sinric.pro) (free: 3 devices): add a device, type **Switch**.
 2. Google Home app: **+ › Works with Google Home › Sinric Pro**, sign in.
