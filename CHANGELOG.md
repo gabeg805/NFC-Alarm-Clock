@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.7.14] : 2026-12-08
+
+- Added: What's new popup lists 12.7.9 to 12.7.13 (English only).
+
 ## [v12.7.13] : 2026-12-08
 
 - Fixed: Sinric Pro trigger now runs after a reboot, before the first unlock.

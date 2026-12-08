@@ -2,6 +2,23 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>12.7.14</item>
+		<item>Added versions &lt;b>12.7.9 to 12.7.13&lt;/b> to this list.</item>
+		<item>12.7.13</item>
+		<item>Fixed &lt;b>Sinric Pro&lt;/b> trigger not running after a reboot, before the first unlock.</item>
+		<item>Sinric Pro texts now say the switch is on for &lt;b>10 seconds&lt;/b>, then off.</item>
+		<item>12.7.12</item>
+		<item>Added &lt;b>Sinric Pro&lt;/b> trigger: turns a Sinric Pro switch on for 10 seconds, then off, a set time before an alarm. Use it to start a Google Home automation.</item>
+		<item>Added Sinric Pro keys and Test in &lt;b>Settings > General > Sinric Pro&lt;/b>.</item>
+		<item>Removed &lt;b>Google Home&lt;/b> actions. They failed while the phone was locked.</item>
+		<item>Settings &lt;b>export&lt;/b> leaves out the App Secret. Re-enter it after an import.</item>
+		<item>12.7.11</item>
+		<item>Added &lt;b>Logs&lt;/b> in Settings > Help: every run and Test, with steps and errors.</item>
+		<item>Added Google Home actions when the alarm goes off (removed in 12.7.12).</item>
+		<item>12.7.9</item>
+		<item>New &lt;b>dark design&lt;/b>: true black, soft cards, one accent color.</item>
+		<item>Added &lt;b>widget&lt;/b> option to hide the day of the next alarm.</item>
+		<item>Added Google Home actions before an alarm (removed in 12.7.12).</item>
 		<item>12.7.5</item>
 		<item>Increased maximum &lt;b>dismiss early&lt;/b> time from 2 hours to 6 hours.</item>
 		<item>Fixed translation issue with &lt;b>flashlight&lt;/b> options which was causing a crash.</item>
